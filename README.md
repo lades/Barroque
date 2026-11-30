@@ -1,5 +1,7 @@
 # Barroque
 
+[![Free. Spend your money elsewhere](https://img.shields.io/badge/free-spend%20your%20money%20elsewhere-c8102e?style=for-the-badge)](#your-money)
+
 **The museum of modest art.** 85 masterpieces redrawn LED by LED for the 72 × 16 pixels of the
 BUSY Bar, with a museum label, a deadpan remark and a little beep for each. Between two works,
 the museum staff makes announcements: the bins, the weather, birthdays, whose turn it is to do
@@ -15,6 +17,8 @@ full label.
 Hold **START** for the guided tour: one of everything, with made-up names, nothing to set up.
 
 The screens speak **English, French, German or Spanish**: one setting, no reinstall.
+
+Made with AI, from the first byte to the last joke: [details](#made-with-ai).
 
 ## The collection
 
@@ -175,6 +179,33 @@ needed to change the pictures and sounds (see [studio/README.md](studio/README.m
 Tested in the [BUSY Bar Emulator](https://github.com/busy-app/busybar-emulator) on firmware 1.5.1:
 about 300 KiB of the 512 KiB an app may use, four languages included (each costs about 20 KiB;
 `node tools/build.mjs --languages en,fr` ships fewer).
+
+## Made with AI
+
+Barroque was vibe-coded, and says so. The author described what he wanted; Claude, Anthropic's
+AI, wrote every line of code, drew the 85 pictures (in Python, after public-domain works),
+composed the jingles and wrote the texts in four languages. The author's share: the idea, the
+choices, the name, the tone, and a great many "no, funnier".
+
+Read the code accordingly: it was generated, then checked by machines (77 checks over a simulated
+week in each language, the official BUSY Bar Emulator, a composition linter) rather than written
+line by line by a human. Bug reports are welcome, especially from humans. The pull request to the
+Apps Catalog declares the app fully AI-generated.
+
+## Your money
+
+Keep it. Barroque is free, will stay free, and offers no way to pay its author: he already owns a
+BUSY Bar, and 85 masterpieces to put on it. Even the Sponsor button at the top of this page leads
+elsewhere.
+
+If you really must spend it, these will make better use of it than any museum gift shop:
+
+- the [International Committee of the Red Cross](https://www.icrc.org/en/donate), for people caught up in war;
+- [Médecins Sans Frontières](https://www.msf.org/donate), for medical care where it is most needed;
+- the [Restos du Cœur](https://www.restosducoeur.org), in France: free meals, founded in 1985 by a comedian, Coluche.
+  The right address for money a joke app made you feel like spending.
+
+None of them has anything to do with this project, and not a cent passes through it.
 
 ## Credits and licence
 

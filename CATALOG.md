@@ -36,3 +36,5 @@ Sensors (a window open while the heating runs, someone on a call...), a message 
 Nothing leaves the bar but the weather request (to BUSY's weather service and Open-Meteo, with approximate coordinates) and, if you set it up, the requests to your own Home Assistant. The Privacy section of the README, in the source repository, has the details.
 
 The after-dark room is cheeky, never explicit, and closed unless you open it.
+
+Barroque is free and asks for nothing. If you really want to spend money, give it to the [International Committee of the Red Cross](https://www.icrc.org/en/donate), [Médecins Sans Frontières](https://www.msf.org/donate) or, in France, the [Restos du Cœur](https://www.restosducoeur.org). None of them is affiliated with this app.
