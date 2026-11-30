@@ -1,0 +1,110 @@
+# Barroque
+
+**Le musée de l'art modeste.** 85 chefs-d'œuvre redessinés LED par LED pour les 72 × 16 pixels de
+la BUSY Bar, chacun avec son cartel, sa remarque pince-sans-rire et son petit bip. Entre deux
+œuvres, le personnel du musée fait des annonces : les poubelles, la météo, les anniversaires, à
+qui le tour de la vaisselle. L'app tourne sur la BUSY Bar elle-même : ni serveur, ni compte.
+
+[English](README.md) · Français
+
+![La Grande Vague de Kanagawa, sur 72x16 LED](docs/great_wave.gif)
+
+L'avant pour la pièce, l'arrière pour vous : pendant qu'une œuvre est accrochée devant, l'écran
+arrière porte son cartel complet.
+
+![Pale Blue Dot : le cartel devant, le cartel complet et la remarque derrière](docs/both-displays.png)
+
+Maintenez **START** pour la visite guidée : un exemple de tout, avec des prénoms inventés, sans
+rien régler.
+
+Les écrans parlent **anglais, français, allemand ou espagnol** : un réglage, sans réinstaller.
+
+## La collection
+
+![Toutes les œuvres](docs/gallery.png)
+
+| Salle | Ce qu'on y voit |
+| --- | --- |
+| 1, 2 | Peinture : Hokusai, Léonard, Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
+| 3 | Légendes : sculpture, cinéma, photographie, affiches, Lascaux, la tapisserie de Bayeux |
+| 4 | Vues : aurore boréale, geyser, phare dans la tempête, Saturne, baleine au couchant... |
+| 5 | Tour du monde : les rouleaux des animaux joueurs, les Cinq Bœufs, les oies de Meïdoum, le Taj Mahal, les moaï, la Catrina, une mosaïque de Pompéi, le Point bleu pâle... |
+| 6 | Salle du soir : coquine, jamais explicite. Fermée sauf si vous l'ouvrez, éventuellement le soir seulement |
+
+Chaque image est un dessin original fait pour ce projet, en [Python](studio/README.md), d'après
+des œuvres du domaine public (plus deux photographies de la NASA et quelques scènes de notre cru).
+La galerie se joue aussi en **quiz** : l'œuvre d'abord, la réponse ensuite.
+
+### La règle des tiers sur un bandeau
+
+L'écran est quatre fois et demie plus large que haut. Chaque œuvre déclare où l'œil doit se poser,
+et un outil mesure où il se pose vraiment :
+
+![Des œuvres avec la grille des tiers](docs/thirds.png)
+
+```
+$ python -m barroque_studio lint
+85 works: 57 on a third, 11 centred on purpose, 7 without a single subject, 10 panning, 0 to fix
+```
+
+## Les annonces
+
+- **Rappels** (8) : poubelles, recyclage (une semaine sur deux au besoin), vaisselle, linge,
+  coucher, devoirs, plantes, gamelle, mettre la table, ou votre propre texte, chacun avec son
+  icône, son jingle et plusieurs façons de le dire. Un rappel peut insister jusqu'à une heure
+  donnée. **OK** veut dire *c'est fait*.
+- **Un volontaire et une série** : avec les prénoms du foyer, les corvées désignent celui dont
+  c'est le tour ; les séries se comptent et valent parfois un trophée.
+- **Météo sans rien remplir** : la barre est située par le service météo de BUSY, Open-Meteo donne
+  le détail. Frise des 24 heures, pluie, vent, gel, lever du soleil, tenue du jour. L'heure, les
+  dates et les unités suivent le lieu.
+- **Anniversaires et dates** (8) : une semaine avant, la veille, le jour même avec feu d'artifice.
+- **La phrase du jour** : vendredi 13, pleine lune, lundis.
+- **START** fait le tour : météo, anecdote, blague, dates, liste de tâches, tirage au sort, à venir.
+- **Heures calmes** : horloge tamisée et phase de la Lune.
+
+## Les boutons
+
+| Bouton | Effet |
+| --- | --- |
+| Molette | Parcourt : œuvre suivante ou précédente ; dans un message, ses écrans. Ou le volume, au choix |
+| OK | Pendant un rappel : *C'est fait !* Sinon : suivant |
+| START | Météo, anecdote, blague, dates, liste, tirage au sort, à venir |
+| START maintenu | La visite guidée |
+| OK maintenu | *À venir* : prochains rappels et rendez-vous, état de la météo et de Home Assistant |
+| Retour | Passe le message en cours. Sur la galerie, deux fois : quitte |
+
+## Home Assistant (facultatif)
+
+Adresse et jeton longue durée dans les réglages de l'app, puis au choix : trois capteurs (fenêtre
+ouverte avec le chauffage, visio en cours...), un tableau de messages (`input_text`), le calendrier
+familial, la liste de courses, et l'événement `barroque_done` envoyé quand une corvée est faite.
+Le détail, avec un exemple d'automatisation, est dans le [README anglais](README.md#home-assistant-optional).
+
+## Confidentialité
+
+Rien ne quitte la barre, sauf la demande de météo (au service météo de BUSY, qui situe la barre par
+son adresse internet, puis à Open-Meteo avec des coordonnées arrondies) et, si vous le configurez,
+les requêtes vers votre propre Home Assistant. Sur la barre : les *c'est fait* du jour, les séries,
+et si l'accueil a été montré.
+
+## Installer, construire, tester
+
+Depuis le catalogue d'apps de la BUSY Bar, ou avec le paquet d'une [release](../../releases) :
+
+```sh
+npx -p @busy-app/cli busy-cli app install com.canett.barroque.tgz --addr <ip> --password <mot de passe>
+npm install && npm test          # pour construire et tester soi-même (Node.js 22.6 ou plus)
+```
+
+La langue des écrans se choisit dans les réglages (*General, Language*). L'écran de réglages
+lui-même est en anglais, la BUSY Bar l'affichant tel que le paquet l'a écrit ;
+`node tools/build.mjs --settings fr` construit un paquet aux réglages en français.
+
+Testé dans l'[émulateur BUSY Bar](https://github.com/busy-app/busybar-emulator), firmware 1.5.1 :
+environ 300 Kio de mémoire sur les 512 auxquels une app a droit, quatre langues comprises.
+
+## Licence
+
+Code, dessins, sons et textes : [MIT](LICENSE). Données météo : [Open-Meteo](https://open-meteo.com/)
+(CC BY 4.0). Projet indépendant, sans lien avec le fabricant de la BUSY Bar.

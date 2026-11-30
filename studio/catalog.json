@@ -1,0 +1,653 @@
+{
+ "icons": {
+  "bin_black": "animations/i_bin_black.anim",
+  "bin_yellow": "animations/i_bin_yellow.anim",
+  "dishes": "animations/i_dishes.anim",
+  "laundry": "animations/i_laundry.anim",
+  "washer": "animations/i_washer.anim",
+  "video_call": "animations/i_video_call.anim",
+  "heating": "animations/i_heating.anim",
+  "plane": "animations/i_plane.anim",
+  "sun": "animations/i_sun.anim",
+  "cloudy": "animations/i_cloudy.anim",
+  "partly_cloudy": "animations/i_partly_cloudy.anim",
+  "rain": "animations/i_rain.anim",
+  "snow": "animations/i_snow.anim",
+  "storm": "animations/i_storm.anim",
+  "fog": "animations/i_fog.anim",
+  "wind": "animations/i_wind.anim",
+  "night": "animations/i_night.anim",
+  "bulb": "animations/i_bulb.anim",
+  "cake": "animations/i_cake.anim",
+  "gift": "animations/i_gift.anim",
+  "heart": "animations/i_heart.anim",
+  "bell": "animations/i_bell.anim",
+  "speech": "animations/i_speech.anim",
+  "bed": "animations/i_bed.anim",
+  "pencil": "animations/i_pencil.anim",
+  "plant": "animations/i_plant.anim",
+  "paw": "animations/i_paw.anim",
+  "plate": "animations/i_plate.anim",
+  "laugh": "animations/i_laugh.anim",
+  "dice": "animations/i_dice.anim",
+  "trophy": "animations/i_trophy.anim",
+  "question": "animations/i_question.anim"
+ },
+ "intros": {
+  "truck_black": {
+   "path": "animations/t_truck_black.anim",
+   "ms": 2267
+  },
+  "truck_yellow": {
+   "path": "animations/t_truck_yellow.anim",
+   "ms": 2267
+  },
+  "bubbles": {
+   "path": "animations/t_bubbles.anim",
+   "ms": 2500
+  },
+  "hush": {
+   "path": "animations/t_hush.anim",
+   "ms": 2200
+  },
+  "draught": {
+   "path": "animations/t_draught.anim",
+   "ms": 2286
+  },
+  "plane": {
+   "path": "animations/t_plane.anim",
+   "ms": 2143
+  },
+  "fireworks": {
+   "path": "animations/t_fireworks.anim",
+   "ms": 3000
+  }
+ },
+ "cats": {
+  "painting": "animations/c_painting.anim",
+  "print": "animations/c_print.anim",
+  "sculpture": "animations/c_sculpture.anim",
+  "drawing": "animations/c_drawing.anim",
+  "poster": "animations/c_poster.anim",
+  "cinema": "animations/c_cinema.anim",
+  "photo": "animations/c_photo.anim",
+  "prehistory": "animations/c_prehistory.anim",
+  "embroidery": "animations/c_embroidery.anim",
+  "monument": "animations/c_monument.anim",
+  "nature": "animations/c_nature.anim",
+  "cosmos": "animations/c_cosmos.anim",
+  "machine": "animations/c_machine.anim",
+  "tribute": "animations/c_tribute.anim",
+  "mosaic": "animations/c_mosaic.anim",
+  "after_dark": "animations/c_after_dark.anim"
+ },
+ "overlays": {
+  "curtain": {
+   "path": "animations/o_curtain.anim",
+   "ms": 1833
+  },
+  "dissolve": {
+   "path": "animations/o_dissolve.anim",
+   "ms": 1667
+  },
+  "iris": {
+   "path": "animations/o_iris.anim",
+   "ms": 1417
+  }
+ },
+ "arts": [
+  {
+   "key": "great_wave",
+   "room": 1,
+   "cat": "print",
+   "path": "animations/a_great_wave.anim"
+  },
+  {
+   "key": "mona_lisa",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_mona_lisa.anim"
+  },
+  {
+   "key": "raft_medusa",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_raft_medusa.anim"
+  },
+  {
+   "key": "starry_night",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_starry_night.anim"
+  },
+  {
+   "key": "sunflowers",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_sunflowers.anim"
+  },
+  {
+   "key": "scream",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_scream.anim"
+  },
+  {
+   "key": "pearl_earring",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_pearl_earring.anim"
+  },
+  {
+   "key": "impression_sunrise",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_impression_sunrise.anim"
+  },
+  {
+   "key": "japanese_bridge",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_japanese_bridge.anim"
+  },
+  {
+   "key": "water_lilies",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_water_lilies.anim"
+  },
+  {
+   "key": "liberty_leading",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_liberty_leading.anim"
+  },
+  {
+   "key": "birth_venus",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_birth_venus.anim"
+  },
+  {
+   "key": "klimt_kiss",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_klimt_kiss.anim"
+  },
+  {
+   "key": "grande_jatte",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_grande_jatte.anim"
+  },
+  {
+   "key": "mondrian",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_mondrian.anim"
+  },
+  {
+   "key": "wanderer",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_wanderer.anim"
+  },
+  {
+   "key": "gleaners",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_gleaners.anim"
+  },
+  {
+   "key": "tower_babel",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_tower_babel.anim"
+  },
+  {
+   "key": "poppy_field",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_poppy_field.anim"
+  },
+  {
+   "key": "bedroom_arles",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_bedroom_arles.anim"
+  },
+  {
+   "key": "angelus",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_angelus.anim"
+  },
+  {
+   "key": "paris_rainy_day",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_paris_rainy_day.anim"
+  },
+  {
+   "key": "thinker",
+   "room": 2,
+   "cat": "sculpture",
+   "path": "animations/a_thinker.anim"
+  },
+  {
+   "key": "milkmaid",
+   "room": 2,
+   "cat": "painting",
+   "path": "animations/a_milkmaid.anim"
+  },
+  {
+   "key": "creation_adam",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_creation_adam.anim"
+  },
+  {
+   "key": "last_supper",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_last_supper.anim"
+  },
+  {
+   "key": "hunters_snow",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_hunters_snow.anim"
+  },
+  {
+   "key": "night_watch",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_night_watch.anim"
+  },
+  {
+   "key": "earthly_delights",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_earthly_delights.anim"
+  },
+  {
+   "key": "wheatfield_crows",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_wheatfield_crows.anim"
+  },
+  {
+   "key": "cafe_terrace",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_cafe_terrace.anim"
+  },
+  {
+   "key": "gare_saint_lazare",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_gare_saint_lazare.anim"
+  },
+  {
+   "key": "haystacks",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_haystacks.anim"
+  },
+  {
+   "key": "fifer",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_fifer.anim"
+  },
+  {
+   "key": "swing",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_swing.anim"
+  },
+  {
+   "key": "napoleon_alps",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_napoleon_alps.anim"
+  },
+  {
+   "key": "trip_moon",
+   "room": 3,
+   "cat": "cinema",
+   "path": "animations/a_trip_moon.anim"
+  },
+  {
+   "key": "train_arrival",
+   "room": 3,
+   "cat": "cinema",
+   "path": "animations/a_train_arrival.anim"
+  },
+  {
+   "key": "horse_motion",
+   "room": 3,
+   "cat": "photo",
+   "path": "animations/a_horse_motion.anim"
+  },
+  {
+   "key": "tiger_surprised",
+   "room": 3,
+   "cat": "painting",
+   "path": "animations/a_tiger_surprised.anim"
+  },
+  {
+   "key": "bayeux",
+   "room": 3,
+   "cat": "embroidery",
+   "path": "animations/a_bayeux.anim"
+  },
+  {
+   "key": "lascaux",
+   "room": 3,
+   "cat": "prehistory",
+   "path": "animations/a_lascaux.anim"
+  },
+  {
+   "key": "vitruvian_man",
+   "room": 3,
+   "cat": "drawing",
+   "path": "animations/a_vitruvian_man.anim"
+  },
+  {
+   "key": "winged_victory",
+   "room": 3,
+   "cat": "sculpture",
+   "path": "animations/a_winged_victory.anim"
+  },
+  {
+   "key": "statue_liberty",
+   "room": 3,
+   "cat": "sculpture",
+   "path": "animations/a_statue_liberty.anim"
+  },
+  {
+   "key": "chat_noir",
+   "room": 3,
+   "cat": "poster",
+   "path": "animations/a_chat_noir.anim"
+  },
+  {
+   "key": "jean_moulin",
+   "room": 4,
+   "cat": "tribute",
+   "path": "animations/a_jean_moulin.anim"
+  },
+  {
+   "key": "geyser",
+   "room": 4,
+   "cat": "nature",
+   "path": "animations/a_geyser.anim"
+  },
+  {
+   "key": "aurora",
+   "room": 4,
+   "cat": "nature",
+   "path": "animations/a_aurora.anim"
+  },
+  {
+   "key": "eiffel_tower",
+   "room": 4,
+   "cat": "monument",
+   "path": "animations/a_eiffel_tower.anim"
+  },
+  {
+   "key": "mont_saint_michel",
+   "room": 4,
+   "cat": "monument",
+   "path": "animations/a_mont_saint_michel.anim"
+  },
+  {
+   "key": "lighthouse",
+   "room": 4,
+   "cat": "monument",
+   "path": "animations/a_lighthouse.anim"
+  },
+  {
+   "key": "chambord",
+   "room": 4,
+   "cat": "monument",
+   "path": "animations/a_chambord.anim"
+  },
+  {
+   "key": "lavender",
+   "room": 4,
+   "cat": "nature",
+   "path": "animations/a_lavender.anim"
+  },
+  {
+   "key": "balloons",
+   "room": 4,
+   "cat": "machine",
+   "path": "animations/a_balloons.anim"
+  },
+  {
+   "key": "rocket",
+   "room": 4,
+   "cat": "machine",
+   "path": "animations/a_rocket.anim"
+  },
+  {
+   "key": "saturn",
+   "room": 4,
+   "cat": "cosmos",
+   "path": "animations/a_saturn.anim"
+  },
+  {
+   "key": "whale",
+   "room": 4,
+   "cat": "nature",
+   "path": "animations/a_whale.anim"
+  },
+  {
+   "key": "pyramids",
+   "room": 4,
+   "cat": "monument",
+   "path": "animations/a_pyramids.anim"
+  },
+  {
+   "key": "volcano",
+   "room": 4,
+   "cat": "nature",
+   "path": "animations/a_volcano.anim"
+  },
+  {
+   "key": "steam_train",
+   "room": 4,
+   "cat": "machine",
+   "path": "animations/a_steam_train.anim"
+  },
+  {
+   "key": "loire",
+   "room": 4,
+   "cat": "nature",
+   "path": "animations/a_loire.anim"
+  },
+  {
+   "key": "frolicking_animals",
+   "room": 5,
+   "cat": "drawing",
+   "path": "animations/a_frolicking_animals.anim"
+  },
+  {
+   "key": "five_oxen",
+   "room": 5,
+   "cat": "painting",
+   "path": "animations/a_five_oxen.anim"
+  },
+  {
+   "key": "meidum_geese",
+   "room": 5,
+   "cat": "painting",
+   "path": "animations/a_meidum_geese.anim"
+  },
+  {
+   "key": "sudden_shower",
+   "room": 5,
+   "cat": "print",
+   "path": "animations/a_sudden_shower.anim"
+  },
+  {
+   "key": "red_fuji",
+   "room": 5,
+   "cat": "print",
+   "path": "animations/a_red_fuji.anim"
+  },
+  {
+   "key": "great_wall",
+   "room": 5,
+   "cat": "monument",
+   "path": "animations/a_great_wall.anim"
+  },
+  {
+   "key": "taj_mahal",
+   "room": 5,
+   "cat": "monument",
+   "path": "animations/a_taj_mahal.anim"
+  },
+  {
+   "key": "tutankhamun",
+   "room": 5,
+   "cat": "sculpture",
+   "path": "animations/a_tutankhamun.anim"
+  },
+  {
+   "key": "moai",
+   "room": 5,
+   "cat": "monument",
+   "path": "animations/a_moai.anim"
+  },
+  {
+   "key": "savanna",
+   "room": 5,
+   "cat": "nature",
+   "path": "animations/a_savanna.anim"
+  },
+  {
+   "key": "american_gothic",
+   "room": 5,
+   "cat": "painting",
+   "path": "animations/a_american_gothic.anim"
+  },
+  {
+   "key": "catrina",
+   "room": 5,
+   "cat": "print",
+   "path": "animations/a_catrina.anim"
+  },
+  {
+   "key": "black_square",
+   "room": 5,
+   "cat": "painting",
+   "path": "animations/a_black_square.anim"
+  },
+  {
+   "key": "sistine_cherubs",
+   "room": 5,
+   "cat": "painting",
+   "path": "animations/a_sistine_cherubs.anim"
+  },
+  {
+   "key": "cave_canem",
+   "room": 5,
+   "cat": "mosaic",
+   "path": "animations/a_cave_canem.anim"
+  },
+  {
+   "key": "pale_blue_dot",
+   "room": 5,
+   "cat": "photo",
+   "path": "animations/a_pale_blue_dot.anim"
+  },
+  {
+   "key": "earthrise",
+   "room": 5,
+   "cat": "photo",
+   "path": "animations/a_earthrise.anim"
+  },
+  {
+   "key": "the_bolt",
+   "room": 6,
+   "cat": "after_dark",
+   "path": "animations/a_the_bolt.anim"
+  },
+  {
+   "key": "rodin_kiss",
+   "room": 6,
+   "cat": "after_dark",
+   "path": "animations/a_rodin_kiss.anim"
+  },
+  {
+   "key": "the_waltz",
+   "room": 6,
+   "cat": "after_dark",
+   "path": "animations/a_the_waltz.anim"
+  },
+  {
+   "key": "rocking_caravan",
+   "room": 6,
+   "cat": "after_dark",
+   "path": "animations/a_rocking_caravan.anim"
+  },
+  {
+   "key": "folding_screen",
+   "room": 6,
+   "cat": "after_dark",
+   "path": "animations/a_folding_screen.anim"
+  },
+  {
+   "key": "do_not_disturb",
+   "room": 6,
+   "cat": "after_dark",
+   "path": "animations/a_do_not_disturb.anim"
+  }
+ ],
+ "jingles": {
+  "beep": "sounds/j_beep.snd",
+  "bubbles": "sounds/j_bubbles.snd",
+  "hush": "sounds/j_hush.snd",
+  "fanfare": "sounds/j_fanfare.snd",
+  "ding": "sounds/j_ding.snd",
+  "siren": "sounds/j_siren.snd",
+  "liftoff": "sounds/j_liftoff.snd"
+ },
+ "beeps": [
+  "sounds/b_boing.snd",
+  "sounds/b_honk.snd",
+  "sounds/b_honk_honk.snd",
+  "sounds/b_bloop.snd",
+  "sounds/b_chirp.snd",
+  "sounds/b_cuckoo.snd",
+  "sounds/b_tada.snd",
+  "sounds/b_glissando.snd",
+  "sounds/b_slide.snd",
+  "sounds/b_coin.snd",
+  "sounds/b_robot.snd",
+  "sounds/b_hiccup.snd",
+  "sounds/b_duck.snd",
+  "sounds/b_triangle.snd",
+  "sounds/b_xylophone.snd",
+  "sounds/b_ufo.snd",
+  "sounds/b_cricket.snd",
+  "sounds/b_drop.snd",
+  "sounds/b_sonar.snd",
+  "sounds/b_spring.snd",
+  "sounds/b_jump.snd",
+  "sounds/b_knock_knock.snd",
+  "sounds/b_chime.snd",
+  "sounds/b_kazoo.snd",
+  "sounds/b_harp.snd",
+  "sounds/b_soap_bubble.snd",
+  "sounds/b_surprise_1.snd",
+  "sounds/b_surprise_2.snd",
+  "sounds/b_surprise_3.snd",
+  "sounds/b_surprise_4.snd",
+  "sounds/b_surprise_5.snd",
+  "sounds/b_surprise_6.snd"
+ ]
+}

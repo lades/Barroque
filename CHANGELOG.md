@@ -1,0 +1,33 @@
+# Changelog
+
+## 1.0.0
+
+First public release, as Barroque. (It grew out of a private household display called Maison.)
+
+**The museum**
+- 85 works in six rooms, each redrawn for 72x16 LEDs and composed on the rule of thirds, with a
+  label, a deadpan remark and a beep; quiz mode; curtain, dissolve and iris transitions.
+- The wheel browses the gallery, forwards and back.
+- The back display carries the full label, whole messages, what is coming up, and the keys.
+- A guided tour (START held): one of everything, with made-up names, nothing to set up.
+- The after-dark room is closed unless opened.
+- The screens in English, French, German or Spanish, chosen in the settings, switched without
+  reinstalling. The settings screen is in English (or French, with a package built for it).
+
+**The announcements**
+- Reminders with icons, jingles, intros and several ways of saying each; nagging until done.
+- First names of the household: a volunteer for chores, streaks and trophies, the draw.
+- Weather with nothing to fill in (BUSY's weather service places the bar, Open-Meteo gives the
+  detail, BUSY's forecast stands in when Open-Meteo is out of reach); dress code, sunrise and sunset.
+- Clock, date order and units follow the place ("auto"), or are set by hand.
+- Birthdays and dates, the line of the day, the full moon, quiet hours with the phase of the Moon.
+- Home Assistant: sensors, a message board, the family calendar, the to-do list, and the
+  `barroque_done` event when a chore is done.
+
+**Under the hood**
+- Every word in `locales/`, every picture and sound drawn by the Python studio in `studio/`.
+- The four languages are shipped squeezed with a shared dictionary and opened one piece at a
+  time: about 300 KiB of heap in all, four languages included.
+- A simulator (77 checks over a simulated week, in each language), a locale checker, a
+  composition linter, a heap estimate under JerryScript.
+- Tested in the BUSY Bar Emulator on firmware 1.5.1.

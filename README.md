@@ -1,0 +1,183 @@
+# Barroque
+
+**The museum of modest art.** 85 masterpieces redrawn LED by LED for the 72 × 16 pixels of the
+BUSY Bar, with a museum label, a deadpan remark and a little beep for each. Between two works,
+the museum staff makes announcements: the bins, the weather, birthdays, whose turn it is to do
+the dishes. It runs on the BUSY Bar itself: no server, no account, nothing to install elsewhere.
+
+![The Great Wave off Kanagawa, on 72x16 LEDs](docs/great_wave.gif)
+
+Front for the room, back for you: while a work hangs on the front, the back display carries its
+full label.
+
+![Pale Blue Dot: the label on the front, the full label and remark on the back](docs/both-displays.png)
+
+Hold **START** for the guided tour: one of everything, with made-up names, nothing to set up.
+
+The screens speak **English, French, German or Spanish**: one setting, no reinstall.
+
+## The collection
+
+![Every work of the gallery](docs/gallery.png)
+
+| Room | What hangs there |
+| --- | --- |
+| 1, 2 | Paintings: Hokusai, Leonardo, Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
+| 3 | Legends: sculpture, cinema, photography, posters, Lascaux, the Bayeux Tapestry |
+| 4 | Views: aurora, geyser, a lighthouse in a storm, Saturn, a whale at sunset... |
+| 5 | Around the world: the Frolicking Animals scrolls, Five Oxen, the Meidum geese, the Taj Mahal, the moai, Catrina, a Pompeii mosaic, the Pale Blue Dot... |
+| 6 | After dark: cheeky, never explicit. Closed unless you open it, and then possibly only in the evening |
+
+Every picture is an original drawing made for this project, in [Python](studio/README.md), after
+works in the public domain (plus two NASA photographs and a few scenes of our own). Most are
+animated; the wide ones are slow pans. The gallery can also be played as a **quiz**: the work
+first, the answer later.
+
+### Composition: the rule of thirds on a strip
+
+The screen is four and a half times wider than tall. A subject parked dead centre leaves two idle
+halves; on a third it gets room to look, walk or point into. Every work declares where the eye
+should land, and a linter measures where it actually does (contrast with the row, plus motion):
+
+![Works with the thirds grid](docs/thirds.png)
+
+```
+$ python -m barroque_studio lint
+85 works: 57 on a third, 11 centred on purpose, 7 without a single subject, 10 panning, 0 to fix
+```
+
+Symmetrical works (the Taj Mahal, the Black Square) say so and stay centred. The linter also
+flags pictures that would dazzle: too many bright LEDs at once.
+
+## The announcements
+
+- **Reminders** (8 slots): bins, recycling (every other week if need be), dishes, laundry,
+  bedtime, homework, plants, the pet's dinner, laying the table, or your own text. Each has its
+  icon, its jingle, sometimes a full-screen intro (the bin lorry drives in), and half a dozen ways
+  of saying it: *"Bins don't take themselves out. We checked."* A reminder can nag every N minutes
+  until a given time. **OK** means *done*, and the nagging stops for the day.
+- **A volunteer and a streak.** Give it the first names of the household and chore reminders name
+  whose turn it is. Chores done several scheduled days running earn a count, and now and then a trophy.
+- **Weather**, with nothing to fill in: the bar is placed by BUSY's own weather service, then
+  [Open-Meteo](https://open-meteo.com/) gives the detail. A 24-hour chart, then rain spans,
+  wind, frost, sunrise or sunset, and a closing line: a remark or the dress code
+  (*"Dress code: the big coat. Yes, that one."*). Clock, dates and units follow the place:
+  a bar in Chicago gets 12 hours and °F without being told.
+- **Birthdays and dates** (8 slots): a week before, the day before, on the day (with the age if
+  the year is given), fireworks and a fanfare on the day itself.
+- **The line of the day**: Friday the 13th, the full moon (computed), Pi Day, Mondays.
+- **START** goes round: weather, a fun fact, a joke, the dates, the to-do list, *who does it?*
+  (a name drawn at random, with suspense), what is coming up.
+- **Quiet hours**: no message, no sound, a dimmed clock with the phase of the Moon.
+
+![The clock: time, date and weather on the front, what is coming up on the back](docs/both-clock.png)
+
+## Buttons
+
+| Button | What it does |
+| --- | --- |
+| Wheel | Browses: the next or the previous work; in a message, its screens. Can be set to the volume instead |
+| OK | During a reminder: *Done!* Otherwise: next |
+| START | Round and round: weather, fact, joke, dates, to-do list, the draw, coming up |
+| START, held | The guided tour |
+| OK, held | *Coming up*: the next reminders and events, and how weather and Home Assistant are doing |
+| BACK | Skips the current message. On the gallery, twice: leaves |
+
+## Home Assistant (optional)
+
+1. In Home Assistant: your profile, Security, *Long-lived access tokens*, create one.
+2. In the app's settings: the address (prefer the IP address, e.g. `http://192.0.2.10:8123`) and the token.
+3. Then any of these:
+   - **Sensors** (3): an entity, the state that triggers (`on`; several: `on,open`; all but: `!off`),
+     an optional condition (*only if* `climate.home` *is* `heat`), a message, and how long it stays:
+     once, for as long as it is true, or every so often. *"Who is it about?"* names the person in
+     messages such as *Sam is on a call*.
+   - **Message board**: an `input_text` entity. Whatever an automation writes there is shown once:
+     `Dinner at 8`, or `Pizza | Dinner at 8` for a title of your own.
+   - **Family calendar**: a `calendar` entity. Today's events join the morning announcements, and
+     *Coming up* lists the next ones.
+   - **To-do list**: a `todo` entity (the shopping list). START shows what is left on it.
+   - **Your own texts** may quote a state: `{ha:sensor.living_room_temperature}`, with `|round`,
+     `|name`, and for dates `|day` (*on Thursday*) or `|time`.
+4. When a chore is marked done, Home Assistant receives the event `barroque_done`, with the
+   message, who was named and the streak:
+
+```yaml
+automation:
+  - alias: "Bins out: lights off in the garage"
+    trigger:
+      - platform: event
+        event_type: barroque_done
+        event_data:
+          message: trash
+    action:
+      - service: light.turn_off
+        target:
+          entity_id: light.garage
+```
+
+The app asks Home Assistant every 30 seconds by default; a BUSY Bar app cannot be called.
+
+## Privacy
+
+Barroque keeps nothing about you anywhere but on the BUSY Bar.
+
+- **Weather**: with *Current location*, the BUSY Bar asks BUSY's weather service, which places it
+  by its internet address. The rounded coordinates then go to Open-Meteo for the forecast. With a
+  place set in the settings, only Open-Meteo is asked.
+- **Home Assistant**: the bar talks to your Home Assistant on your network, with your token,
+  and to nothing else.
+- **On the bar**: today's *done*, the streaks and whether the welcome was shown. That is all.
+
+## Installing
+
+From the BUSY Bar's Apps Catalog, or with the package of a [release](../../releases):
+
+```sh
+npx -p @busy-app/cli busy-cli app install com.canett.barroque.tgz                    # over USB
+npx -p @busy-app/cli busy-cli app install com.canett.barroque.tgz --addr <ip> --password <password>
+```
+
+Then: selector on **APPS**, *Barroque*, OK. Settings are in the BUSY Bar web interface (Apps,
+Barroque); the app reads them again every five minutes. *General, Language* sets the language of
+the screens. The settings screen itself is in English, since the BUSY Bar shows it as the package
+wrote it; `node tools/build.mjs --settings fr` builds a package with French settings.
+
+The texts on screen are written with accents and folded to plain letters on the way: the fonts of
+current firmware draw ASCII and the degree sign only. If a later firmware draws more, switch
+*Accented letters* on.
+
+## Building and testing
+
+```sh
+npm install
+npm test                         # locales, types, the package, and a simulated week in each language
+npm run build                    # dist/com.canett.barroque.tgz
+npx busy-cli app install dist/com.canett.barroque.tgz --addr 127.0.0.1:8640   # the BUSY Bar Emulator
+```
+
+Node.js 22.6 or later. `src/generated/` and `src/appmeta/` are written by `tools/build.mjs` and
+committed, so that a plain `busy-cli build` works, as the Apps Catalog does it. Python is only
+needed to change the pictures and sounds (see [studio/README.md](studio/README.md)).
+
+| Where | What |
+| --- | --- |
+| `src/` | The app (TypeScript). `main.ts` runs the show, `content.ts` builds each screen, `screens.ts` lays out the front, `back.ts` the back, `display.ts` sends only what changed, `i18n.ts` opens the language in use |
+| `locales/<code>/` | Every word: `app.json` (messages, weather, facts, jokes, almanac), `gallery.json` (titles and remarks), `settings.json` (the settings screen) |
+| `tools/model.mjs` | What does not depend on the language: how each message looks and sounds, the shape of the settings |
+| `tools/build.mjs` | Checks the locales, writes the generated sources, runs `busy-cli` |
+| `tools/squeeze.mjs` | Packs the four languages with a shared dictionary, so that they fit in memory |
+| `tools/simulate.mjs` | A fake BUSY Bar, BUSY weather, Open-Meteo and Home Assistant, and a week in a few seconds: 77 checks |
+| `tools/heap.mjs` | The same day under a bare JerryScript, with its memory statistics |
+| `studio/` | The drawing and sound studio: pictures, icons, jingles, the composition linter |
+| `screenshots/` | Taken in the BUSY Bar Emulator, for the catalog |
+
+Tested in the [BUSY Bar Emulator](https://github.com/busy-app/busybar-emulator) on firmware 1.5.1:
+about 300 KiB of the 512 KiB an app may use, four languages included (each costs about 20 KiB;
+`node tools/build.mjs --languages en,fr` ships fewer).
+
+## Credits and licence
+
+Code, drawings, sounds and texts: [MIT](LICENSE). Weather data by
+[Open-Meteo](https://open-meteo.com/) (CC BY 4.0). An independent project, not affiliated with
+the makers of the BUSY Bar.

@@ -1,0 +1,466 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "description": "The museum of modest art: 85 masterpieces in 72x16 pixels, between notices about the bins, the weather and birthdays",
+    "place_auto": "Current location",
+    "city": { "name": "London", "lat": 51.507, "lon": -0.128 },
+    "clock": "24",
+    "temp": "c",
+    "wind": "kmh",
+    "date_order": "dmy"
+  },
+  "translit": {},
+  "format": {
+    "days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "days_short": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "months_short": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "date": "{wd} {d} {mon}",
+    "date_mdy": "{wd} {mon} {d}",
+    "time24": "{hh}:{mm}",
+    "time24_hour": "{hh}:00",
+    "time12": "{h}:{mm}{ap}",
+    "time12_hour": "{h}{ap}",
+    "am": "am",
+    "pm": "pm",
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "on_weekday": "on {weekday}",
+    "on_date": "on {weekday} {d} {month}",
+    "on_date_mdy": "on {weekday}, {month} {d}"
+  },
+  "ui": {
+    "done": "Done!",
+    "done_streak": "Done! {n} in a row",
+    "quit": "Again = quit",
+    "volume": "Volume {v}",
+    "muted": "Muted",
+    "upcoming": "COMING UP",
+    "nothing": "No reminder set",
+    "today_short": "today",
+    "tomorrow_short": "tomorrow",
+    "in_days": "in {j} d",
+    "cuckoo": "Cuckoo! {time}",
+    "board": "MESSAGE",
+    "quiz_title": "QUIZ",
+    "quiz": [
+      "Guess the work. Answer in a moment.",
+      "Who made this? No peeking.",
+      "Title? Artist? You have until the end of the picture."
+    ],
+    "answer": "IT WAS",
+    "draw_title": "THE DRAW",
+    "draw_wait": ["Shuffling the names...", "Fate is thinking..."],
+    "draw": [
+      "Fate has spoken: {name}.",
+      "{name}. Complaints should be addressed to chance.",
+      "And the winner is... {name}. Congratulations, sort of.",
+      "{name}, by unanimous decision of a random number."
+    ],
+    "draw_empty": "No names yet: Settings > Household.",
+    "volunteer": ["Volunteer of the day: {name}.", "{name} has been volunteered.", "Chance says it is {name}'s turn."],
+    "streak_title": "STREAK",
+    "streak": [
+      "{n} in a row. Expert level.",
+      "{n} times running. The neighbours are impressed.",
+      "{n} in a row: this is becoming a habit."
+    ],
+    "no_dates": "No dates saved: Settings > Birthdays and dates.",
+    "weather_wait": "Weather loading...",
+    "weather_down": "No weather: {why}",
+    "welcome": "Welcome to Barroque, the museum of modest art. Hold START for the guided tour.",
+    "tour_title": "GUIDED TOUR",
+    "tour_start": [
+      "The tour starts now. Please do not touch the LEDs.",
+      "Welcome, and mind your head: the museum is 16 pixels high."
+    ],
+    "tour_end": [
+      "End of the tour. The gift shop is closed. It always was.",
+      "That was the tour. Please exit through the gift shop, which does not exist."
+    ],
+    "demo_board": "Pizza | Dinner at 8. Whoever is late lays the table.",
+    "demo_name": "Sam",
+    "demo_birthday": "Ada",
+    "agenda_title": "TODAY",
+    "todo_title": "TO DO",
+    "todo_empty": "Nothing left on the list. Suspicious.",
+    "room": "ROOM {n}",
+    "rooms": { "1": "Masterpieces", "2": "More paintings", "3": "Legends", "4": "Views", "5": "Around the world", "6": "After dark" },
+    "cats": {
+      "painting": "Painting", "print": "Print", "sculpture": "Sculpture", "drawing": "Drawing", "poster": "Poster",
+      "cinema": "Cinema", "photo": "Photograph", "prehistory": "Prehistory", "embroidery": "Embroidery",
+      "monument": "Monument", "nature": "Nature", "cosmos": "Space", "machine": "Machine", "tribute": "Tribute",
+      "mosaic": "Mosaic", "after_dark": "After dark"
+    },
+    "key_browse": "WHEEL browse",
+    "key_volume": "WHEEL volume",
+    "key_next": "OK next",
+    "key_done": "OK done",
+    "key_skip": "BACK skip",
+    "key_info": "START info",
+    "key_tour": "hold START: tour"
+  },
+  "status": {
+    "weather_at": "Weather from {time}",
+    "weather_down": "No weather ({why})",
+    "weather_wait": "Weather pending",
+    "ha_off": "Home Assistant not set up",
+    "ha_err": "Home Assistant: {why}",
+    "ha_ok": "Home Assistant OK ({n} entities)",
+    "ha_wait": "Home Assistant: connecting",
+    "defaults": "Default settings ({why})",
+    "screen": "Display: {why}"
+  },
+  "weather": {
+    "groups": {
+      "sun": { "label": "sunny", "comments": [
+        "Blazing sunshine. No excuse for staying on the sofa.",
+        "Sunglasses advised. Excuses not accepted.",
+        "It's a lovely day. Enjoy it, it won't last.",
+        "The sun is out. So should you be."
+      ] },
+      "night": { "label": "clear night", "comments": [
+        "Clear sky: ideal for counting stars, not sheep.",
+        "Clear night. The Moon is on duty."
+      ] },
+      "partly": { "label": "sunny spells", "comments": [
+        "The sun is playing hide-and-seek. It cheats a little.",
+        "Clouds and sun are sharing the sky. Joint custody."
+      ] },
+      "cloudy": { "label": "cloudy", "comments": [
+        "Grey sky, sunny disposition (if possible).",
+        "Overcast. The sun is working from home.",
+        "Cloudy. The sky has pulled the duvet up."
+      ] },
+      "rain": { "label": "rain", "comments": [
+        "Umbrella advised. Hairstyle: no guarantee.",
+        "It's raining. The snails are delighted.",
+        "Rain on the programme. Wellies finally get their moment of glory."
+      ] },
+      "showers": { "label": "showers", "comments": [
+        "Showers: the sky turns the tap on and off at random.",
+        "Umbrella in the bag. Just in case. And there will be a case."
+      ] },
+      "storm": { "label": "thunderstorm", "comments": [
+        "Thunderstorm: unplug, come inside, wait.",
+        "Thunder on the programme. The cat has already made arrangements under the bed."
+      ] },
+      "snow": { "label": "snow", "comments": [
+        "Snow! Hat, gloves, and careful on the roads.",
+        "It's snowing. Snowmen are recruiting."
+      ] },
+      "fog": { "label": "fog", "comments": [
+        "Fog: about as clear as flat-pack furniture instructions.",
+        "Pea soup out there. Headlights on, patience too."
+      ] },
+      "wind": { "label": "windy", "comments": [
+        "Strong wind: hold on to your hats and your bins.",
+        "Blowing a gale. The washing on the line may go on holiday."
+      ] },
+      "hail": { "label": "hail", "comments": ["Hail forecast: the car would rather be in the garage."] }
+    },
+    "rain_later": [
+      "Rain is coming later: enjoy the dry while it lasts.",
+      "Umbrella needed later. At least the sky gave notice.",
+      "Washing outside? It has until the shower to dry.",
+      "Dry for now. The forecast has other plans."
+    ],
+    "snow_later": ["Snow arriving later: hats and gloves within reach."],
+    "frost": ["Frost on the programme. The windscreen awaits.", "It's freezing. Gloves are not optional."],
+    "heat": ["Heatwave: water compulsory, nap recommended.", "It's going to be very hot. Shutters closed, cold water, slow movements."],
+    "warm": ["Hot today: water bottle in the bag."],
+    "now": "{place} {time}: {temp}, {label}.",
+    "range": "High {max} {max_at}, low {min} {min_at}.",
+    "at": "({time})",
+    "at_tomorrow": "(tomorrow {time})",
+    "rain": "Rain {spans}.",
+    "snow": "Snow {spans}.",
+    "span": "{from}-{to}",
+    "span_one": "around {time}",
+    "span_tomorrow": "tomorrow {span}",
+    "mm": "{span}, {mm} mm",
+    "then": " then ",
+    "dry": "No rain for 24 hours.",
+    "wind": "Wind {speed} {at}.",
+    "frost_at": "Frost {at}.",
+    "sunrise": "Sunrise {time}.",
+    "sunset": "Sunset {time}.",
+    "kmh": "{v} km/h",
+    "mph": "{v} mph",
+    "outfit": {
+      "freezing": ["Dress code: everything in the wardrobe.", "Dress code: onion. Several layers."],
+      "cold": ["Dress code: coat, scarf, and a little courage.", "Dress code: the big coat. Yes, that one."],
+      "cool": ["Dress code: a jumper, as grandma would insist.", "Dress code: jacket. You will thank yourself by evening."],
+      "mild": ["Dress code: whatever was on the chair.", "Dress code: light jacket, heavy optimism."],
+      "warm": ["Dress code: T-shirt. The jumper can stay home and sulk.", "Dress code: short sleeves, long drinks."],
+      "hot": ["Dress code: the legal minimum.", "Dress code: shorts, hat, shade."],
+      "rain": ["Plus an umbrella.", "And something waterproof."],
+      "wind": ["And nothing that can fly away."]
+    }
+  },
+  "messages": {
+    "weather": { "name": "Today's weather", "title": "WEATHER", "variants": [] },
+    "fact": { "name": "Fun fact", "title": "FUN FACT", "variants": [] },
+    "joke": { "name": "Joke", "title": "JOKE", "variants": [] },
+    "dates": { "name": "Birthdays and dates", "title": "DATES", "variants": [] },
+    "trash": { "name": "Take out the bins", "title": "BIN NIGHT", "variants": [
+      "Tonight the bin has a date with the kerb.",
+      "Bins don't take themselves out. We checked.",
+      "Bin out before dark. The flies will vote against.",
+      "The lorry comes tomorrow morning. It waits for no one.",
+      "Operation Black Bag: deployment to the kerb, tonight.",
+      "A reminder you can smell: the bin, now.",
+      "The bin would like some fresh air. Once a week is not much to ask.",
+      "Clue: it's grey, it has wheels, and it should be outside."
+    ] },
+    "recycling": { "name": "Take out the recycling", "title": "RECYCLING", "variants": [
+      "Tonight the cardboard goes travelling. The recycling bin goes with it.",
+      "Recycling out: the planet says thanks, so do the neighbours.",
+      "The bottles want a second life. It starts at the kerb.",
+      "The sorting is done. Only the athletic part remains: wheeling it out.",
+      "Packaging, cardboard, good conscience: all in the bin, and out it goes.",
+      "Recycling starts with a simple gesture: pushing a bin to the kerb.",
+      "The recycling bin is full of good intentions. Take them out."
+    ] },
+    "dishes": { "name": "Do the dishes", "title": "DISHES", "variants": [
+      "The dishes can't be washed by thought alone. We tried.",
+      "The sink has reached maximum capacity. Evacuation requested.",
+      "The plates are waiting. No hard feelings, but plenty of leftovers.",
+      "A pile of plates going up is impressive. Going down is better.",
+      "Foam, rinse, dry: tonight's trilogy.",
+      "The dishwasher is hungry, and it has no hands.",
+      "A little aquagym over the sink?",
+      "Kitchen open. Apron optional, motivation compulsory."
+    ] },
+    "laundry": { "name": "Fold the laundry", "title": "LAUNDRY", "variants": [
+      "Clean laundry doesn't fold itself. Sadly.",
+      "Mountain of laundry detected. Folding expedition required.",
+      "The orphan socks are waiting for their partners.",
+      "Fold, put away, repeat. The circle of life (and of the washing machine).",
+      "The basket is overflowing. The sofa is not a wardrobe.",
+      "A folded T-shirt is a happy T-shirt. Spread some happiness.",
+      "The laundry is dry. It is waiting for some attention, like everyone else."
+    ] },
+    "washer": { "name": "Washing machine finished", "title": "WASHER", "variants": [
+      "The machine has finished. Wet laundry doesn't like to wait.",
+      "Cycle complete. Hang it out before it smells like a cupboard.",
+      "The washing machine has done its bit. Your turn.",
+      "Programme over. The socks are ready to escape."
+    ] },
+    "quiet": { "name": "Quiet please (call in progress)", "title": "SHHH!", "variants": [
+      "{who} is on a call: silence, a meeting is happening.",
+      "Video call in progress. Smile if you walk behind. Or better: don't walk behind.",
+      "Office open. Noise closed.",
+      "{who} is working. Yes, really. No noise.",
+      "Call mode on: we whisper and we tiptoe.",
+      "Meeting in progress: vacuuming and pillow fights are postponed.",
+      "Microphone on, ears wide open. Discretion, please."
+    ] },
+    "heating": { "name": "Close the windows (heating on)", "title": "HEATING", "variants": [
+      "Heating on: we are not heating the garden.",
+      "Windows closed, please. The radiators don't work for the birds.",
+      "Draught detected. The thermostat weeps in silence.",
+      "Close the windows: winter is not invited.",
+      "An open door is a radiator working for nothing.",
+      "The heat is escaping. Close the door behind it.",
+      "{window} open and the heating on. The meter is grinning."
+    ] },
+    "away": { "name": "Someone is away", "title": "AWAY", "variants": [
+      "{who} is away, back {back}. Behave (or be discreet).",
+      "{who} is on a mission, back {back}. The fridge remains under surveillance.",
+      "{who} has left, the rules have stayed. Back {back}.",
+      "{who} is away, back {back}. A good time to tidy up: nobody will know.",
+      "Away, back {back}. The remote control is still not a free-for-all.",
+      "{who} returns {back}. Until then, it's the interim team.",
+      "Somebody is away. The fridge remains under surveillance, homework too."
+    ] },
+    "bedtime": { "name": "Bedtime", "title": "BEDTIME", "variants": [
+      "Bedtime. The bed has been waiting all day.",
+      "Teeth, pyjamas, bed. In that order.",
+      "The day is over. Complaints can be filed tomorrow.",
+      "Bedtime: negotiations are closed.",
+      "Lights out soon. The monsters under the bed have finished their shift.",
+      "One more chapter, then sleep. One. Not four.",
+      "Screens off. The pillow has better content."
+    ] },
+    "homework": { "name": "Homework", "title": "HOMEWORK", "variants": [
+      "Homework time. It won't do itself, and the dog won't eat it.",
+      "Books open, phones closed.",
+      "Homework: the sooner it starts, the sooner it's over. Science.",
+      "The exercise book is feeling lonely.",
+      "Today's mission: homework. Reward: the rest of the evening.",
+      "The pencil case is ready. Are you?"
+    ] },
+    "plants": { "name": "Water the plants", "title": "PLANTS", "variants": [
+      "The plants are thirsty. They are too polite to say so.",
+      "Watering day. The ficus is counting on you.",
+      "A plant never complains. That is exactly the problem.",
+      "Water for the plants. Not coffee. Water.",
+      "The basil is staging a wilt-in. Water required.",
+      "Green things, wet things: make it happen."
+    ] },
+    "pet": { "name": "Feed the pet", "title": "FEEDING", "variants": [
+      "Someone furry is staring at an empty bowl.",
+      "Feeding time. The begging look has started.",
+      "The bowl is empty. The drama is full.",
+      "Dinner for the four-legged resident.",
+      "The pet has been starving for at least ten minutes. Allegedly.",
+      "Food in the bowl, peace in the house."
+    ] },
+    "table": { "name": "Dinner / lay the table", "title": "DINNER", "variants": [
+      "Dinner's ready! Whoever arrives last does the dishes.",
+      "To the table. The soup waits for no one.",
+      "Table to lay: forks left, knives right, phones nowhere.",
+      "Dinner time. Hands washed, please.",
+      "The meal is served. Critics may speak after tasting.",
+      "Come and eat while it's hot. This is not a drill."
+    ] },
+    "custom": { "name": "Custom message (text below)", "title": "MESSAGE", "variants": ["{text}"] }
+  },
+  "events": {
+    "birthday": {
+      "today": [
+        "Happy birthday {name}! {age} today, and still has all their teeth (nearly).",
+        "{name} is {age} today. Cake required; candles optional, given the number.",
+        "Today {name} is a year older. We say nothing. We sing.",
+        "{age} for {name}! Officially wiser, in theory.",
+        "Happy birthday {name}! The rest of the household is asked to look as if a surprise was planned."
+      ],
+      "tomorrow": [
+        "Tomorrow: {name}'s birthday. Last call for the present.",
+        "{name} turns {age} tomorrow. If the present isn't ready, now is the time to panic.",
+        "One day to {name}'s birthday. Has anyone bought candles?"
+      ],
+      "later": [
+        "In {j} days: {name}'s birthday. Presents don't buy themselves.",
+        "{name}'s birthday in {j} days. There is still time (not to panic).",
+        "{j} days until {name} turns {age}. Gift ideas welcome."
+      ]
+    },
+    "nameday": {
+      "today": ["Happy name day, {name}!", "It's {name}'s name day. A hug will do. So will a croissant."],
+      "tomorrow": ["Tomorrow is {name}'s name day."],
+      "later": ["{name}'s name day in {j} days."]
+    },
+    "wedding": {
+      "today": [
+        "{age} years of marriage for {name}. Respect.",
+        "Wedding anniversary: {name}, {age} years. Still together, still agreeing (nearly).",
+        "Wedding anniversary today: {name}. Flowers were advised."
+      ],
+      "tomorrow": ["Tomorrow: wedding anniversary ({name}). Flowers advised."],
+      "later": ["Wedding anniversary ({name}) in {j} days."]
+    },
+    "event": {
+      "today": ["Today: {name}!", "Today's the day: {name}."],
+      "tomorrow": ["Tomorrow: {name}.", "One day to go: {name}. Ready? Ready."],
+      "later": ["{name} in {j} days.", "{j} days to go: {name}."]
+    },
+    "titles": { "countdown": "IN {j} DAYS", "birthday": "BIRTHDAY!", "nameday": "NAME DAY", "today": "TODAY!" }
+  },
+  "fact_intros": [
+    "Did you know? {fact}",
+    "Culture minute: {fact}",
+    "One for the dinner table: {fact}",
+    "General knowledge, useless but essential department: {fact}"
+  ],
+  "facts": [
+    "A day on Venus lasts longer than a year on Venus.",
+    "Honey practically never goes off.",
+    "The Eiffel Tower grows by up to 15 cm in summer, as the iron expands.",
+    "An octopus has three hearts and blue blood.",
+    "Bananas are very slightly radioactive, thanks to their potassium.",
+    "The word robot comes from the Czech robota, meaning forced labour.",
+    "The Great Wall of China cannot be seen with the naked eye from the Moon.",
+    "Pluto has not completed a single orbit since it was discovered in 1930.",
+    "A sloth can hold its breath longer than a dolphin.",
+    "A giraffe's tongue is dark blue and about 50 cm long.",
+    "White chocolate contains no cocoa solids, only cocoa butter.",
+    "There are more trees on Earth than stars in the Milky Way.",
+    "The Vatican is the smallest country in the world, at under half a square kilometre.",
+    "France spans more time zones than any other country, thanks to its overseas territories.",
+    "Koala fingerprints look remarkably like ours.",
+    "Octopuses taste what they touch, with their suckers.",
+    "The first webcam watched a coffee pot in a Cambridge lab.",
+    "Cats cannot taste sweetness.",
+    "A bolt of lightning is about five times hotter than the surface of the Sun.",
+    "Frogs close their eyes to swallow: their eyeballs help push the food down.",
+    "The croissant descends from an Austrian pastry, the kipferl.",
+    "Flamingos get their colour from pigments in their food.",
+    "Bees tell each other where the flowers are with a waggle dance.",
+    "A blue whale's heart weighs around 180 kg.",
+    "Sea otters sometimes hold paws while they sleep, so as not to drift apart.",
+    "Wombat droppings are cube-shaped.",
+    "Scotland's national animal is the unicorn.",
+    "Oxford University is older than the Aztec Empire.",
+    "The shortest war in history lasted about 40 minutes: Britain against Zanzibar, in 1896.",
+    "A group of flamingos is called a flamboyance.",
+    "Sharks are older than trees.",
+    "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+    "The dot over an i or a j is called a tittle.",
+    "Butterflies taste with their feet.",
+    "Carrots were purple before they were orange.",
+    "Astronauts grow up to 5 cm taller in space."
+  ],
+  "jokes": [
+    "I told my suitcase there would be no holiday this year. Now I'm dealing with emotional baggage.",
+    "Why don't skeletons fight each other? They don't have the guts.",
+    "I'm reading a book about anti-gravity. It's impossible to put down.",
+    "What do you call a fish with no eyes? A fsh.",
+    "Why did the scarecrow win a prize? He was outstanding in his field.",
+    "I used to hate facial hair. Then it grew on me.",
+    "Why can't a bicycle stand up by itself? It's two-tired.",
+    "I would tell you a construction joke, but I'm still working on it.",
+    "Why did the maths book look sad? Too many problems.",
+    "What's orange and sounds like a parrot? A carrot.",
+    "I only know 25 letters of the alphabet. I don't know y.",
+    "Why did the coffee file a police report? It got mugged.",
+    "How does a penguin build its house? Igloos it together.",
+    "What do you call a factory that makes okay products? A satisfactory.",
+    "Did you hear about the claustrophobic astronaut? He just needed a little space.",
+    "Why don't eggs tell jokes? They'd crack each other up.",
+    "I'm on a seafood diet. I see food and I eat it.",
+    "What did the ocean say to the beach? Nothing, it just waved.",
+    "What do you call a bear with no teeth? A gummy bear.",
+    "Parallel lines have so much in common. It's a shame they'll never meet.",
+    "My dog used to chase people on a bike. In the end I had to take the bike away.",
+    "What's brown and sticky? A stick.",
+    "Why did the golfer bring two pairs of trousers? In case he got a hole in one.",
+    "I asked the librarian for a book about paranoia. She whispered: it's right behind you."
+  ],
+  "almanac": {
+    "01-01": ["Happy New Year. Resolutions are valid until further notice.", "January 1st. Everything is possible. Mostly a nap."],
+    "02-14": ["Valentine's Day. Flowers are faster than explanations.", "February 14th. A reminder, for those who needed one."],
+    "02-29": ["February 29th. A free day: use it wisely, the next one is in four years."],
+    "03-14": ["Pi Day: 3.14. Any excuse for pie."],
+    "03-20": ["Equinox: day and night are level. Enjoy the truce."],
+    "04-01": ["April Fools' Day. Trust no one. Especially this screen."],
+    "05-04": ["May the Fourth be with you."],
+    "06-21": ["Solstice. Half the world gets its longest day, the other half its shortest. Guess which you are."],
+    "07-20": ["On this day in 1969, someone took a small step on the Moon. Your turn: the bins."],
+    "09-19": ["Talk Like a Pirate Day. Arr, the dishes be waiting."],
+    "09-22": ["Equinox: day and night are level again. It won't last."],
+    "10-01": ["International Coffee Day. As if a reason was needed."],
+    "10-31": ["Halloween. The sweets will not eat themselves.", "Halloween. Tonight the doorbell is not for you."],
+    "12-21": ["Solstice. Half the world gets its shortest day, the other half its longest. Guess which you are."],
+    "12-24": ["Christmas Eve. Someone still has presents to wrap."],
+    "12-25": ["Merry Christmas. Batteries not included."],
+    "12-31": ["Last day of the year. Whatever wasn't done can officially wait until next year."],
+    "friday13": ["Friday the 13th. Stay away from ladders, black cats and software updates."],
+    "monday": [
+      "Monday. It had to happen.",
+      "Monday again. Coffee is advised.",
+      "It's Monday. Lower your expectations and proceed.",
+      "Monday: the weekend's hangover, without the party.",
+      "Monday. Only four more sleeps until Friday."
+    ],
+    "friday": [
+      "Friday. Hold on, nearly there.",
+      "Friday! The weekend is loading...",
+      "Friday. Whatever is not finished was clearly not urgent.",
+      "It's Friday. Look busy until five."
+    ],
+    "full_moon": ["Full moon tonight. Werewolves are asked to keep it down.", "Full moon. If you can't sleep, that's your excuse."]
+  }
+}

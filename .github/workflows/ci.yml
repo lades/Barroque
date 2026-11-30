@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: Locales, types, packages, simulator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # locales complete and displayable, TypeScript happy, the package built,
+      # then a simulated week in each language
+      - run: npm test
+      # the Apps Catalog builds with a plain busy-cli build: the generated sources must be committed and current
+      - name: Generated sources are up to date
+        run: |
+          node tools/build.mjs --generate
+          git diff --exit-code -- src/generated src/appmeta
+      - name: The package builds as the catalog builds it
+        run: npx busy-cli build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist/*.tgz
+          if-no-files-found: error
+
+  studio:
+    name: Gallery (composition, assets up to date)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r studio/requirements.txt
+      - name: Rule of thirds and glare
+        working-directory: studio
+        run: python -m barroque_studio lint
+      - name: Export (every animation is read back with the firmware's checks)
+        working-directory: studio
+        run: python -m barroque_studio export
+      - name: The committed catalogue matches the drawings
+        working-directory: studio
+        run: git diff --exit-code -- catalog.json
+      - name: Assets that differ from the committed ones (for information)
+        run: git status --short -- src/animations src/sounds
+
+  release:
+    name: Attach the packages to the release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [app, studio]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.tgz
+          generate_release_notes: true

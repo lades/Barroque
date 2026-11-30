@@ -1,0 +1,457 @@
+{
+  "meta": {
+    "code": "de",
+    "name": "Deutsch",
+    "description": "Das Museum der bescheidenen Kunst: 85 Meisterwerke in 72x16 Pixeln, zwischen Hinweisen zu Müll, Wetter und Geburtstagen",
+    "place_auto": "Aktueller Standort",
+    "city": { "name": "Berlin", "lat": 52.52, "lon": 13.405 },
+    "clock": "24",
+    "temp": "c",
+    "wind": "kmh",
+    "date_order": "dmy"
+  },
+  "translit": { "ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue", "ß": "ss" },
+  "format": {
+    "days": ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
+    "days_short": ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
+    "months": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+    "months_short": ["Jan", "Feb", "Mrz", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+    "date": "{wd} {d}. {mon}",
+    "date_mdy": "{wd} {mon} {d}",
+    "time24": "{h}:{mm} Uhr",
+    "time24_hour": "{h} Uhr",
+    "time12": "{h}:{mm} {ap}",
+    "time12_hour": "{h} {ap}",
+    "am": "am",
+    "pm": "pm",
+    "today": "heute",
+    "tomorrow": "morgen",
+    "on_weekday": "am {weekday}",
+    "on_date": "am {weekday}, {d}. {month}",
+    "on_date_mdy": "am {weekday}, {d}. {month}"
+  },
+  "ui": {
+    "done": "Erledigt!",
+    "done_streak": "Fertig! {n}x in Folge",
+    "quit": "Nochmal = beenden",
+    "volume": "Ton {v}",
+    "muted": "Stumm",
+    "upcoming": "DEMNÄCHST",
+    "nothing": "Keine Erinnerung aktiv",
+    "today_short": "heute",
+    "tomorrow_short": "morgen",
+    "in_days": "in {j} T.",
+    "cuckoo": "Kuckuck! {time}",
+    "board": "NACHRICHT",
+    "quiz_title": "QUIZ",
+    "quiz": [
+      "Welches Werk ist das? Auflösung gleich.",
+      "Von wem ist das? Nicht spicken.",
+      "Titel? Künstler? Zeit bis zum Ende des Bildes."
+    ],
+    "answer": "ES WAR",
+    "draw_title": "AUSLOSUNG",
+    "draw_wait": ["Die Namen werden gemischt...", "Das Schicksal überlegt..."],
+    "draw": [
+      "Das Los hat gesprochen: {name}.",
+      "{name}. Beschwerden bitte an den Zufall.",
+      "Und es trifft... {name}. Glückwunsch, sozusagen.",
+      "{name}, einstimmig beschlossen von einer Zufallszahl."
+    ],
+    "draw_empty": "Noch keine Namen: Einstellungen > Haushalt.",
+    "volunteer": ["Freiwillig heute: {name}.", "{name} wurde freiwillig gemeldet.", "Der Zufall sagt: {name} ist dran."],
+    "streak_title": "SERIE",
+    "streak": [
+      "{n} Mal in Folge. Profi-Niveau.",
+      "{n} Mal hintereinander. Die Nachbarn sind beeindruckt.",
+      "{n} Mal in Folge: Das wird zur Gewohnheit."
+    ],
+    "no_dates": "Keine Termine gespeichert: Einstellungen > Geburtstage und Termine.",
+    "weather_wait": "Wetter wird geladen...",
+    "weather_down": "Kein Wetter: {why}",
+    "welcome": "Willkommen im Barroque, dem Museum der bescheidenen Kunst. START gedrückt halten für die Führung.",
+    "tour_title": "FÜHRUNG",
+    "tour_start": ["Die Führung beginnt. Bitte die LEDs nicht berühren.", "Willkommen, und Kopf einziehen: Das Museum ist 16 Pixel hoch."],
+    "tour_end": ["Ende der Führung. Der Museumsshop ist geschlossen. Das war er schon immer.", "Das war die Führung. Ausgang durch den Museumsshop, den es nicht gibt."],
+    "demo_board": "Pizza | Essen um 20 Uhr. Wer zu spät kommt, deckt den Tisch.",
+    "demo_name": "Sam",
+    "demo_birthday": "Ada",
+    "agenda_title": "HEUTE",
+    "todo_title": "LISTE",
+    "todo_empty": "Nichts mehr auf der Liste. Verdächtig.",
+    "room": "SAAL {n}",
+    "rooms": {"1": "Meisterwerke", "2": "Noch mehr Gemälde", "3": "Legenden", "4": "Ansichten", "5": "Rund um die Welt", "6": "Nachtsaal"},
+    "cats": {"painting": "Gemälde", "print": "Druckgrafik", "sculpture": "Skulptur", "drawing": "Zeichnung", "poster": "Plakat", "cinema": "Kino", "photo": "Fotografie", "prehistory": "Vorgeschichte", "embroidery": "Stickerei", "monument": "Bauwerk", "nature": "Natur", "cosmos": "Weltraum", "machine": "Maschine", "tribute": "Hommage", "mosaic": "Mosaik", "after_dark": "Nachtsaal"},
+    "key_browse": "RAD blättern",
+    "key_volume": "RAD Lautstärke",
+    "key_next": "OK weiter",
+    "key_done": "OK erledigt",
+    "key_skip": "ZURÜCK auslassen",
+    "key_info": "START Infos",
+    "key_tour": "START halten: Führung"
+  },
+  "status": {
+    "weather_at": "Wetter von {time}",
+    "weather_down": "Kein Wetter ({why})",
+    "weather_wait": "Wetter steht noch aus",
+    "ha_off": "Home Assistant nicht eingerichtet",
+    "ha_err": "Home Assistant: {why}",
+    "ha_ok": "Home Assistant OK ({n} Entitäten)",
+    "ha_wait": "Home Assistant: verbinde",
+    "defaults": "Standardeinstellungen ({why})",
+    "screen": "Anzeige: {why}"
+  },
+  "weather": {
+    "groups": {
+      "sun": { "label": "sonnig", "comments": [
+        "Strahlender Sonnenschein. Keine Ausrede fürs Sofa.",
+        "Sonnenbrille empfohlen. Ausreden werden nicht angenommen.",
+        "Schönes Wetter. Genießen, es hält nicht ewig.",
+        "Die Sonne ist draußen. Das wäre auch eine Idee."
+      ] },
+      "night": { "label": "klare Nacht", "comments": [
+        "Klarer Himmel: ideal zum Sternezählen, nicht zum Schäfchenzählen.",
+        "Klare Nacht. Der Mond hat Dienst."
+      ] },
+      "partly": { "label": "heiter bis wolkig", "comments": [
+        "Die Sonne spielt Verstecken. Sie schummelt ein bisschen.",
+        "Wolken und Sonne teilen sich den Himmel. Wechselmodell."
+      ] },
+      "cloudy": { "label": "bewölkt", "comments": [
+        "Grauer Himmel, heitere Stimmung (wenn möglich).",
+        "Bedeckt. Die Sonne ist im Homeoffice.",
+        "Bewölkt. Der Himmel hat sich die Decke über den Kopf gezogen."
+      ] },
+      "rain": { "label": "Regen", "comments": [
+        "Schirm empfohlen. Für die Frisur keine Gewähr.",
+        "Es regnet. Die Schnecken sind begeistert.",
+        "Regen angesagt. Die Gummistiefel haben endlich ihren großen Auftritt."
+      ] },
+      "showers": { "label": "Schauer", "comments": [
+        "Schauer: Der Himmel dreht den Hahn nach Lust und Laune auf und zu.",
+        "Schirm in die Tasche. Für alle Fälle. Und der Fall tritt ein."
+      ] },
+      "storm": { "label": "Gewitter", "comments": [
+        "Gewitter: Stecker raus, reinkommen, abwarten.",
+        "Donner im Programm. Die Katze hat unter dem Bett bereits Vorkehrungen getroffen."
+      ] },
+      "snow": { "label": "Schnee", "comments": [
+        "Schnee! Mütze, Handschuhe, und Vorsicht auf der Straße.",
+        "Es schneit. Die Schneemänner stellen ein."
+      ] },
+      "fog": { "label": "Nebel", "comments": [
+        "Nebel: so klar wie eine Aufbauanleitung für Möbel.",
+        "Dicke Suppe draußen. Licht an, Geduld auch."
+      ] },
+      "wind": { "label": "windig", "comments": [
+        "Starker Wind: Hüte und Mülltonnen festhalten.",
+        "Es stürmt. Die Wäsche auf der Leine fährt womöglich in den Urlaub."
+      ] },
+      "hail": { "label": "Hagel", "comments": ["Hagel angesagt: Das Auto wäre lieber in der Garage."] }
+    },
+    "rain_later": [
+      "Der Regen kommt später: das Trockene genießen, solange es hält.",
+      "Später wird ein Schirm gebraucht. Immerhin sagt der Himmel Bescheid.",
+      "Wäsche draußen? Sie hat bis zum Schauer Zeit zum Trocknen.",
+      "Noch trocken. Der Wetterbericht hat andere Pläne."
+    ],
+    "snow_later": ["Später kommt Schnee: Mütze und Handschuhe griffbereit halten."],
+    "frost": ["Frost im Programm. Die Windschutzscheibe wartet schon.", "Es friert. Handschuhe sind keine Option, sondern Pflicht."],
+    "heat": ["Hitzewelle: Trinken ist Pflicht, Mittagsschlaf empfohlen.", "Es wird sehr heiß. Rollläden runter, kaltes Wasser, langsame Bewegungen."],
+    "warm": ["Heute wird es warm: Wasserflasche einpacken."],
+    "now": "{place} {time}: {temp}, {label}.",
+    "range": "Max. {max} {max_at}, min. {min} {min_at}.",
+    "at": "({time})",
+    "at_tomorrow": "(morgen {time})",
+    "rain": "Regen {spans}.",
+    "snow": "Schnee {spans}.",
+    "span": "{from} bis {to}",
+    "span_one": "gegen {time}",
+    "span_tomorrow": "morgen {span}",
+    "mm": "{span}, {mm} mm",
+    "then": ", dann ",
+    "dry": "Kein Regen in den nächsten 24 Stunden.",
+    "wind": "Wind {speed} {at}.",
+    "frost_at": "Frost {at}.",
+    "sunrise": "Sonnenaufgang {time}.",
+    "sunset": "Sonnenuntergang {time}.",
+    "kmh": "{v} km/h",
+    "mph": "{v} mph",
+    "outfit": {
+      "freezing": ["Kleiderordnung: alles, was der Schrank hergibt.", "Kleiderordnung: Zwiebellook. Viele Schichten."],
+      "cold": ["Kleiderordnung: Mantel, Schal und etwas Mut.", "Kleiderordnung: die dicke Jacke. Ja, genau die."],
+      "cool": ["Kleiderordnung: ein Pulli, wie Oma sagen würde.", "Kleiderordnung: Jacke. Am Abend gibt es dafür Dank."],
+      "mild": ["Kleiderordnung: was über dem Stuhl hing.", "Kleiderordnung: leichte Jacke, schwerer Optimismus."],
+      "warm": ["Kleiderordnung: T-Shirt. Der Pulli darf zu Hause schmollen.", "Kleiderordnung: kurze Ärmel, lange Getränke."],
+      "hot": ["Kleiderordnung: das gesetzliche Minimum.", "Kleiderordnung: kurze Hose, Hut, Schatten."],
+      "rain": ["Dazu ein Schirm.", "Und etwas Wasserdichtes."],
+      "wind": ["Und nichts, was wegfliegen kann."]
+    }
+  },
+  "messages": {
+    "weather": { "name": "Wetter heute", "title": "WETTER", "variants": [] },
+    "fact": { "name": "Wissenswertes", "title": "WISSEN", "variants": [] },
+    "joke": { "name": "Witz", "title": "WITZ", "variants": [] },
+    "dates": { "name": "Geburtstage und Termine", "title": "TERMINE", "variants": [] },
+    "trash": { "name": "Müll rausbringen", "title": "MÜLL", "variants": [
+      "Heute Abend hat die Tonne eine Verabredung mit dem Bordstein.",
+      "Mülltonnen gehen nicht von allein raus. Wir haben es geprüft.",
+      "Tonne raus, bevor es dunkel wird. Die Fliegen stimmen dagegen.",
+      "Die Müllabfuhr kommt morgen früh. Sie wartet auf niemanden.",
+      "Operation Schwarzer Sack: Einsatz am Bordstein, heute Abend.",
+      "Eine Erinnerung, die man riechen kann: die Tonne, jetzt.",
+      "Die Tonne möchte an die frische Luft. Einmal pro Woche ist nicht zu viel verlangt.",
+      "Tipp: Sie ist grau, hat Räder und gehört nach draußen."
+    ] },
+    "recycling": { "name": "Wertstoffe rausbringen", "title": "RECYCLING", "variants": [
+      "Heute Abend geht die Pappe auf Reisen. Die Wertstofftonne begleitet sie.",
+      "Wertstofftonne raus: Der Planet sagt danke, die Nachbarn auch.",
+      "Die Flaschen wollen ein zweites Leben. Es beginnt am Bordstein.",
+      "Getrennt ist schon. Bleibt der sportliche Teil: rausrollen.",
+      "Verpackungen, Kartons, gutes Gewissen: alles in die Tonne, und raus damit.",
+      "Recycling beginnt mit einer einfachen Geste: eine Tonne zum Bordstein schieben.",
+      "Die Wertstofftonne ist voller guter Vorsätze. Raus damit."
+    ] },
+    "dishes": { "name": "Abwasch machen", "title": "ABWASCH", "variants": [
+      "Der Abwasch erledigt sich nicht durch Gedankenkraft. Wir haben es versucht.",
+      "Die Spüle hat ihre maximale Kapazität erreicht. Evakuierung erbeten.",
+      "Die Teller warten. Ohne Groll, aber mit Resten.",
+      "Ein Tellerstapel, der wächst, ist beeindruckend. Einer, der schrumpft, ist besser.",
+      "Schaum, spülen, trocknen: die Trilogie des Abends.",
+      "Die Spülmaschine hat Hunger, und sie hat keine Hände.",
+      "Kleine Runde Aquagymnastik über der Spüle?",
+      "Küche geöffnet. Schürze freiwillig, Motivation Pflicht."
+    ] },
+    "laundry": { "name": "Wäsche zusammenlegen", "title": "WÄSCHE", "variants": [
+      "Saubere Wäsche legt sich nicht von selbst zusammen. Leider.",
+      "Wäscheberg entdeckt. Faltexpedition erforderlich.",
+      "Die einsamen Socken warten auf ihre Partner.",
+      "Falten, einräumen, von vorn. Der Kreislauf des Lebens (und der Waschmaschine).",
+      "Der Korb quillt über. Das Sofa ist kein Kleiderschrank.",
+      "Ein gefaltetes T-Shirt ist ein glückliches T-Shirt. Verbreitet Glück.",
+      "Die Wäsche ist trocken. Sie wartet auf Zuwendung, wie alle."
+    ] },
+    "washer": { "name": "Waschmaschine fertig", "title": "MASCHINE", "variants": [
+      "Die Maschine ist fertig. Nasse Wäsche wartet nicht gern.",
+      "Programm beendet. Aufhängen, bevor es nach Schrank riecht.",
+      "Die Waschmaschine hat ihren Teil getan. Jetzt ihr.",
+      "Programmende. Die Socken sind fluchtbereit."
+    ] },
+    "quiet": { "name": "Ruhe bitte (Anruf läuft)", "title": "PSST!", "variants": [
+      "{who} ist im Videocall: Ruhe, hier wird getagt.",
+      "Videocall läuft. Lächeln, wer hinten durchläuft. Oder besser: nicht durchlaufen.",
+      "Büro geöffnet. Lärm geschlossen.",
+      "{who} arbeitet. Ja, wirklich. Kein Lärm.",
+      "Call-Modus an: Es wird geflüstert und auf Zehenspitzen gegangen.",
+      "Besprechung läuft: Staubsaugen und Kissenschlachten sind vertagt.",
+      "Mikrofon an, Ohren weit offen. Diskretion, bitte."
+    ] },
+    "heating": { "name": "Fenster zu (Heizung läuft)", "title": "HEIZUNG", "variants": [
+      "Heizung läuft: Wir heizen nicht den Garten.",
+      "Fenster zu, bitte. Die Heizkörper arbeiten nicht für die Vögel.",
+      "Durchzug erkannt. Der Thermostat weint leise.",
+      "Fenster schließen: Der Winter ist nicht eingeladen.",
+      "Eine offene Tür ist ein Heizkörper, der umsonst arbeitet.",
+      "Die Wärme haut ab. Tür hinter ihr zumachen.",
+      "{window}: offen, und die Heizung läuft. Der Zähler grinst."
+    ] },
+    "away": { "name": "Jemand ist unterwegs", "title": "UNTERWEGS", "variants": [
+      "{who} ist unterwegs, zurück {back}. Seid brav (oder diskret).",
+      "{who} ist auf Mission, zurück {back}. Der Kühlschrank bleibt unter Beobachtung.",
+      "{who} ist weg, die Regeln sind geblieben. Zurück {back}.",
+      "{who} ist unterwegs, zurück {back}. Gute Gelegenheit zum Aufräumen: Es merkt keiner.",
+      "Abwesenheit läuft, zurück {back}. Die Fernbedienung ist trotzdem kein Selbstbedienungsladen.",
+      "{who} kommt {back} zurück. Bis dahin regiert die Übergangsregierung.",
+      "Jemand ist unterwegs. Der Kühlschrank bleibt unter Beobachtung, die Hausaufgaben auch."
+    ] },
+    "bedtime": { "name": "Schlafenszeit", "title": "INS BETT!", "variants": [
+      "Ab ins Bett. Es wartet schon den ganzen Tag.",
+      "Zähne, Schlafanzug, Bett. In dieser Reihenfolge.",
+      "Der Tag ist vorbei. Beschwerden werden morgen entgegengenommen.",
+      "Schlafenszeit: Die Verhandlungen sind beendet.",
+      "Gleich Licht aus. Die Monster unter dem Bett haben Feierabend.",
+      "Noch ein Kapitel, dann schlafen. Eins. Nicht vier.",
+      "Bildschirme aus. Das Kopfkissen hat das bessere Programm."
+    ] },
+    "homework": { "name": "Hausaufgaben", "title": "AUFGABEN", "variants": [
+      "Hausaufgabenzeit. Sie machen sich nicht von selbst, und der Hund frisst sie auch nicht.",
+      "Hefte auf, Handys zu.",
+      "Hausaufgaben: je früher angefangen, desto früher fertig. Wissenschaft.",
+      "Das Übungsheft fühlt sich einsam.",
+      "Mission des Tages: Hausaufgaben. Belohnung: der Rest des Abends.",
+      "Das Federmäppchen ist bereit. Und ihr?"
+    ] },
+    "plants": { "name": "Pflanzen gießen", "title": "PFLANZEN", "variants": [
+      "Die Pflanzen haben Durst. Sie sind zu höflich, es zu sagen.",
+      "Gießtag. Der Ficus zählt auf euch.",
+      "Eine Pflanze beschwert sich nie. Genau das ist das Problem.",
+      "Wasser für die Pflanzen. Kein Kaffee. Wasser.",
+      "Das Basilikum streikt und lässt die Blätter hängen. Wasser gefordert.",
+      "Grünes Zeug, nasses Zeug: bitte zusammenbringen."
+    ] },
+    "pet": { "name": "Haustier füttern", "title": "FUTTER", "variants": [
+      "Jemand Pelziges starrt auf einen leeren Napf.",
+      "Fütterungszeit. Der Bettelblick hat begonnen.",
+      "Der Napf ist leer. Das Drama ist vollständig.",
+      "Abendessen für den vierbeinigen Mitbewohner.",
+      "Das Tier hat seit mindestens zehn Minuten nichts gefressen. Angeblich.",
+      "Futter im Napf, Frieden im Haus."
+    ] },
+    "table": { "name": "Essen / Tisch decken", "title": "ESSEN!", "variants": [
+      "Essen ist fertig! Wer zuletzt kommt, spült ab.",
+      "Zu Tisch. Die Suppe wartet auf niemanden.",
+      "Tisch decken: Gabeln links, Messer rechts, Handys nirgends.",
+      "Essenszeit. Hände gewaschen, bitte.",
+      "Es ist angerichtet. Kritik erst nach dem Probieren.",
+      "Kommt essen, solange es heiß ist. Dies ist keine Übung."
+    ] },
+    "custom": { "name": "Eigene Nachricht (Text unten)", "title": "NACHRICHT", "variants": ["{text}"] }
+  },
+  "events": {
+    "birthday": {
+      "today": [
+        "Alles Gute zum Geburtstag, {name}! {age} Jahre, und noch alle Zähne (fast).",
+        "{name} wird heute {age}. Kuchen ist Pflicht; Kerzen freiwillig, bei der Anzahl.",
+        "Heute wird {name} ein Jahr älter. Wir sagen nichts. Wir singen.",
+        "{age} Jahre für {name}! Offiziell weiser, theoretisch.",
+        "Herzlichen Glückwunsch, {name}! Der Rest des Haushalts möge so tun, als wäre eine Überraschung geplant."
+      ],
+      "tomorrow": [
+        "Morgen: Geburtstag von {name}. Letzter Aufruf fürs Geschenk.",
+        "{name} wird morgen {age}. Wenn das Geschenk nicht fertig ist: Jetzt ist der Moment für Panik.",
+        "Noch ein Tag bis zum Geburtstag von {name}. Hat jemand Kerzen gekauft?"
+      ],
+      "later": [
+        "In {j} Tagen: Geburtstag von {name}. Geschenke kaufen sich nicht von selbst.",
+        "Geburtstag von {name} in {j} Tagen. Noch ist Zeit (nicht in Panik zu geraten).",
+        "Noch {j} Tage, dann wird {name} {age}. Geschenkideen willkommen."
+      ]
+    },
+    "nameday": {
+      "today": ["Alles Gute zum Namenstag, {name}!", "{name} hat Namenstag. Eine Umarmung genügt. Ein Croissant auch."],
+      "tomorrow": ["Morgen hat {name} Namenstag."],
+      "later": ["Namenstag von {name} in {j} Tagen."]
+    },
+    "wedding": {
+      "today": [
+        "{age} Jahre verheiratet: {name}. Respekt.",
+        "Hochzeitstag: {name}, {age} Jahre. Immer noch zusammen, immer noch einer Meinung (fast).",
+        "Heute ist Hochzeitstag: {name}. Blumen wären ratsam gewesen."
+      ],
+      "tomorrow": ["Morgen: Hochzeitstag ({name}). Blumen empfohlen."],
+      "later": ["Hochzeitstag ({name}) in {j} Tagen."]
+    },
+    "event": {
+      "today": ["Heute: {name}!", "Heute ist es so weit: {name}."],
+      "tomorrow": ["Morgen: {name}.", "Noch ein Tag: {name}. Bereit? Bereit."],
+      "later": ["{name} in {j} Tagen.", "Noch {j} Tage: {name}."]
+    },
+    "titles": { "countdown": "IN {j} TAGEN", "birthday": "GEBURTSTAG", "nameday": "NAMENSTAG", "today": "HEUTE!" }
+  },
+  "fact_intros": [
+    "Schon gewusst? {fact}",
+    "Kulturminute: {fact}",
+    "Fürs Abendessen: {fact}",
+    "Allgemeinwissen, Abteilung nutzlos, aber unverzichtbar: {fact}"
+  ],
+  "facts": [
+    "Ein Tag auf der Venus dauert länger als ein Jahr auf der Venus.",
+    "Honig wird praktisch nie schlecht.",
+    "Der Eiffelturm wächst im Sommer um bis zu 15 cm, weil sich das Eisen ausdehnt.",
+    "Ein Oktopus hat drei Herzen und blaues Blut.",
+    "Bananen sind ganz leicht radioaktiv, wegen ihres Kaliums.",
+    "Das Wort Roboter kommt vom tschechischen robota: Zwangsarbeit.",
+    "Die Chinesische Mauer ist vom Mond aus mit bloßem Auge nicht zu sehen.",
+    "Pluto hat seit seiner Entdeckung 1930 noch keine einzige Umlaufbahn vollendet.",
+    "Ein Faultier kann die Luft länger anhalten als ein Delfin.",
+    "Die Zunge einer Giraffe ist dunkelblau und etwa 50 cm lang.",
+    "Weiße Schokolade enthält keine Kakaomasse, nur Kakaobutter.",
+    "Auf der Erde gibt es mehr Bäume als Sterne in der Milchstraße.",
+    "Der Vatikan ist das kleinste Land der Welt: weniger als ein halber Quadratkilometer.",
+    "Frankreich hat dank seiner Überseegebiete mehr Zeitzonen als jedes andere Land.",
+    "Die Fingerabdrücke von Koalas sehen unseren erstaunlich ähnlich.",
+    "Oktopusse schmecken mit ihren Saugnäpfen, was sie berühren.",
+    "Die erste Webcam überwachte eine Kaffeekanne in einem Labor in Cambridge.",
+    "Katzen können Süßes nicht schmecken.",
+    "Ein Blitz ist etwa fünfmal heißer als die Oberfläche der Sonne.",
+    "Frösche schließen beim Schlucken die Augen: Die Augäpfel helfen, das Futter hinunterzudrücken.",
+    "Das Croissant stammt vom österreichischen Kipferl ab.",
+    "Flamingos verdanken ihre Farbe den Farbstoffen in ihrem Futter.",
+    "Bienen zeigen einander mit einem Schwänzeltanz, wo die Blüten sind.",
+    "Das Herz eines Blauwals wiegt rund 180 kg.",
+    "Seeotter halten sich beim Schlafen manchmal an den Pfoten, um nicht auseinanderzutreiben.",
+    "Wombats machen würfelförmige Häufchen.",
+    "Das Nationaltier Schottlands ist das Einhorn.",
+    "Die Universität Oxford ist älter als das Aztekenreich.",
+    "Der kürzeste Krieg der Geschichte dauerte etwa 40 Minuten: Großbritannien gegen Sansibar, 1896.",
+    "Haie sind älter als Bäume.",
+    "Kleopatra lebte zeitlich näher an der Mondlandung als am Bau der Cheops-Pyramide.",
+    "Schmetterlinge schmecken mit den Füßen.",
+    "Karotten waren violett, bevor sie orange wurden.",
+    "Astronauten werden im All ein paar Zentimeter größer.",
+    "In Deutschland gibt es mehr als 3000 Brotsorten. Die Wahl am Sonntagmorgen bleibt trotzdem schwer.",
+    "Das Gummibärchen wurde 1922 in Bonn erfunden."
+  ],
+  "jokes": [
+    "Was ist grün und steht vor der Tür? Ein Klopfsalat.",
+    "Was ist braun und schwimmt unter Wasser? Ein U-Brot.",
+    "Was ist gelb und kann nicht schwimmen? Ein Bagger. Warum nicht? Er hat nur einen Arm.",
+    "Was macht ein Pirat am Computer? Er drückt die Enter-Taste.",
+    "Wie nennt man ein Kaninchen im Fitnessstudio? Pumpernickel.",
+    "Was sagt ein großer Stift zum kleinen Stift? Wachsmalstift.",
+    "Warum können Geister so schlecht lügen? Weil man durch sie hindurchsehen kann.",
+    "Was ist weiß und stört beim Essen? Eine Lawine.",
+    "Was ist ein Keks unter einem Baum? Ein schattiges Plätzchen.",
+    "Was liegt am Strand und spricht undeutlich? Eine Nuschel.",
+    "Wie nennt man einen Bumerang, der nicht zurückkommt? Stock.",
+    "Was macht eine Wolke mit Juckreiz? Sie fliegt zum Wolkenkratzer.",
+    "Warum summen Bienen? Weil sie den Text nicht kennen.",
+    "Sagt die Null zur Acht: Schicker Gürtel.",
+    "Was ist orange und läuft durch den Wald? Eine Wanderine.",
+    "Warum hat der Mathelehrer keinen Baum im Garten? Er zieht lieber Wurzeln.",
+    "Was sitzt auf dem Baum und schreit Aha? Ein Uhu mit Sprachfehler.",
+    "Wie heißt ein Reh mit Vornamen? Kartoffelpü.",
+    "Was ist klein, grün und dreieckig? Ein kleines grünes Dreieck.",
+    "Was macht ein Clown im Büro? Faxen.",
+    "Welche Sprache spricht man in der Sauna? Schwitzerdütsch.",
+    "Was ist ein Cowboy ohne Pferd? Ein Sattelschlepper.",
+    "Wie nennt man eine Gruppe von Wölfen? Wolfgang.",
+    "Was essen Autos am liebsten? Parkplätzchen."
+  ],
+  "almanac": {
+    "01-01": ["Frohes neues Jahr. Die guten Vorsätze gelten bis auf Weiteres.", "1. Januar. Alles ist möglich. Vor allem ein Nickerchen."],
+    "02-14": ["Valentinstag. Blumen sind schneller als Erklärungen.", "14. Februar. Eine Erinnerung für alle, die eine brauchten."],
+    "02-29": ["29. Februar. Ein Gratis-Tag: Der nächste kommt in vier Jahren."],
+    "03-14": ["Pi-Tag: 3,14. Die Mathe-Fans feiern. Einfach machen lassen."],
+    "03-20": ["Tagundnachtgleiche: Tag und Nacht stehen unentschieden. Den Waffenstillstand genießen."],
+    "04-01": ["1. April. Niemandem trauen. Diesem Bildschirm schon gar nicht."],
+    "05-01": ["Tag der Arbeit. Selbst dieser Bildschirm überlegt, heute nichts zu tun."],
+    "05-04": ["Möge die Macht mit euch sein. Und mit dem Abwasch."],
+    "06-21": ["Sonnenwende. Die eine Hälfte der Welt hat ihren längsten Tag, die andere ihren kürzesten. Ratet, welche ihr seid."],
+    "07-20": ["An diesem Tag 1969 machte jemand einen kleinen Schritt auf dem Mond. Jetzt ihr: der Müll."],
+    "09-22": ["Tagundnachtgleiche: wieder Gleichstand zwischen Tag und Nacht. Hält nicht lange."],
+    "10-03": ["Tag der Deutschen Einheit. Feiertag: Der Wecker hat frei."],
+    "10-31": ["Halloween. Die Süßigkeiten essen sich nicht von selbst.", "Halloween. Heute Abend klingelt es nicht für euch."],
+    "11-11": ["11.11. Die Jecken sind los. Alle anderen: Ruhe bewahren."],
+    "12-06": ["Nikolaus. Wurden die Stiefel geputzt? Dann mal nachsehen."],
+    "12-21": ["Sonnenwende. Die eine Hälfte der Welt hat ihren kürzesten Tag, die andere ihren längsten. Ratet, welche ihr seid."],
+    "12-24": ["Heiligabend. Irgendjemand muss noch Geschenke einpacken."],
+    "12-25": ["Frohe Weihnachten. Batterien nicht enthalten."],
+    "12-31": ["Silvester. Was nicht erledigt wurde, darf offiziell bis nächstes Jahr warten.", "Silvester. The same procedure as every year."],
+    "friday13": ["Freitag, der 13. Leitern, schwarze Katzen und Software-Updates meiden."],
+    "monday": [
+      "Montag. Es musste ja so kommen.",
+      "Schon wieder Montag. Kaffee wird empfohlen.",
+      "Es ist Montag. Erwartungen senken und weitermachen.",
+      "Montag: der Kater vom Wochenende, nur ohne Party.",
+      "Montag. Nur noch viermal schlafen bis Freitag."
+    ],
+    "friday": [
+      "Freitag. Durchhalten, gleich geschafft.",
+      "Freitag! Das Wochenende wird geladen...",
+      "Freitag. Was nicht fertig ist, war offensichtlich nicht dringend.",
+      "Es ist Freitag. Bis 17 Uhr beschäftigt aussehen."
+    ],
+    "full_moon": ["Vollmond heute Nacht. Werwölfe werden gebeten, leise zu sein.", "Vollmond. Wer schlecht schläft, hat jetzt eine Ausrede."]
+  }
+}

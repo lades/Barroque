@@ -1,0 +1,34 @@
+{
+  "name": "barroque",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Barroque, the museum of modest art: 85 masterpieces redrawn for the 72x16 LEDs of the BUSY Bar, between notices about the bins, the weather and birthdays. Runs on the device itself.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "node tools/build.mjs --check",
+    "generate": "node tools/build.mjs --generate",
+    "typecheck": "node tools/build.mjs --generate && tsc",
+    "build": "node tools/build.mjs",
+    "build:all": "node tools/build.mjs --all",
+    "simulate": "node tools/simulate.mjs",
+    "test": "node tools/build.mjs --check && npm run typecheck && node tools/build.mjs && node tools/simulate.mjs --all",
+    "app:install": "busy-cli app install",
+    "app:uninstall": "busy-cli app uninstall",
+    "app:run": "busy-cli app run",
+    "app:stop": "busy-cli app stop"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "devDependencies": {
+    "@busy-app/busy-lib": "^0.21.1",
+    "@busy-app/cli": "^0.6.0",
+    "@sinonjs/fake-timers": "^13.0.5",
+    "typescript": "~6.0.3",
+    "vite": "8.1.7"
+  },
+  "overrides": {
+    "vite": "8.1.7"
+  }
+}
