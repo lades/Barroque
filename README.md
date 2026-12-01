@@ -87,6 +87,19 @@ flags pictures that would dazzle: too many bright LEDs at once.
 | OK, held | *Coming up*: the next reminders and events, and how weather and Home Assistant are doing |
 | BACK | Skips the current message. On the gallery, twice: leaves |
 
+## What it changes on the bar
+
+- **The notification light** (General > *Notification light*, on by default) flashes once, in the
+  colour of the message: when a scheduled reminder comes up or nags again (not the weather, fun
+  fact and joke), for a birthday or date on the day itself, when a Home Assistant sensor message is
+  shown (not *Someone is away*, nor sensors displayed *For as long as it is true*), when something
+  new appears on the message board, and during the guided tour. Never during quiet hours.
+- **The brightness**, only if you ask (Quiet hours > *Brightness at night*, off by default): the
+  night value during quiet hours, *Brightness by day* (automatic by default) the rest of the time.
+  Set when the app starts, when quiet hours start or end, and when these settings change; the last
+  value stays after you leave the app.
+- **The volume**, if the wheel is set to *Sets the volume*: it stays as set after you leave the app.
+
 ## Home Assistant (optional)
 
 1. In Home Assistant: your profile, Security, *Long-lived access tokens*, create one.

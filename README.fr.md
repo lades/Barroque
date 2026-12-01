@@ -78,6 +78,20 @@ $ python -m barroque_studio lint
 | OK maintenu | *À venir* : prochains rappels et rendez-vous, état de la météo et de Home Assistant |
 | Retour | Passe le message en cours. Sur la galerie, deux fois : quitte |
 
+## Ce qu'elle change sur la barre
+
+- **Le témoin lumineux** (Général > *Témoin lumineux des messages*, activé par défaut) s'allume une
+  fois, de la couleur du message : quand un rappel programmé arrive ou insiste (sauf météo,
+  anecdote et blague), pour un anniversaire ou une date le jour même, quand un message de capteur
+  Home Assistant s'affiche (sauf *Quelqu'un est en déplacement* et les capteurs affichés *En
+  continu tant que c'est vrai*), quand le tableau de messages reçoit du nouveau, et pendant la
+  visite guidée. Jamais pendant les heures calmes.
+- **La luminosité**, seulement si vous le demandez (Heures calmes > *Luminosité la nuit*, désactivé
+  par défaut) : la valeur de nuit pendant les heures calmes, *Luminosité le jour* (automatique par
+  défaut) le reste du temps. Réglée au démarrage, au début et à la fin des heures calmes, et quand
+  ces réglages changent ; la dernière valeur reste après avoir quitté l'app.
+- **Le volume**, si la molette *Règle le volume* : il reste tel quel après avoir quitté l'app.
+
 ## Home Assistant (facultatif)
 
 Adresse et jeton longue durée dans les réglages de l'app, puis au choix : trois capteurs (fenêtre
