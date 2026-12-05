@@ -83,5 +83,8 @@
   "the_waltz": { "title": "Der Walzer", "by": "Camille Claudel, 1889-1905", "jokes": ["Eins, zwei, drei. Eins, zwei, drei. Keiner tritt dem anderen auf die Füße.", "1892 als zu nackt befunden, bekam sie ein Kleid. Ein kleines."] },
   "rocking_caravan": { "title": "Der schaukelnde Wohnwagen", "by": "ein Campingplatz, eine Sommernacht", "jokes": ["Stellplatz 12. Die Nachbarn haben nichts gehört. Offiziell.", "Er schaukelt. Dabei geht kein Lüftchen."] },
   "folding_screen": { "title": "Der Paravent", "by": "ein Abend, der gut anfängt", "jokes": ["Der Paravent verbirgt alles. Außer der Socke.", "Hut, Krawatte, Hemd... Fortsetzung folgt."] },
-  "do_not_disturb": { "title": "Bitte nicht stören", "by": "Hôtel du Commerce, Zimmer 12", "jokes": ["Zimmerservice: später wiederkommen. Viel später.", "Zimmer 12. Der Page hat verstanden."] }
+  "do_not_disturb": { "title": "Bitte nicht stören", "by": "Hôtel du Commerce, Zimmer 12", "jokes": ["Zimmerservice: später wiederkommen. Viel später.", "Zimmer 12. Der Page hat verstanden."] },
+  "devil_eyes": {"title": "Teufelsaugen", "by": "Anonym, unter dem Bett", "jokes": ["Sie kommen nur nachts heraus, wie das Reinigungspersonal.", "Bitte nicht an die Scheibe klopfen. Sie klopft zurück."]},
+  "eyes_in_the_woods": {"title": "Augen im Wald", "by": "Anonym, in der Hecke", "jokes": ["Vermutlich Füchse. Vermutlich.", "Für die Hecke übernimmt das Museum keine Haftung."]},
+  "lights_out": {"title": "Licht aus", "by": "Der Nachtwächter", "jokes": ["Die Versicherung endet mit der Schließzeit.", "Kerze wieder an: nichts da. Natürlich."]}
 }

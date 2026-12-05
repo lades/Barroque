@@ -352,7 +352,9 @@ function neutralSource() {
       throw new Error(`tools/model.mjs: message "${key}" names an asset missing from studio/catalog.json`);
     }
   }
-  const works = catalog.arts.map((a) => ({ key: a.key, room: a.room, kind: a.cat, cat: catalog.cats[a.cat], path: a.path }));
+  const works = catalog.arts.map((a) => ({
+    key: a.key, room: a.room, kind: a.cat, cat: catalog.cats[a.cat], path: a.path, ...(a.night ? { night: true } : {}),
+  }));
   const weatherIcons = {};
   for (const [group, icon] of Object.entries(WEATHER_ICONS)) weatherIcons[group] = catalog.icons[icon];
   const eventIcons = {};

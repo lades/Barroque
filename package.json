@@ -1,7 +1,7 @@
 {
   "name": "barroque",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Barroque, the museum of modest art: 85 masterpieces redrawn for the 72x16 LEDs of the BUSY Bar, between notices about the bins, the weather and birthdays. Runs on the device itself.",
   "license": "MIT",
   "type": "module",

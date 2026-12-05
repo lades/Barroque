@@ -23,7 +23,7 @@ import {
 } from "./settings.ts";
 import { clean, dayKey, forgetChoices, minutesOf, prefs, render, shuffle, timeOf, type Params } from "./texts.ts";
 import {
-  fetchBarWeather, fetchForecast, nextHours, summarize, units, type BarPlace, type Forecast, type Summary,
+  fetchBarWeather, fetchForecast, isDark, nextHours, summarize, units, type BarPlace, type Forecast, type Summary,
 } from "./weather.ts";
 
 const APP = manifest.id;
@@ -71,6 +71,9 @@ let current: Playing | undefined;
 let queue: Job[] = [];
 let homePhase: "art" | "clock" = "clock";
 let artBag: ArtDef[] = [];
+let nightBag: ArtDef[] = [];
+const NIGHT_EVERY = 3;
+let sinceNight = NIGHT_EVERY;
 let beepBag: string[] = [];
 let lastArt = "";
 /** Works shown, newest last, for the wheel to go back to. */
@@ -185,7 +188,16 @@ const ctx: Ctx = {
   reminders: () => reminders(config),
   calendar: () => (ha.configured ? ha.events : []),
   todo: () => (ha.hasTodo ? ha.todoItems : undefined),
+  dark: () => dark(new Date()),
 };
+
+/** Between sunset and sunrise, going by the forecast; without one, from 9 pm to 6 am. */
+function dark(now: Date): boolean {
+  const known = isDark(forecast, now.getTime());
+  if (known !== undefined) return known;
+  const h = now.getHours();
+  return h >= 21 || h < 6;
+}
 
 function soundAllowed(): boolean {
   return config.general.sounds && !quiet;
@@ -267,14 +279,30 @@ function onHome(): boolean {
   return !current || current.job === undefined;
 }
 
-function pickArt(arts: ArtDef[]): ArtDef {
-  artBag = artBag.filter((a) => arts.indexOf(a) >= 0);
-  if (artBag.length === 0) {
-    artBag = shuffle(arts.slice());
-    // never the same work twice in a row when a new bag starts
-    if (artBag.length > 1 && artBag[artBag.length - 1]!.key === lastArt) artBag.unshift(artBag.pop()!);
+/** Every work once before any comes back; never the same one twice in a row. */
+function fromBag(bag: ArtDef[], arts: ArtDef[]): ArtDef[] {
+  bag = bag.filter((a) => arts.indexOf(a) >= 0);
+  if (bag.length === 0) {
+    bag = shuffle(arts.slice());
+    if (bag.length > 1 && bag[bag.length - 1]!.key === lastArt) bag.unshift(bag.pop()!);
   }
-  const art = artBag.pop()!;
+  return bag;
+}
+
+/** At night, one work in NIGHT_EVERY comes from the night shift, starting with the first. */
+function pickArt(arts: ArtDef[]): ArtDef {
+  const night = arts.filter((a) => a.night === true);
+  const rest = night.length > 0 ? arts.filter((a) => a.night !== true) : arts;
+  let art: ArtDef;
+  if (night.length > 0 && (sinceNight >= NIGHT_EVERY - 1 || rest.length === 0)) {
+    nightBag = fromBag(nightBag, night);
+    art = nightBag.pop()!;
+    sinceNight = 0;
+  } else {
+    artBag = fromBag(artBag, rest);
+    art = artBag.pop()!;
+    sinceNight = night.length > 0 ? sinceNight + 1 : NIGHT_EVERY;
+  }
   lastArt = art.key;
   return art;
 }
@@ -306,7 +334,8 @@ function homeSteps(): Step[] {
   const hold = heldSteps();
   if (hold) return hold;
   const mode = config.home.mode;
-  const arts = allowedArts(config, new Date());
+  const now = new Date();
+  const arts = allowedArts(config, now, dark(now));
   if (mode === "clock" || arts.length === 0) return [clockStep(ctx, 10 * MINUTE, false)];
   if (mode === "alternate" && homePhase === "clock") {
     homePhase = "art";
@@ -648,6 +677,7 @@ function applyConfig(fresh: Config, first: boolean): void {
     // new words: the next picks, the bags of facts and jokes and the weather text start afresh
     forgetChoices();
     artBag = [];
+    nightBag = [];
     if (!first) queue = queue.filter((j) => j.slot !== undefined);
   }
   applyHabits();
@@ -667,6 +697,7 @@ function applyConfig(fresh: Config, first: boolean): void {
   }
   if (JSON.stringify(before.weather.place) !== JSON.stringify(fresh.weather.place)) void refreshWeather(true);
   artBag = [];
+  nightBag = [];
   goHome();
 }
 
@@ -768,7 +799,8 @@ function browse(delta: number): void {
   }
   let art = key ? artByKey(key) : undefined;
   if (!art && delta > 0) {
-    const arts = allowedArts(config, new Date());
+    const now = new Date();
+    const arts = allowedArts(config, now, dark(now));
     if (arts.length > 0) art = pickArt(arts);
   }
   if (!art) return;

@@ -312,11 +312,33 @@ def mosaic() -> list[Image.Image]:
     return out
 
 
+def night() -> list[Image.Image]:
+    """Two red eyes in the dark, under a thin moon: they look, they blink."""
+    out = []
+    for f in range(6):
+        img = _c()
+        sprite(img, [".mm", "m..", "m..", ".mm"], 2, 1, {"m": (170, 170, 140)})
+        put(img, 12, 2, (90, 90, 110))
+        look = (0, 0, -1, 0, 1, 0)[f]
+        shut = f == 3
+        for x0, flip in ((1, False), (9, True)):
+            rows = [".rrrrr"] if shut else ["rr....", "rrrrr.", ".rrrrr"]
+            for j, row in enumerate(rows):
+                for i, ch in enumerate(row[::-1] if flip else row):
+                    if ch == "r":
+                        put(img, x0 + i, (10 if shut else 8) + j, (140, 25, 15) if shut else (230, 35, 20))
+            if not shut:  # the glowing core, looking around
+                put(img, x0 + (2 if not flip else 3) + look, 9, (255, 200, 110))
+        out.append(img)
+    return out
+
+
 CATEGORIES = {
     "painting": (painting, 3), "print": (woodblock, 4), "sculpture": (sculpture, 4), "drawing": (drawing, 4),
     "poster": (poster, 3), "cinema": (cinema, 6), "photo": (photo, 4), "prehistory": (prehistory, 4),
     "embroidery": (embroidery, 4), "monument": (monument, 4), "nature": (nature, 3), "cosmos": (cosmos, 6),
     "machine": (machine, 6), "tribute": (tribute, 3), "mosaic": (mosaic, 3), "after_dark": (after_dark, 4),
+    "night": (night, 3),
 }
 
 

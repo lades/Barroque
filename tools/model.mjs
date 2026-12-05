@@ -168,6 +168,7 @@ export function settingsTree(meta, languages = ["en"], language = "en") {
       room3: bool(true),
       room4: bool(true),
       room5: bool(true),
+      room7: bool(true),
       after_dark: pick("no", ["no", "evening", "yes"]),
     }),
     weather: group({

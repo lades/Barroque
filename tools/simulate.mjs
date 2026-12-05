@@ -462,6 +462,19 @@ expect("08:00 a week's notice for Lucie", morning.some((x) => x.includes("Lucie"
 expect("08:00 today's calendar", morning.some((x) => x.startsWith(shown(T.ui.agenda_title)) && x.includes("Dentist")), morning.join(" / "));
 expect("08:00 the line of the day (Monday)", morning.some((x) => T.almanac.monday.some((l) => x.includes(shown(l)))), morning.join(" / "));
 
+// the night shift (room 7) never works by day
+const nightWork = (path) => /a_(devil_eyes|eyes_in_the_woods|lights_out)\.anim$/.test(path);
+await until(12, 10);
+const noon = [];
+for (let i = 0; i < 15; i++) {
+  turn(1);
+  await clock.tickAsync(300);
+  noon.push(workShown());
+}
+expect("by day: no work of the night shift", noon.every((p) => p !== "" && !nightWork(p)), noon.filter((p) => p === "" || nightWork(p)).length + " bad: " + noon.map((p) => p.split("/").pop()).join(" "));
+press("back");
+await clock.tickAsync(1000);
+
 // bins: 19:30 then a nag at 20:00; OK = done, and Home Assistant hears of it
 await until(19, 30);
 await clock.tickAsync(1200);
@@ -483,6 +496,19 @@ await clock.tickAsync(2000);
 expect("Home Assistant told: barroque_done", haEvents.some((e) => e.type === "barroque_done" && e.data.message === "trash" && NAMES.map(shown).includes(e.data.who)), JSON.stringify(haEvents));
 await until(20, 31);
 expect("no more nagging after OK", !log.some((x) => x.kind === "sound" && x.path === "sounds/j_beep.snd" && x.t.getHours() === 20 && x.t.getMinutes() >= 30));
+
+// after sunset (17:15 here): one work in three comes from the night shift
+await until(20, 40);
+const evening = [];
+for (let i = 0; i < 9; i++) {
+  turn(1);
+  await clock.tickAsync(300);
+  evening.push(workShown());
+}
+expect("after sunset: the night shift, one work in three", evening.filter(nightWork).length === 3 && evening.every((p) => p !== ""), evening.join(" "));
+expect("after sunset: its label names room 7", evening.some(nightWork) && T.ui.rooms["7"] !== undefined, T.ui.rooms["7"]);
+press("back");
+await clock.tickAsync(1000);
 
 // quiet hours
 await until(22, 31);

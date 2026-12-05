@@ -224,6 +224,21 @@ function ranges(hours: Hour[], pred: (x: Hour) => boolean): Hour[][] {
   return out;
 }
 
+/**
+ * Whether it is dark at `now`: the last sunrise or sunset decides, otherwise the hour's own
+ * day-or-night flag. Undefined when the forecast cannot tell.
+ */
+export function isDark(f: Forecast | undefined, now: number): boolean | undefined {
+  if (!f) return undefined;
+  let last = 0;
+  let rose = false;
+  for (const t of f.rises) if (t <= now && t > last) { last = t; rose = true; }
+  for (const t of f.sets) if (t <= now && t > last) { last = t; rose = false; }
+  if (last > 0 && now - last < DAY_MS) return !rose;
+  for (const h of f.hours) if (h.t <= now && now < h.t + 3600000) return !h.day;
+  return undefined;
+}
+
 /** The next sunrise or sunset, whichever comes first. */
 function sunLine(f: Forecast, now: number): string {
   let best = 0;

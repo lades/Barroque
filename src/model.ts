@@ -24,8 +24,10 @@ export interface MessageDef extends MessageLook {
 /** A work of the gallery, whatever the language. */
 export interface Work {
   key: string;
-  /** 1 to 5; 6 is the after-dark room. */
+  /** 1 to 5; 6 is the after-dark room, 7 the night shift. */
   room: number;
+  /** Hangs only at night, from sunset to sunrise. */
+  night?: boolean;
   /** Category: painting, print, sculpture... */
   kind: string;
   /** Icon of the category, shown on the museum label. */

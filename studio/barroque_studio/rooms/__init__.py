@@ -9,9 +9,10 @@ from __future__ import annotations
 
 from ..draw import Art
 from ..icons import Anim
-from . import after_dark, legends, masters1, masters2, views, world
+from . import after_dark, legends, masters1, masters2, night_shift, views, world
 
 # (room number, module). Room 6 is the opt-in "after dark" room: suggestive, never explicit.
+# Room 7, the night shift, opens only at night.
 ROOMS: list[tuple[int, list[Art]]] = [
     (1, masters1.ARTS),
     (2, masters2.ARTS),
@@ -19,6 +20,7 @@ ROOMS: list[tuple[int, list[Art]]] = [
     (4, views.ARTS),
     (5, world.ARTS),
     (6, after_dark.ARTS),
+    (7, night_shift.ARTS),
 ]
 
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Room 7, the night shift: three animated works with eyes in the dark (Devil Eyes, Eyes in the
+  Woods, Lights Out). They hang only between sunset and sunrise (from 9 pm to 6 am when the
+  weather is not known), and then one work in three is theirs. A switch in the gallery settings
+  closes the room.
+- A night label icon; the texts in English, French, German and Spanish.
+- 80 simulated checks, among them: no night work by day, one in three after sunset.
+
 ## 1.0.0
 
 First public release, as Barroque. (It grew out of a private household display called Maison.)

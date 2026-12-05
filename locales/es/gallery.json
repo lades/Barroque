@@ -83,5 +83,8 @@
   "the_waltz": { "title": "El vals", "by": "Camille Claudel, 1889-1905", "jokes": ["Un, dos, tres. Un, dos, tres. Nadie pisa a nadie.", "En 1892 la juzgaron demasiado desnuda y le pusieron un vestido. Pequeño."] },
   "rocking_caravan": { "title": "La caravana que se mece", "by": "un camping, una noche de verano", "jokes": ["Parcela 12. Los vecinos no han oído nada. Oficialmente.", "Se mece. Y no sopla ni una brizna de viento."] },
   "folding_screen": { "title": "El biombo", "by": "una velada que empieza bien", "jokes": ["El biombo lo tapa todo. Menos el calcetín.", "Sombrero, corbata, camisa... continuará."] },
-  "do_not_disturb": { "title": "No molestar", "by": "Hôtel du Commerce, habitación 12", "jokes": ["Servicio de habitaciones: volver más tarde. Mucho más tarde.", "Habitación 12. El botones lo ha entendido."] }
+  "do_not_disturb": { "title": "No molestar", "by": "Hôtel du Commerce, habitación 12", "jokes": ["Servicio de habitaciones: volver más tarde. Mucho más tarde.", "Habitación 12. El botones lo ha entendido."] },
+  "devil_eyes": {"title": "Ojos del diablo", "by": "Anónimo, debajo de la cama", "jokes": ["Solo salen de noche, como el personal de limpieza.", "Por favor, no golpee el cristal. Devuelve los golpes."]},
+  "eyes_in_the_woods": {"title": "Ojos en el bosque", "by": "Anónimo, en el seto", "jokes": ["Seguramente zorros. Seguramente.", "El museo declina toda responsabilidad sobre el seto."]},
+  "lights_out": {"title": "Se apagan las luces", "by": "El vigilante nocturno", "jokes": ["El seguro termina a la hora del cierre.", "Se vuelve a encender la vela: no hay nada. Por supuesto."]}
 }

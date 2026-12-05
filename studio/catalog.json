@@ -79,7 +79,8 @@
   "machine": "animations/c_machine.anim",
   "tribute": "animations/c_tribute.anim",
   "mosaic": "animations/c_mosaic.anim",
-  "after_dark": "animations/c_after_dark.anim"
+  "after_dark": "animations/c_after_dark.anim",
+  "night": "animations/c_night.anim"
  },
  "overlays": {
   "curtain": {
@@ -605,6 +606,27 @@
    "room": 6,
    "cat": "after_dark",
    "path": "animations/a_do_not_disturb.anim"
+  },
+  {
+   "key": "devil_eyes",
+   "room": 7,
+   "cat": "night",
+   "path": "animations/a_devil_eyes.anim",
+   "night": true
+  },
+  {
+   "key": "eyes_in_the_woods",
+   "room": 7,
+   "cat": "night",
+   "path": "animations/a_eyes_in_the_woods.anim",
+   "night": true
+  },
+  {
+   "key": "lights_out",
+   "room": 7,
+   "cat": "night",
+   "path": "animations/a_lights_out.anim",
+   "night": true
   }
  ],
  "jingles": {

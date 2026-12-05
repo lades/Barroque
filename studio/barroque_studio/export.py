@@ -85,8 +85,10 @@ def main() -> None:
     for room, art in all_arts():
         if art.cat not in catalog["cats"]:
             raise SystemExit(f"{art.key}: unknown category {art.cat}")
-        catalog["arts"].append({"key": art.key, "room": room, "cat": art.cat,
-                                "path": _write(render(art), PREFIX["art"] + art.key)})
+        entry = {"key": art.key, "room": room, "cat": art.cat, "path": _write(render(art), PREFIX["art"] + art.key)}
+        if art.night:
+            entry["night"] = True
+        catalog["arts"].append(entry)
 
     for name in sounds.SOUNDS:
         (SRC / "sounds" / f"j_{name}.snd").write_bytes(sounds.device_payload(name))

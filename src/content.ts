@@ -60,6 +60,8 @@ export interface Ctx {
   calendar(): CalendarEvent[];
   /** What is left on the Home Assistant to-do list (undefined: no list, or not read yet). */
   todo(): string[] | undefined;
+  /** Between sunset and sunrise (room 7 is open). */
+  dark(): boolean;
 }
 
 const HOUR = 3600000;
@@ -554,13 +556,16 @@ export function browseStep(ctx: Ctx, art: ArtDef, minutes: number): Step {
   return { kind: "art", els: fullScreen(art.path).concat(labelBack(ctx, art, jokeFor(ctx, art))), ms: minutes * 60000, art: art.key };
 }
 
-/** The works allowed right now (rooms ticked in the settings; the after-dark room by the hour). */
-export function allowedArts(c: Config, now: Date): ArtDef[] {
+/**
+ * The works allowed right now: the rooms ticked in the settings, the after-dark room by the hour,
+ * and the night shift (room 7) only when it is dark.
+ */
+export function allowedArts(c: Config, now: Date, dark: boolean): ArtDef[] {
   const g = c.gallery;
-  const rooms = [false, g.room1, g.room2, g.room3, g.room4, g.room5];
+  const rooms = [false, g.room1, g.room2, g.room3, g.room4, g.room5, false, g.room7];
   const h = now.getHours();
   const late = g.after_dark === "yes" || (g.after_dark === "evening" && (h >= 21 || h < 6));
-  return ARTS.filter((a) => (a.room === 6 ? late : rooms[a.room] === true));
+  return ARTS.filter((a) => (a.night ? dark && rooms[a.room] === true : a.room === 6 ? late : rooms[a.room] === true));
 }
 
 export function artByKey(key: string): ArtDef | undefined {
@@ -598,7 +603,7 @@ export function tourJob(ctx: Ctx): Job {
   // a streak worth a trophy
   steps.push(...streakJob(ctx, 7).steps);
   // the gallery, as a quiz
-  const arts = allowedArts(ctx.config, now).filter((a) => a.room !== 6);
+  const arts = allowedArts(ctx.config, now, ctx.dark()).filter((a) => a.room !== 6);
   if (arts.length > 0) {
     const art = arts[Math.floor(Math.random() * arts.length)]!;
     const quiz = artSteps({ ...ctx, config: { ...ctx.config, gallery: { ...ctx.config.gallery, labels: "quiz" } } }, art, beepNamed("b_tada"), 1);

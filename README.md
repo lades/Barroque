@@ -2,7 +2,7 @@
 
 [![Free. Spend your money elsewhere](https://img.shields.io/badge/free-spend%20your%20money%20elsewhere-c8102e?style=for-the-badge)](#your-money)
 
-**The museum of modest art.** 85 masterpieces redrawn LED by LED for the 72 × 16 pixels of the
+**The museum of modest art.** 88 masterpieces redrawn LED by LED for the 72 × 16 pixels of the
 BUSY Bar, with a museum label, a deadpan remark and a little beep for each. Between two works,
 the museum staff makes announcements: the bins, the weather, birthdays, whose turn it is to do
 the dishes. It runs on the BUSY Bar itself: no server, no account, nothing to install elsewhere.
@@ -31,6 +31,7 @@ Made with AI, from the first byte to the last joke: [details](#made-with-ai).
 | 4 | Views: aurora, geyser, a lighthouse in a storm, Saturn, a whale at sunset... |
 | 5 | Around the world: the Frolicking Animals scrolls, Five Oxen, the Meidum geese, the Taj Mahal, the moai, Catrina, a Pompeii mosaic, the Pale Blue Dot... |
 | 6 | After dark: cheeky, never explicit. Closed unless you open it, and then possibly only in the evening |
+| 7 | Night shift: Devil Eyes, Eyes in the Woods, Lights Out. Open from sunset to sunrise only, when one work in three is theirs |
 
 Every picture is an original drawing made for this project, in [Python](studio/README.md), after
 works in the public domain (plus two NASA photographs and a few scenes of our own). Most are
@@ -47,7 +48,7 @@ should land, and a linter measures where it actually does (contrast with the row
 
 ```
 $ python -m barroque_studio lint
-85 works: 57 on a third, 11 centred on purpose, 7 without a single subject, 10 panning, 0 to fix
+88 works: 60 on a third, 11 centred on purpose, 7 without a single subject, 10 panning, 0 to fix
 ```
 
 Symmetrical works (the Taj Mahal, the Black Square) say so and stay centred. The linter also
@@ -184,7 +185,7 @@ needed to change the pictures and sounds (see [studio/README.md](studio/README.m
 | `tools/model.mjs` | What does not depend on the language: how each message looks and sounds, the shape of the settings |
 | `tools/build.mjs` | Checks the locales, writes the generated sources, runs `busy-cli` |
 | `tools/squeeze.mjs` | Packs the four languages with a shared dictionary, so that they fit in memory |
-| `tools/simulate.mjs` | A fake BUSY Bar, BUSY weather, Open-Meteo and Home Assistant, and a week in a few seconds: 77 checks |
+| `tools/simulate.mjs` | A fake BUSY Bar, BUSY weather, Open-Meteo and Home Assistant, and a week in a few seconds: 80 checks |
 | `tools/heap.mjs` | The same day under a bare JerryScript, with its memory statistics |
 | `studio/` | The drawing and sound studio: pictures, icons, jingles, the composition linter |
 | `screenshots/` | Taken in the BUSY Bar Emulator, for the catalog |
@@ -196,11 +197,11 @@ about 300 KiB of the 512 KiB an app may use, four languages included (each costs
 ## Made with AI
 
 Barroque was vibe-coded, and says so. The author described what he wanted; Claude, Anthropic's
-AI, wrote every line of code, drew the 85 pictures (in Python, after public-domain works),
+AI, wrote every line of code, drew the 88 pictures (in Python, after public-domain works),
 composed the jingles and wrote the texts in four languages. The author's share: the idea, the
 choices, the name, the tone, and a great many "no, funnier".
 
-Read the code accordingly: it was generated, then checked by machines (77 checks over a simulated
+Read the code accordingly: it was generated, then checked by machines (80 checks over a simulated
 week in each language, the official BUSY Bar Emulator, a composition linter) rather than written
 line by line by a human. Bug reports are welcome, especially from humans. The pull request to the
 Apps Catalog declares the app fully AI-generated.
@@ -208,7 +209,7 @@ Apps Catalog declares the app fully AI-generated.
 ## Your money
 
 Keep it. Barroque is free, will stay free, and offers no way to pay its author: he already owns a
-BUSY Bar, and 85 masterpieces to put on it. Even the Sponsor button at the top of this page leads
+BUSY Bar, and 88 masterpieces to put on it. Even the Sponsor button at the top of this page leads
 elsewhere.
 
 If you really must spend it, these will make better use of it than any museum gift shop:

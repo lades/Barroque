@@ -83,5 +83,8 @@
   "the_waltz": { "title": "La Valse", "by": "Camille Claudel, 1889-1905", "jokes": ["Un, deux, trois. Un, deux, trois. Personne ne marche sur les pieds.", "Jugée trop dénudée en 1892, elle a reçu une robe. Un peu."] },
   "rocking_caravan": { "title": "La Caravane qui tangue", "by": "un camping, une nuit d'été", "jokes": ["Emplacement 12. Les voisins n'ont rien entendu. Officiellement.", "Elle tangue. Il n'y a pourtant pas un brin de vent."] },
   "folding_screen": { "title": "Le Paravent", "by": "une soirée qui commence bien", "jokes": ["Le paravent cache tout. Sauf la chaussette.", "Chapeau, cravate, chemise... la suite au prochain épisode."] },
-  "do_not_disturb": { "title": "Ne pas déranger", "by": "Hôtel du Commerce, chambre 12", "jokes": ["Room service : revenir plus tard. Beaucoup plus tard.", "Chambre 12. Le groom a compris."] }
+  "do_not_disturb": { "title": "Ne pas déranger", "by": "Hôtel du Commerce, chambre 12", "jokes": ["Room service : revenir plus tard. Beaucoup plus tard.", "Chambre 12. Le groom a compris."] },
+  "devil_eyes": {"title": "Les Yeux du diable", "by": "Anonyme, sous le lit", "jokes": ["Ils ne sortent que la nuit, comme l'équipe de ménage.", "Merci de ne pas tapoter la vitre. Elle tapote en retour."]},
+  "eyes_in_the_woods": {"title": "Des yeux dans les bois", "by": "Anonyme, dans la haie", "jokes": ["Sans doute des renards. Sans doute.", "Le musée décline toute responsabilité pour la haie."]},
+  "lights_out": {"title": "Extinction des feux", "by": "Le gardien de nuit", "jokes": ["L'assurance s'arrête à la fermeture.", "On rallume la bougie : il n'y a rien. Évidemment."]}
 }

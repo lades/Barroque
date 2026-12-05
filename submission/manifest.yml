@@ -5,15 +5,15 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/OWNER/barroque.git
-    commit_sha: COMMIT_SHA  # v1.0.0
+    commit_sha: COMMIT_SHA  # v1.1.0
 
 category: art
 
-short_description: "The museum of modest art: 85 masterpieces in 72x16 pixels, between notices about bins, weather and birthdays."
+short_description: "The museum of modest art: 88 masterpieces in 72x16 pixels, between notices about bins, weather and birthdays."
 
 description: "@CATALOG.md"
 
-changelog: "First release: 85 works in six rooms, museum labels with remarks, quiz mode and transitions; reminders, weather, birthdays and Home Assistant between two works; the full label and messages on the back display; a guided tour on START held; screens in English, French, German or Spanish."
+changelog: "Room 7, the night shift: Devil Eyes, Eyes in the Woods and Lights Out, three animated works that hang only between sunset and sunrise, when one work in three is theirs. Texts in English, French, German and Spanish."
 
 screenshots:
   - screenshots/front-1.png

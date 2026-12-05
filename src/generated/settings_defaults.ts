@@ -40,6 +40,7 @@ export const DEFAULTS = {
     "room3": true,
     "room4": true,
     "room5": true,
+    "room7": true,
     "after_dark": "no"
   },
   "weather": {

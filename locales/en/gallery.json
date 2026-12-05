@@ -83,5 +83,8 @@
   "the_waltz": { "title": "The Waltz", "by": "Camille Claudel, 1889-1905", "jokes": ["One, two, three. One, two, three. Nobody's toes get hurt.", "Judged too naked in 1892, it was given a dress. A small one."] },
   "rocking_caravan": { "title": "The Rocking Caravan", "by": "a campsite, one summer night", "jokes": ["Pitch 12. The neighbours heard nothing. Officially.", "It rocks. There isn't a breath of wind."] },
   "folding_screen": { "title": "The Folding Screen", "by": "an evening that starts well", "jokes": ["The screen hides everything. Except the sock.", "Hat, tie, shirt... to be continued."] },
-  "do_not_disturb": { "title": "Do Not Disturb", "by": "Hôtel du Commerce, room 12", "jokes": ["Room service: come back later. Much later.", "Room 12. The bellboy got the message."] }
+  "do_not_disturb": { "title": "Do Not Disturb", "by": "Hôtel du Commerce, room 12", "jokes": ["Room service: come back later. Much later.", "Room 12. The bellboy got the message."] },
+  "devil_eyes": {"title": "Devil Eyes", "by": "Anonymous, under the bed", "jokes": ["They only come out at night, like the cleaning staff.", "Please do not tap on the glass. It taps back."]},
+  "eyes_in_the_woods": {"title": "Eyes in the Woods", "by": "Anonymous, in the hedge", "jokes": ["Probably foxes. Probably.", "The museum declines all responsibility for the hedge."]},
+  "lights_out": {"title": "Lights Out", "by": "The night watchman", "jokes": ["The insurance stops at closing time.", "Light the candle again: nothing there. Obviously."]}
 }

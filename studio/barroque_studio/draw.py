@@ -19,7 +19,7 @@ RGB = tuple[int, int, int]
 
 # Categories pick the animated icon shown beside the title of a work.
 CATS = ("painting", "print", "sculpture", "drawing", "poster", "cinema", "photo", "prehistory", "embroidery",
-        "monument", "nature", "cosmos", "machine", "tribute", "mosaic", "after_dark")
+        "monument", "nature", "cosmos", "machine", "tribute", "mosaic", "after_dark", "night")
 
 
 @dataclass
@@ -31,6 +31,7 @@ class Art:
     `centered=True` says the symmetry is the point (The Last Supper, a facade...),
     `allover=True` that there is no single subject (a bouquet, a frieze, a grid).
     Works that pan across a larger canvas set `pan=True`; none of these are checked.
+    `night=True`: the work hangs only at night, from sunset to sunrise (room 7).
 
     `exposure` scales the brightness (1.0 leaves the picture alone). Left to None, a work
     whose first frame is very bright is toned down automatically: a wall of lit LEDs
@@ -46,6 +47,7 @@ class Art:
     allover: bool = False
     pan: bool = False
     exposure: float | None = None
+    night: bool = False
 
 
 def canvas(bg: RGB = (0, 0, 0)) -> tuple[Image.Image, ImageDraw.ImageDraw]:
