@@ -1,6 +1,7 @@
 {
   "great_wave": { "title": "La gran ola de Kanagawa", "by": "Hokusai, hacia 1831", "jokes": ["Surfistas: mejor esperar a la siguiente.", "El Fuji ni se inmuta. Está acostumbrado."] },
   "mona_lisa": { "title": "La Gioconda", "by": "Leonardo da Vinci, 1503-1519", "jokes": ["Te sigue con la mirada. Que sí.", "Sigue sin decir qué le hace tanta gracia."] },
+  "mona_lisa_closeup": {"title": "La Gioconda (detalle)", "by": "Leonardo da Vinci, 1503-1519", "jokes": ["De cerca, la sonrisa no está más decidida.", "Sin cejas. Era la moda, al parecer."]},
   "raft_medusa": { "title": "La balsa de la Medusa", "by": "Théodore Géricault, 1819", "jokes": ["Crucero todo incluido. Barco no incluido.", "Agitan un trapo. El barco sigue de largo."] },
   "starry_night": { "title": "La noche estrellada", "by": "Vincent van Gogh, 1889", "jokes": ["En 1889 no había contaminación lumínica.", "El cielo está en pleno centrifugado."] },
   "sunflowers": { "title": "Los girasoles", "by": "Vincent van Gogh, 1888", "jokes": ["Riego: una vez por siglo.", "Una abeja ha encontrado la salida del museo."] },

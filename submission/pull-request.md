@@ -1,6 +1,6 @@
 # Barroque
 
-The museum of modest art: 88 masterpieces redrawn LED by LED for 72x16 pixels, with
+The museum of modest art: 89 masterpieces redrawn LED by LED for 72x16 pixels, with
 museum labels, a quiz mode and transitions; between two works, household announcements (bins,
 weather, birthdays, Home Assistant). Uses both displays: the full label and messages on the back.
 Hold START for a guided tour that needs no setup. Screens in English, French, German or Spanish.

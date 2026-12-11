@@ -1,6 +1,6 @@
 # The museum of modest art
 
-**88 masterpieces redrawn LED by LED for 72 × 16 pixels**, each with its museum label, a deadpan remark and a little beep. Hokusai, Vermeer, Van Gogh, Mondrian, the Frolicking Animals scrolls, the Meidum geese, the moai, Earthrise and the Pale Blue Dot ("You are here. The blue LED."). Most are animated; the wide ones are slow pans. Every work is composed on the rule of thirds for the strip, and checked by a linter. After sunset, the night shift comes out: Devil Eyes, Eyes in the Woods and Lights Out hang only in the dark.
+**89 masterpieces redrawn LED by LED for 72 × 16 pixels**, each with its museum label, a deadpan remark and a little beep. Hokusai, the Mona Lisa (twice: whole, then up close), Vermeer, Van Gogh, Mondrian, the Frolicking Animals scrolls, the Meidum geese, the moai, Earthrise and the Pale Blue Dot ("You are here. The blue LED."). Most are animated; the wide ones are slow pans. Every work is composed on the rule of thirds for the strip, and checked by a linter. After sunset, the night shift comes out: Devil Eyes, Eyes in the Woods and Lights Out hang only in the dark.
 
 ## Both displays
 

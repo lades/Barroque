@@ -80,6 +80,79 @@ def great_wave():
     return scroll(great_wave_canvas, axis="y", pause=18, variants=3, every=3)
 
 
+# --------------------------------------------------------------------------- Mona Lisa, up close
+# (gaze, smile, ticks): she watches you, and the smile comes and goes. 9 = blink.
+MONA_CLOSE = [(0, 1, 10), (-1, 1, 7), (0, 1, 3), (1, 1, 7), (1, 0, 6), (0, 0, 4), (9, 0, 1), (0, 0, 3),
+              (0, 1, 8), (-1, 1, 5), (0, 1, 4)]
+SKIN = (214, 170, 106)
+SHADE = (186, 140, 84)
+DEEP = (150, 108, 62)
+
+
+def mona_lisa_closeup(f: int = 0):
+    look, smile, _ = MONA_CLOSE[f]
+    img, _ = canvas()
+    # sfumato: a hazy green-blue distance above, warm earth below, both fading into the dark
+    for y in range(16):
+        for x in range(W):
+            far = lerp((120, 140, 118), (92, 112, 98), y / 8) if y < 8 else lerp((112, 96, 60), (66, 52, 32), (y - 8) / 8)
+            put(img, x, y, lerp(far, (40, 36, 24), abs(x - 48) < 12 and 0.0 or min(1, abs(x - 48) / 60)))
+    for x in range(W):  # the far mountains and the river, as in the original
+        h = 4 + int(1.2 * math.sin(x / 4.3) + math.sin(x / 1.9))
+        for y in range(h, 8):
+            put(img, x, y, lerp((96, 122, 118), (80, 100, 92), (y - h) / 4))
+    for x in range(2, 30):
+        put(img, x, 9 + int(1.5 * math.sin(x / 3)), (160, 138, 92))
+    cx = 48
+    hair = (48, 32, 20)
+    veil = (34, 26, 18)
+    for y in range(16):  # the hair, falling on both sides of the face
+        spread = 7 + min(y, 10) * 0.25
+        for x in range(int(cx - spread - 1.5), int(cx + spread + 2.5)):
+            put(img, x, y, hair)
+    for x in range(cx - 7, cx + 8):  # the veil over the top of the head
+        put(img, x, 0, veil)
+    for y in range(1, 16):  # the face: an oval, darker at its edges
+        half = 5.6 * math.sqrt(max(0.0, 1 - ((y - 7.2) / 8.6) ** 2))
+        for x in range(int(round(cx - half)), int(round(cx + half)) + 1):
+            edge = abs(x - cx) / max(half, 1)
+            put(img, x, y, lerp(SKIN, SHADE, max(0.0, edge - 0.45) * 1.6))
+    for y in range(2, 13):  # turned a little: the far cheek in shadow
+        put(img, cx - 5, y, SHADE)
+    fx = cx - 1  # the features, a pixel towards the turn
+    for dx in (-3, -2, 2, 3):  # the hollows of the eyes (and no eyebrows)
+        put(img, fx + dx, 5, SHADE)
+    for side in (-1, 1):
+        ex = fx + side * 3 - (1 if side < 0 else 0)
+        if look == 9:
+            put(img, ex, 6, DEEP)
+            put(img, ex + 1, 6, DEEP)
+        else:
+            iris = ex + (1 if side < 0 else 0) + max(0, look) - (1 if look < 0 and side > 0 else 0)
+            put(img, ex, 6, (222, 205, 170))
+            put(img, ex + 1, 6, (222, 205, 170))
+            put(img, iris, 6, (62, 40, 24))
+            put(img, ex, 7, SHADE)
+            put(img, ex + 1, 7, SHADE)
+    for y in (7, 8, 9):  # the nose, by its shadow
+        put(img, fx + 1, y, SHADE)
+    put(img, fx - 1, 10, DEEP)
+    put(img, fx + 1, 10, DEEP)
+    lips = (172, 104, 74)
+    for dx in range(-2, 3):  # the mouth; with the smile, its corners rise
+        put(img, fx + dx, 12, lips)
+    if smile:
+        put(img, fx - 3, 11, DEEP)
+        put(img, fx + 3, 11, DEEP)
+    else:
+        put(img, fx - 3, 12, DEEP)
+        put(img, fx + 3, 12, DEEP)
+    put(img, fx, 13, SHADE)
+    for dx in range(-2, 3):  # under the chin
+        put(img, cx + dx, 15, SHADE)
+    return img
+
+
 # --------------------------------------------------------------------------- Mona Lisa
 MONA_GAZE = [0, -1, 0, 1, 0, 9, 0]   # 9 = blink
 MONA_HOLDS = [8, 7, 4, 7, 3, 1, 6]
@@ -564,6 +637,8 @@ def birth_venus(f: int = 0):
 ARTS = [
     Art("great_wave", great_wave, fps=8, cat="print", pan=True),
     Art("mona_lisa", anime(mona_lisa, len(MONA_GAZE), MONA_HOLDS), fps=4, focus=(24, 4)),
+    Art("mona_lisa_closeup", anime(mona_lisa_closeup, len(MONA_CLOSE), [t for _, _, t in MONA_CLOSE]), fps=4,
+        focus=(48, 7)),
     Art("raft_medusa", anime(raft_medusa, 6),
         fps=3, focus=(47, 2)),
     Art("starry_night", starry_night, fps=3, focus=(24, 8)),

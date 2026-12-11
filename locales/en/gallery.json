@@ -1,6 +1,7 @@
 {
   "great_wave": { "title": "The Great Wave off Kanagawa", "by": "Hokusai, c. 1831", "jokes": ["Surfers, wait for the next one.", "Mount Fuji hasn't moved. It's used to this."] },
   "mona_lisa": { "title": "Mona Lisa", "by": "Leonardo da Vinci, 1503-1519", "jokes": ["She is following you with her eyes. Yes, you.", "Still won't say what's so funny."] },
+  "mona_lisa_closeup": {"title": "Mona Lisa (detail)", "by": "Leonardo da Vinci, 1503-1519", "jokes": ["Closer up, the smile is no more decided.", "No eyebrows. It was the fashion, apparently."]},
   "raft_medusa": { "title": "The Raft of the Medusa", "by": "Théodore Géricault, 1819", "jokes": ["All-inclusive cruise. Ship not included.", "They wave a rag. The ship keeps going."] },
   "starry_night": { "title": "The Starry Night", "by": "Vincent van Gogh, 1889", "jokes": ["No light pollution in 1889.", "The sky is on the spin cycle."] },
   "sunflowers": { "title": "Sunflowers", "by": "Vincent van Gogh, 1888", "jokes": ["Water once a century.", "A bee has found the way out of the museum."] },

@@ -1,6 +1,7 @@
 {
   "great_wave": { "title": "Die große Welle vor Kanagawa", "by": "Hokusai, um 1831", "jokes": ["Surfer, bitte die nächste nehmen.", "Der Fuji bleibt gelassen. Er kennt das."] },
   "mona_lisa": { "title": "Mona Lisa", "by": "Leonardo da Vinci, 1503-1519", "jokes": ["Sie folgt euch mit den Augen. Doch, doch.", "Sagt immer noch nicht, was so lustig ist."] },
+  "mona_lisa_closeup": {"title": "Mona Lisa (Detail)", "by": "Leonardo da Vinci, 1503-1519", "jokes": ["Aus der Nähe ist das Lächeln nicht entschiedener.", "Keine Augenbrauen. Das war damals Mode, heißt es."]},
   "raft_medusa": { "title": "Das Floß der Medusa", "by": "Théodore Géricault, 1819", "jokes": ["Kreuzfahrt all-inclusive. Schiff nicht inbegriffen.", "Sie winken mit einem Tuch. Das Schiff fährt weiter."] },
   "starry_night": { "title": "Sternennacht", "by": "Vincent van Gogh, 1889", "jokes": ["1889 gab es noch keine Lichtverschmutzung.", "Der Himmel ist im Schleudergang."] },
   "sunflowers": { "title": "Sonnenblumen", "by": "Vincent van Gogh, 1888", "jokes": ["Gießen: einmal pro Jahrhundert.", "Eine Biene hat den Ausgang aus dem Museum gefunden."] },

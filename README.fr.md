@@ -2,7 +2,7 @@
 
 [![Gratuit. Dépensez votre argent ailleurs](https://img.shields.io/badge/gratuit-d%C3%A9pensez%20votre%20argent%20ailleurs-c8102e?style=for-the-badge)](#votre-argent)
 
-**Le musée de l'art modeste.** 88 chefs-d'œuvre redessinés LED par LED pour les 72 × 16 pixels de
+**Le musée de l'art modeste.** 89 chefs-d'œuvre redessinés LED par LED pour les 72 × 16 pixels de
 la BUSY Bar, chacun avec son cartel, sa remarque pince-sans-rire et son petit bip. Entre deux
 œuvres, le personnel du musée fait des annonces : les poubelles, la météo, les anniversaires, à
 qui le tour de la vaisselle. L'app tourne sur la BUSY Bar elle-même : ni serveur, ni compte.
@@ -29,7 +29,7 @@ Fait avec une IA, du premier octet à la dernière blague : [détails](#fait-ave
 
 | Salle | Ce qu'on y voit |
 | --- | --- |
-| 1, 2 | Peinture : Hokusai, Léonard, Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
+| 1, 2 | Peinture : Hokusai, Léonard (la Joconde deux fois : en entier, puis de près), Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
 | 3 | Légendes : sculpture, cinéma, photographie, affiches, Lascaux, la tapisserie de Bayeux |
 | 4 | Vues : aurore boréale, geyser, phare dans la tempête, Saturne, baleine au couchant... |
 | 5 | Tour du monde : les rouleaux des animaux joueurs, les Cinq Bœufs, les oies de Meïdoum, le Taj Mahal, les moaï, la Catrina, une mosaïque de Pompéi, le Point bleu pâle... |
@@ -49,7 +49,7 @@ et un outil mesure où il se pose vraiment :
 
 ```
 $ python -m barroque_studio lint
-88 works: 60 on a third, 11 centred on purpose, 7 without a single subject, 10 panning, 0 to fix
+89 works: 61 on a third, 11 centred on purpose, 7 without a single subject, 10 panning, 0 to fix
 ```
 
 ## Les annonces
@@ -126,7 +126,7 @@ environ 300 Kio de mémoire sur les 512 auxquels une app a droit, quatre langues
 ## Fait avec une IA
 
 Barroque a été « vibecodé », et le dit. L'auteur a décrit ce qu'il voulait ; Claude, l'IA
-d'Anthropic, a écrit tout le code, dessiné les 88 images (en Python, d'après des œuvres du domaine
+d'Anthropic, a écrit tout le code, dessiné les 89 images (en Python, d'après des œuvres du domaine
 public), composé les jingles et écrit les textes en quatre langues. La part de l'auteur : l'idée,
 les choix, le nom, le ton, et un grand nombre de « non, plus drôle ».
 
@@ -139,7 +139,7 @@ entièrement générée par IA.
 ## Votre argent
 
 Gardez-le. Barroque est gratuit, le restera, et ne propose aucun moyen de payer son auteur : il a
-déjà une BUSY Bar, et 88 chefs-d'œuvre à mettre dessus. Même le bouton « Sponsor » en haut de
+déjà une BUSY Bar, et 89 chefs-d'œuvre à mettre dessus. Même le bouton « Sponsor » en haut de
 cette page mène ailleurs.
 
 Si vous tenez vraiment à le dépenser, ces trois-là en feront meilleur usage que la boutique d'un

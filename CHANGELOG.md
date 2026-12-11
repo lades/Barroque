@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+
+- A second Mona Lisa, up close: her eyes follow you, and the smile comes and goes. Room 1, with
+  its label in English, French, German and Spanish.
+
 ## 1.1.0
 
 - Room 7, the night shift: three animated works with eyes in the dark (Devil Eyes, Eyes in the

@@ -1,6 +1,7 @@
 {
   "great_wave": { "title": "La Grande Vague de Kanagawa", "by": "Hokusai, vers 1831", "jokes": ["Surfeurs, attendez la suivante.", "Le Fuji, lui, ne bouge pas. Il a l'habitude."] },
   "mona_lisa": { "title": "La Joconde", "by": "Léonard de Vinci, 1503-1519", "jokes": ["Elle vous suit du regard. Si, si.", "Toujours pas dit pourquoi elle sourit."] },
+  "mona_lisa_closeup": {"title": "La Joconde (détail)", "by": "Léonard de Vinci, 1503-1519", "jokes": ["De plus près, le sourire n'est pas plus décidé.", "Pas de sourcils. C'était la mode, paraît-il."]},
   "raft_medusa": { "title": "Le Radeau de la Méduse", "by": "Théodore Géricault, 1819", "jokes": ["Croisière tout compris, sauf le bateau.", "Ils agitent un chiffon. Le bateau ne s'arrête pas."] },
   "starry_night": { "title": "La Nuit étoilée", "by": "Vincent van Gogh, 1889", "jokes": ["Pas de pollution lumineuse en 1889.", "Le ciel a mis le mode essorage."] },
   "sunflowers": { "title": "Les Tournesols", "by": "Vincent van Gogh, 1888", "jokes": ["Arrosage : une fois par siècle.", "Une abeille a trouvé la sortie du musée."] },

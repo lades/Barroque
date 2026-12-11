@@ -110,6 +110,12 @@
    "path": "animations/a_mona_lisa.anim"
   },
   {
+   "key": "mona_lisa_closeup",
+   "room": 1,
+   "cat": "painting",
+   "path": "animations/a_mona_lisa_closeup.anim"
+  },
+  {
    "key": "raft_medusa",
    "room": 1,
    "cat": "painting",

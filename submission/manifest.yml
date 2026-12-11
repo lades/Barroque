@@ -5,15 +5,15 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/OWNER/barroque.git
-    commit_sha: COMMIT_SHA  # v1.1.0
+    commit_sha: COMMIT_SHA  # v1.2.0
 
 category: art
 
-short_description: "The museum of modest art: 88 masterpieces in 72x16 pixels, between notices about bins, weather and birthdays."
+short_description: "The museum of modest art: 89 masterpieces in 72x16 pixels, between notices about bins, weather and birthdays."
 
 description: "@CATALOG.md"
 
-changelog: "Room 7, the night shift: Devil Eyes, Eyes in the Woods and Lights Out, three animated works that hang only between sunset and sunrise, when one work in three is theirs. Texts in English, French, German and Spanish."
+changelog: "Room 7, the night shift: Devil Eyes, Eyes in the Woods and Lights Out, three animated works that hang only between sunset and sunrise, when one work in three is theirs. A second Mona Lisa, up close: the smile comes and goes. Texts in English, French, German and Spanish."
 
 screenshots:
   - screenshots/front-1.png
