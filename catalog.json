@@ -2,6 +2,12 @@
   "category": "art",
   "short_description": "The museum of modest art: 89 masterpieces in 72x16 pixels, between notices about bins, weather and birthdays.",
   "description": "@CATALOG.md",
+  "controls": {
+    "start": "Press: weather, fun fact, joke, dates, to-do list, the draw and what is coming up, in turn. Hold: the guided tour.",
+    "encoder": "Turn: the next or previous work; in a message, its screens. Can be set to change the volume instead.",
+    "ok": "Press: done, during a reminder; otherwise next. Hold: what is coming up, and how weather and Home Assistant are doing.",
+    "back": "Press: skip the current message. On the gallery, press twice to leave the app."
+  },
   "changelog": "Room 7, the night shift: Devil Eyes, Eyes in the Woods and Lights Out, three animated works that hang only between sunset and sunrise, when one work in three is theirs. A second Mona Lisa, up close: the smile comes and goes. Texts in English, French, German and Spanish.",
   "screenshots": [
     "screenshots/front-1.png",
