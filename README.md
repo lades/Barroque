@@ -209,7 +209,7 @@ about 300 KiB of the 512 KiB an app may use, four languages included (each costs
 ## Made with AI
 
 Barroque was vibe-coded, and says so. The author described what he wanted; Claude, Anthropic's
-AI, wrote every line of code, the studio that turns public-domain reproductions into guided
+AI, wrote every line of code, the studio that turns free reproductions of the works into guided
 tours (and chose what each tour stops on), drew the rest, composed the jingles and wrote the texts
 in four languages. The author's share: the idea, the
 choices, the name, the tone, and a great many "no, funnier".

@@ -8,7 +8,7 @@
     "ok": "Press: done, during a reminder; otherwise next. Hold: what is coming up, and how weather and Home Assistant are doing.",
     "back": "Press: skip the current message. On the gallery, press twice to leave the app."
   },
-  "changelog": "Guided tours: most works are now shown from a public-domain reproduction of the original, the whole first, then detail after detail (the Mona Lisa from her eyes to her hands), the camera easing from one to the next and the tones kept close to the contrast of the original. Muybridge's horse gallops across his plate again, photograph after photograph. The hand-drawn close-up of the Mona Lisa is retired: 88 works.",
+  "changelog": "Guided tours: most works are now shown from a free reproduction of the original, the whole first, then detail after detail (the Mona Lisa from her eyes to her hands), the camera easing from one to the next and the tones kept close to the contrast of the original. Muybridge's horse gallops across his plate again, photograph after photograph. The hand-drawn close-up of the Mona Lisa is retired: 88 works.",
   "screenshots": [
     "screenshots/front-1.png",
     "screenshots/front-2.png",

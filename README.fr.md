@@ -140,7 +140,7 @@ environ 300 Kio de mémoire sur les 512 auxquels une app a droit, quatre langues
 
 Barroque a été « vibecodé », et le dit. L'auteur a décrit ce qu'il voulait ; Claude, l'IA
 d'Anthropic, a écrit tout le code, le studio qui fait des visites guidées à partir de reproductions
-du domaine public (et choisi où chaque visite s'arrête), dessiné le reste, composé les jingles et
+libres des œuvres (et choisi où chaque visite s'arrête), dessiné le reste, composé les jingles et
 écrit les textes en quatre langues. La part de l'auteur : l'idée,
 les choix, le nom, le ton, et un grand nombre de « non, plus drôle ».
 
