@@ -3,7 +3,8 @@
     python -m barroque_studio preview
 
     docs/gallery.png     every work of the gallery, room by room
-    docs/thirds.png      a few works with the rule-of-thirds grid and their focus
+    docs/tour.png        the stops of a guided tour, the Mona Lisa's
+    docs/thirds.png      a few drawn works with the rule-of-thirds grid and their focus
     docs/icons.png       message icons, weather icons and label icons
     docs/*.gif           a handful of animations, as the LED matrix shows them
 """
@@ -17,12 +18,13 @@ from PIL import Image
 from . import cartel_icons, compose, icons, overlays
 from .draw import H, W
 from .icons import Anim, to_gif
-from .rooms import ROOMS, all_arts, render
+from .rooms import ROOMS, all_arts, render, toured
 
 DOCS = Path(__file__).resolve().parent.parent.parent / "docs"
 BACKDROP = (18, 18, 22)
-GIFS = ["great_wave", "starry_night", "trip_moon", "earthrise", "frolicking_animals"]
-THIRDS = ["great_wave", "wanderer", "pearl_earring", "red_fuji", "moai", "lighthouse", "taj_mahal", "water_lilies"]
+GIFS = ["mona_lisa", "great_wave", "horse_motion"]
+THIRDS = ["lighthouse", "loire", "rocking_caravan", "devil_eyes"]
+TOUR = "mona_lisa"
 
 
 def leds(img: Image.Image, scale: int) -> Image.Image:
@@ -49,7 +51,7 @@ def gallery() -> Image.Image:
     sheet = Image.new("RGB", (cols * cell_w + (cols + 1) * gap, rows * cell_h + (rows + len(ROOMS) + 1) * gap), BACKDROP)
     y = gap
     for _room, arts in ROOMS:
-        for i, art in enumerate(arts):
+        for i, art in enumerate(map(toured, arts)):
             x = gap + (i % cols) * (cell_w + gap)
             sheet.paste(leds(still(render(art), art.pan), scale), (x, y + (i // cols) * (cell_h + gap)))
         y += ((len(arts) + cols - 1) // cols) * (cell_h + gap) + gap
@@ -68,6 +70,18 @@ def thirds() -> Image.Image:
         focus = None if art.pan or art.allover else report.focus
         tile = compose.guides(still(a, art.pan), scale, focus)
         sheet.paste(tile, (gap + (i % cols) * (W * scale + gap), gap + (i // cols) * (H * scale + gap)))
+    return sheet
+
+
+def tour_sheet() -> Image.Image:
+    """The views a tour holds longest (the whole, then each detail), one under the other."""
+    scale, gap = 5, 10
+    by_key = {art.key: art for _, art in all_arts()}
+    a = render(by_key[TOUR])
+    stops = [f for f, h in zip(a.frames, a.holds) if h >= 12]
+    sheet = Image.new("RGB", (W * scale + 2 * gap, len(stops) * (H * scale + gap) + gap), BACKDROP)
+    for i, f in enumerate(stops):
+        sheet.paste(leds(f, scale), (gap, gap + i * (H * scale + gap)))
     return sheet
 
 
@@ -95,18 +109,19 @@ def transition_gif() -> bytes:
 def main() -> None:
     DOCS.mkdir(parents=True, exist_ok=True)
     gallery().save(DOCS / "gallery.png", optimize=True)
+    tour_sheet().save(DOCS / "tour.png", optimize=True)
     thirds().save(DOCS / "thirds.png", optimize=True)
     icon_sheet().save(DOCS / "icons.png", optimize=True)
     by_key = {art.key: art for _, art in all_arts()}
     for key in GIFS:
         a = render(by_key[key])
-        if len(a.frames) > 160:  # a long pan: one frame in two is enough for a preview
+        if len(a.frames) > 320:  # a very long pan: one frame in two is enough for a preview
             a = Anim(a.name, a.frames[::2], fps=max(1, a.fps // 2), holds=a.holds[::2])
         (DOCS / f"{key}.gif").write_bytes(to_gif(a, scale=6))
     (DOCS / "intro_truck.gif").write_bytes(to_gif(icons.build()["intro_truck_black"], scale=6))
     (DOCS / "transition.gif").write_bytes(transition_gif())
     total = sum(p.stat().st_size for p in DOCS.iterdir() if p.suffix in (".png", ".gif"))
-    print(f"docs/: gallery.png, thirds.png, icons.png and {len(GIFS) + 2} GIFs - {total / 1e6:.1f} MB")
+    print(f"docs/: gallery.png, tour.png, thirds.png, icons.png and {len(GIFS) + 2} GIFs - {total / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

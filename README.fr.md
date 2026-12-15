@@ -2,14 +2,15 @@
 
 [![Gratuit. Dépensez votre argent ailleurs](https://img.shields.io/badge/gratuit-d%C3%A9pensez%20votre%20argent%20ailleurs-c8102e?style=for-the-badge)](#votre-argent)
 
-**Le musée de l'art modeste.** 89 chefs-d'œuvre redessinés LED par LED pour les 72 × 16 pixels de
-la BUSY Bar, chacun avec son cartel, sa remarque pince-sans-rire et son petit bip. Entre deux
+**Le musée de l'art modeste.** 88 chefs-d'œuvre sur les 72 × 16 pixels de la BUSY Bar, la plupart
+en visite guidée : l'ensemble, puis les détails, comme l'œil parcourt un tableau. Chacun avec son
+cartel, sa remarque pince-sans-rire et son petit bip. Entre deux
 œuvres, le personnel du musée fait des annonces : les poubelles, la météo, les anniversaires, à
 qui le tour de la vaisselle. L'app tourne sur la BUSY Bar elle-même : ni serveur, ni compte.
 
 [English](README.md) · Français
 
-![La Grande Vague de Kanagawa, sur 72x16 LED](docs/great_wave.gif)
+![La Joconde sur 72x16 LED : le visage, les yeux, le sourire, les mains](docs/mona_lisa.gif)
 
 L'avant pour la pièce, l'arrière pour vous : pendant qu'une œuvre est accrochée devant, l'écran
 arrière porte son cartel complet.
@@ -29,27 +30,39 @@ Fait avec une IA, du premier octet à la dernière blague : [détails](#fait-ave
 
 | Salle | Ce qu'on y voit |
 | --- | --- |
-| 1, 2 | Peinture : Hokusai, Léonard (la Joconde deux fois : en entier, puis de près), Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
+| 1, 2 | Peinture : Hokusai, Léonard (la Joconde, des yeux jusqu'aux mains), Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
 | 3 | Légendes : sculpture, cinéma, photographie, affiches, Lascaux, la tapisserie de Bayeux |
 | 4 | Vues : aurore boréale, geyser, phare dans la tempête, Saturne, baleine au couchant... |
 | 5 | Tour du monde : les rouleaux des animaux joueurs, les Cinq Bœufs, les oies de Meïdoum, le Taj Mahal, les moaï, la Catrina, une mosaïque de Pompéi, le Point bleu pâle... |
 | 6 | Salle du soir : coquine, jamais explicite. Fermée sauf si vous l'ouvrez, éventuellement le soir seulement |
 | 7 | L'équipe de nuit : les Yeux du diable, Des yeux dans les bois, Extinction des feux. Ouverte du coucher au lever du soleil seulement, une œuvre sur trois est alors la sienne |
 
-Chaque image est un dessin original fait pour ce projet, en [Python](studio/README.md), d'après
-des œuvres du domaine public (plus deux photographies de la NASA et quelques scènes de notre cru).
-La galerie se joue aussi en **quiz** : l'œuvre d'abord, la réponse ensuite.
+Un tableau entier tassé dans 72 × 16 LED ne garde guère que ses couleurs : la galerie promène
+donc une caméra sur une reproduction. Toute la largeur à hauteur du sujet, puis chaque détail tour
+à tour, atteint depuis l'ensemble et tenu, la caméra glissant de l'un à l'autre. Chaque LED est la
+moyenne de la photographie qu'elle recouvre, et les tons sont étirés pour garder le contraste de
+l'original. Un rouleau ou un panneau plus large que le bandeau est parcouru en travelling ; le
+cheval de Muybridge galope de nouveau, photo après photo de sa planche. Le
+[studio](studio/README.md) fait tout cela en Python.
+
+![Les étapes de la visite de la Joconde](docs/tour.png)
+
+Les reproductions sont libres de toute condition : domaine public, CC0 ou don (photographies de
+tableaux, images de la NASA et du National Park Service, photographes qui ont donné les leurs) : la
+liste, avec auteurs et liens, est dans [studio/sources/CREDITS.md](studio/sources/CREDITS.md).
+Quelques œuvres sans photographie libre, et les scènes de notre cru, sont dessinées LED par LED. La
+galerie se joue aussi en **quiz** : l'œuvre d'abord, la réponse ensuite.
 
 ### La règle des tiers sur un bandeau
 
-L'écran est quatre fois et demie plus large que haut. Chaque œuvre déclare où l'œil doit se poser,
-et un outil mesure où il se pose vraiment :
+L'écran est quatre fois et demie plus large que haut. Chaque œuvre dessinée déclare où l'œil doit
+se poser, et un outil mesure où il se pose vraiment (les visites comptent comme des travellings) :
 
 ![Des œuvres avec la grille des tiers](docs/thirds.png)
 
 ```
 $ python -m barroque_studio lint
-89 works: 61 on a third, 11 centred on purpose, 7 without a single subject, 10 panning, 0 to fix
+88 works: 8 on a third, 2 centred on purpose, 0 without a single subject, 78 panning, 0 to fix
 ```
 
 ## Les annonces
@@ -126,8 +139,9 @@ environ 300 Kio de mémoire sur les 512 auxquels une app a droit, quatre langues
 ## Fait avec une IA
 
 Barroque a été « vibecodé », et le dit. L'auteur a décrit ce qu'il voulait ; Claude, l'IA
-d'Anthropic, a écrit tout le code, dessiné les 89 images (en Python, d'après des œuvres du domaine
-public), composé les jingles et écrit les textes en quatre langues. La part de l'auteur : l'idée,
+d'Anthropic, a écrit tout le code, le studio qui fait des visites guidées à partir de reproductions
+du domaine public (et choisi où chaque visite s'arrête), dessiné le reste, composé les jingles et
+écrit les textes en quatre langues. La part de l'auteur : l'idée,
 les choix, le nom, le ton, et un grand nombre de « non, plus drôle ».
 
 Lisez le code en conséquence : il a été généré, puis vérifié par des machines (80 contrôles sur
@@ -139,7 +153,7 @@ entièrement générée par IA.
 ## Votre argent
 
 Gardez-le. Barroque est gratuit, le restera, et ne propose aucun moyen de payer son auteur : il a
-déjà une BUSY Bar, et 89 chefs-d'œuvre à mettre dessus. Même le bouton « Sponsor » en haut de
+déjà une BUSY Bar, et 88 chefs-d'œuvre à mettre dessus. Même le bouton « Sponsor » en haut de
 cette page mène ailleurs.
 
 Si vous tenez vraiment à le dépenser, ces trois-là en feront meilleur usage que la boutique d'un
@@ -154,5 +168,7 @@ Aucun n'a de lien avec ce projet, et pas un centime ne passe par lui.
 
 ## Licence
 
-Code, dessins, sons et textes : [MIT](LICENSE). Données météo : [Open-Meteo](https://open-meteo.com/)
-(CC BY 4.0). Projet indépendant, sans lien avec le fabricant de la BUSY Bar.
+Code, dessins, sons et textes : [MIT](LICENSE). Les visites guidées sont faites de reproductions
+du domaine public, sous CC0 ou données pour tout usage, listées avec leurs auteurs dans
+[studio/sources/CREDITS.md](studio/sources/CREDITS.md). Données météo :
+[Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Projet indépendant, sans lien avec le fabricant de la BUSY Bar.

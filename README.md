@@ -2,12 +2,13 @@
 
 [![Free. Spend your money elsewhere](https://img.shields.io/badge/free-spend%20your%20money%20elsewhere-c8102e?style=for-the-badge)](#your-money)
 
-**The museum of modest art.** 89 masterpieces redrawn LED by LED for the 72 × 16 pixels of the
-BUSY Bar, with a museum label, a deadpan remark and a little beep for each. Between two works,
+**The museum of modest art.** 88 masterpieces on the 72 × 16 pixels of the BUSY Bar, most of them
+as a guided tour: the whole, then the details, the way the eye goes over a painting. With a museum
+label, a deadpan remark and a little beep for each. Between two works,
 the museum staff makes announcements: the bins, the weather, birthdays, whose turn it is to do
 the dishes. It runs on the BUSY Bar itself: no server, no account, nothing to install elsewhere.
 
-![The Great Wave off Kanagawa, on 72x16 LEDs](docs/great_wave.gif)
+![The Mona Lisa on 72x16 LEDs: the face, the eyes, the smile, the hands](docs/mona_lisa.gif)
 
 Front for the room, back for you: while a work hangs on the front, the back display carries its
 full label.
@@ -26,33 +27,44 @@ Made with AI, from the first byte to the last joke: [details](#made-with-ai).
 
 | Room | What hangs there |
 | --- | --- |
-| 1, 2 | Paintings: Hokusai, Leonardo (the Mona Lisa twice: whole, then up close), Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
+| 1, 2 | Paintings: Hokusai, Leonardo (the Mona Lisa, from her eyes to her hands), Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
 | 3 | Legends: sculpture, cinema, photography, posters, Lascaux, the Bayeux Tapestry |
 | 4 | Views: aurora, geyser, a lighthouse in a storm, Saturn, a whale at sunset... |
 | 5 | Around the world: the Frolicking Animals scrolls, Five Oxen, the Meidum geese, the Taj Mahal, the moai, Catrina, a Pompeii mosaic, the Pale Blue Dot... |
 | 6 | After dark: cheeky, never explicit. Closed unless you open it, and then possibly only in the evening |
 | 7 | Night shift: Devil Eyes, Eyes in the Woods, Lights Out. Open from sunset to sunrise only, when one work in three is theirs |
 
-Every picture is an original drawing made for this project, in [Python](studio/README.md), after
-works in the public domain (plus two NASA photographs and a few scenes of our own). Most are
-animated; the wide ones are slow pans. The gallery can also be played as a **quiz**: the work
-first, the answer later.
+A whole painting squeezed into 72 × 16 LEDs keeps little but its colours, so the gallery moves a
+camera over a reproduction instead: the whole width at the height of the subject, then each detail
+in turn, reached from the whole and held, the camera easing from one to the next. Each LED is the
+average of the photograph beneath it, and the tones are stretched to keep the contrast of the
+original. A scroll or a panel wider than the strip is panned; Muybridge's horse gallops through
+his plate, photograph after photograph. The [studio](studio/README.md) does all this in Python.
+
+![The stops of the Mona Lisa tour](docs/tour.png)
+
+The reproductions are free of conditions: in the public domain, under CC0 or given away (photographs
+of paintings, NASA and National Park Service pictures, photographers' gifts): the list, with authors
+and links, is in [studio/sources/CREDITS.md](studio/sources/CREDITS.md). A few works without a free
+photograph, and the scenes of our own, are drawn LED by LED. The gallery can also be played as a
+**quiz**: the work first, the answer later.
 
 ### Composition: the rule of thirds on a strip
 
 The screen is four and a half times wider than tall. A subject parked dead centre leaves two idle
-halves; on a third it gets room to look, walk or point into. Every work declares where the eye
+halves; on a third it gets room to look, walk or point into. The drawn works declare where the eye
 should land, and a linter measures where it actually does (contrast with the row, plus motion):
 
 ![Works with the thirds grid](docs/thirds.png)
 
 ```
 $ python -m barroque_studio lint
-89 works: 61 on a third, 11 centred on purpose, 7 without a single subject, 10 panning, 0 to fix
+88 works: 8 on a third, 2 centred on purpose, 0 without a single subject, 78 panning, 0 to fix
 ```
 
-Symmetrical works (the Taj Mahal, the Black Square) say so and stay centred. The linter also
-flags pictures that would dazzle: too many bright LEDs at once.
+Symmetrical works (Chambord) say so and stay centred. The tours count as pans. The linter also
+flags pictures that would dazzle: too many bright LEDs at once; on a tour, each frame is toned
+down as needed.
 
 ## The announcements
 
@@ -197,8 +209,9 @@ about 300 KiB of the 512 KiB an app may use, four languages included (each costs
 ## Made with AI
 
 Barroque was vibe-coded, and says so. The author described what he wanted; Claude, Anthropic's
-AI, wrote every line of code, drew the 89 pictures (in Python, after public-domain works),
-composed the jingles and wrote the texts in four languages. The author's share: the idea, the
+AI, wrote every line of code, the studio that turns public-domain reproductions into guided
+tours (and chose what each tour stops on), drew the rest, composed the jingles and wrote the texts
+in four languages. The author's share: the idea, the
 choices, the name, the tone, and a great many "no, funnier".
 
 Read the code accordingly: it was generated, then checked by machines (80 checks over a simulated
@@ -209,7 +222,7 @@ Apps Catalog declares the app fully AI-generated.
 ## Your money
 
 Keep it. Barroque is free, will stay free, and offers no way to pay its author: he already owns a
-BUSY Bar, and 89 masterpieces to put on it. Even the Sponsor button at the top of this page leads
+BUSY Bar, and 88 masterpieces to put on it. Even the Sponsor button at the top of this page leads
 elsewhere.
 
 If you really must spend it, these will make better use of it than any museum gift shop:
@@ -223,6 +236,8 @@ None of them has anything to do with this project, and not a cent passes through
 
 ## Credits and licence
 
-Code, drawings, sounds and texts: [MIT](LICENSE). Weather data by
+Code, drawings, sounds and texts: [MIT](LICENSE). The guided tours are made from reproductions in
+the public domain, under CC0 or given away for any use, listed with their authors in
+[studio/sources/CREDITS.md](studio/sources/CREDITS.md). Weather data by
 [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). An independent project, not affiliated with
 the makers of the BUSY Bar.

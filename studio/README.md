@@ -1,12 +1,13 @@
 # The studio
 
-Every picture and every sound of Barroque is made here, by code: no image file, no sample. The app
-ships what the studio writes, and those files are committed, so you only need the studio to change
-a drawing or add one.
+Every picture and every sound of Barroque is made here, by code. Most works are guided tours of a
+reproduction kept in `sources/` (free of conditions, see [sources/CREDITS.md](sources/CREDITS.md));
+the rest are drawn LED by LED. Sounds are synthesised: no sample. The app ships what the studio
+writes, and those files are committed, so you only need the studio to change a work or add one.
 
 ```sh
 cd studio
-pip install -r requirements.txt       # Pillow, nothing else
+pip install -r requirements.txt       # Pillow and NumPy
 python -m barroque_studio lint          # composition of every work: rule of thirds, glare
 python -m barroque_studio export        # write src/animations, src/sounds, the app icons, catalog.json
 python -m barroque_studio preview       # refresh the pictures in docs/
@@ -19,7 +20,10 @@ python -m barroque_studio preview       # refresh the pictures in docs/
 | File | What |
 | --- | --- |
 | `barroque_studio/draw.py` | The drawing helpers and `Art`, the description of a gallery work |
-| `barroque_studio/rooms/` | The gallery, one file per room: `masters1`, `masters2`, `legends`, `views`, `world`, `after_dark` |
+| `barroque_studio/rooms/` | The gallery, one file per room: `masters1`, `masters2`, `legends`, `views`, `world`, `after_dark`, `night_shift` |
+| `barroque_studio/rooms/tours.py` | The points of interest of each guided tour |
+| `barroque_studio/photo.py` | The guided tours: a camera over a reproduction, averaged down to the LEDs |
+| `sources/` | The reproductions the tours are made from, and their credits |
 | `barroque_studio/icons.py` | 16x16 animated icons (messages, weather) and the full-screen intros |
 | `barroque_studio/cartel_icons.py` | The icon of each category, shown on the museum label |
 | `barroque_studio/overlays.py` | Transitions: curtain, dissolve, iris (animations with transparency) |
@@ -30,6 +34,33 @@ python -m barroque_studio preview       # refresh the pictures in docs/
 | `barroque_studio/preview.py` | The pictures of the documentation |
 
 Texts are not here: titles and remarks live in `locales/*/gallery.json`.
+
+## Guided tours
+
+A painting reduced whole to 72 by 16 LEDs keeps little but its colours. So the tour moves a camera
+over the reproduction, the way a visitor's eye does: the whole width at the height of the subject,
+then each point of interest in turn, reached from the whole width at its height and held there,
+and back to the start. The Mona Lisa goes from the face to the eyes, the smile and the hands.
+
+```python
+TOURS = {
+    # (x, y, width of the window), as fractions of the picture
+    "mona_lisa": {"pois": [(0.452, 0.233, 0.268), (0.447, 0.31, 0.268), (0.416, 0.796, 0.395),
+                           (0.354, 0.871, 0.395)], "sat": 1.1},
+}
+```
+
+Each LED is the average of the part of the photograph beneath it (in linear light, from a few
+dozen samples), sharpened at the scale of the LEDs. The tones are then stretched on luminance
+only, between percentiles of what the window shows, so that the strip keeps the contrast of the
+original whatever the camera looks at; hues are kept. The camera eases in and out, the zoom is
+interpolated geometrically, and the tones follow the camera. A picture more than 4.5 times wider
+than tall (a scroll, a panel of the Water Lilies) is panned from left to right instead. A plate of
+photographs side by side (Muybridge's horse) can also be played as a film, frame after frame.
+
+`sources/` holds each reproduction at about 1200 pixels: enough for the closest detail, small
+enough to commit. A work whose key has an entry in `TOURS` and a picture in `sources/` is a tour;
+any other is drawn.
 
 ## Drawing for 72 by 16 LEDs
 
@@ -59,6 +90,8 @@ ARTS = [
 
 ## Composition
 
+For the drawn works. (A guided tour is framed by its points of interest, and counts as a pan.)
+
 The strip is 4.5 times wider than tall, so it is the vertical thirds that matter: x = 24 and x = 48.
 
 ![Works with the thirds grid](../docs/thirds.png)
@@ -72,9 +105,9 @@ Three ways out, to be used when they are true:
 
 | Flag | Meaning | Example |
 | --- | --- | --- |
-| `centered=True` | The symmetry is the point | Taj Mahal, The Last Supper, Black Square |
-| `allover=True` | No single subject | the aurora, a Mondrian grid |
-| `pan=True` | The picture moves across the screen | Water Lilies, the Bayeux Tapestry, the Frolicking Animals |
+| `centered=True` | The symmetry is the point | Chambord, the tribute to Jean Moulin |
+| `allover=True` | No single subject | a field, a sky |
+| `pan=True` | The picture moves across the screen | every guided tour |
 
 Leave the subject room on the side it looks, walks or points towards.
 

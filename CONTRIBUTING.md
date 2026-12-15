@@ -61,19 +61,28 @@ Rules of the road:
 
 The studio is described in [studio/README.md](studio/README.md). In short:
 
-1. Draw it in one of `studio/barroque_studio/rooms/*.py`: a function that returns a 72x16 image for
-   frame `f`, and one line in `ARTS` saying where the eye should land:
-   ```python
-   Art("red_fuji", anime(red_fuji, 9), fps=2, cat="print", focus=(48, 4)),
-   ```
-2. `python -m barroque_studio lint` checks the composition (rule of thirds, glare). A subject belongs
-   on a third (x = 24 or 48) unless the work is symmetrical (`centered=True`), has no single
-   subject (`allover=True`) or is a pan (`pan=True`).
+1. Give it a line in `ARTS` in one of `studio/barroque_studio/rooms/*.py`. Then either:
+   - **a guided tour**: put a reproduction, about 1200 pixels on its long side, in
+     `studio/sources/<key>.jpg`, add its file, licence and author to `studio/sources/CREDITS.md`,
+     and list its points of interest in `studio/barroque_studio/rooms/tours.py`:
+     ```python
+     "red_fuji": {"pois": [(0.75, 0.28, 0.35), (0.6, 0.6, 0.4), (0.3, 0.12, 0.4)]},
+     ```
+   - or **a drawing**: a function that returns a 72x16 image for frame `f`, and where the eye
+     should land:
+     ```python
+     Art("lighthouse", lighthouse, fps=6, cat="monument", focus=(24, 5)),
+     ```
+2. `python -m barroque_studio lint` checks the composition (rule of thirds, glare). A drawn subject
+   belongs on a third (x = 24 or 48) unless the work is symmetrical (`centered=True`), has no
+   single subject (`allover=True`) or is a pan (`pan=True`, as every tour is).
 3. `python -m barroque_studio export` writes the assets and the catalogue; commit them.
 4. Add its title, artist and two remarks to **every** `locales/*/gallery.json`.
 5. `python -m barroque_studio preview` refreshes the pictures of the documentation.
 
-Only works in the public domain, or scenes of your own. No trademarks, no living artists.
+Only works in the public domain, or scenes of your own. No trademarks, no living artists. A
+reproduction must itself be free of conditions: public domain, CC0 or given for any use (a faithful
+photograph of a 2D work in the public domain is in the public domain).
 
 ## Code
 

@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 import random
 
-from ..draw import Art, canvas, dim, disk, get, glow, lerp, line, put, rect, sprite, W
+from ..draw import Art, canvas, dim, glow, lerp, put, rect, sprite, W
 
 RGB = tuple[int, int, int]
 

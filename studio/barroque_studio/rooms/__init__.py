@@ -1,15 +1,20 @@
-"""The gallery: 72x16 pixel-art renditions of public-domain works, plus a few original scenes.
+"""The gallery: public-domain works and a few original scenes, for 72x16 LEDs.
 
-Every work is redrawn by hand, LED by LED, as an `Art` (see `draw.py`): a still,
-a short loop, or a slow pan across a canvas larger than the screen.
+A work with a reproduction in studio/sources is shown as a guided tour of it (rooms/tours.py,
+photo.py): the whole, then its details, averaged down from the photograph. The others are drawn
+LED by LED as an `Art` (see `draw.py`): a still, a short loop, or a slow pan.
 Rooms are just lists; the app lets each one be switched on or off.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from ..draw import Art
 from ..icons import Anim
+from ..photo import SOURCES, visit
 from . import after_dark, legends, masters1, masters2, night_shift, views, world
+from .tours import TOURS
 
 # (room number, module). Room 6 is the opt-in "after dark" room: suggestive, never explicit.
 # Room 7, the night shift, opens only at night.
@@ -24,8 +29,29 @@ ROOMS: list[tuple[int, list[Art]]] = [
 ]
 
 
+def toured(art: Art) -> Art:
+    """The work as a guided tour of its reproduction, when there is one. The camera goes from
+    bright details to dark ones, so the glare check is made on every frame rather than the first."""
+    spec = TOURS.get(art.key)
+    if spec is None or not (SOURCES / f"{art.key}.jpg").exists():
+        return art
+    opts = {k: v for k, v in spec.items() if k != "pois"}
+    tour = visit(f"{art.key}.jpg", spec["pois"], **opts)
+
+    def draw():
+        frames, holds = tour()
+        out = []
+        for f in frames:
+            level = bright_level(f)
+            k = max(AUTO_EXPOSURE_FLOOR, AUTO_EXPOSURE_LEVEL / level) if level > AUTO_EXPOSURE_LEVEL else 1.0
+            out.append(f if k == 1.0 else f.point(lambda v, k=k: int(v * k)))
+        return out, holds
+
+    return replace(art, draw=draw, fps=10, holds=[], pan=True, exposure=1.0)
+
+
 def all_arts() -> list[tuple[int, Art]]:
-    return [(room, art) for room, arts in ROOMS for art in arts]
+    return [(room, toured(art)) for room, arts in ROOMS for art in arts]
 
 
 AUTO_EXPOSURE_LEVEL = 160      # luminance (0-255) the brightest 40% of the LEDs may not exceed

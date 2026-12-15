@@ -1,3 +1,4 @@
 # The studio draws every picture and synthesises every sound. It is only needed to change them:
 # the assets it writes are committed (src/animations, src/sounds, studio/catalog.json).
 Pillow>=10
+numpy>=1.24

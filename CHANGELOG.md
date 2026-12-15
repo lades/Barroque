@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.0
+
+- Guided tours: most works are now shown from a reproduction of the original rather than redrawn.
+  The camera takes in the whole width at the height of the subject, then goes from detail to
+  detail (the Mona Lisa: the face, the eyes, the smile, the hands), easing in and out. Each LED is
+  the average of the photograph beneath it, and the tones are stretched to keep the contrast of
+  the original. Scrolls and panels wider than the strip are panned; Muybridge's horse gallops
+  again, photograph after photograph of his plate.
+- The reproductions are in the public domain, under CC0 or given away for any use;
+  studio/sources/CREDITS.md lists them.
+- The hand-drawn close-up of the Mona Lisa is retired: the tour does it better. 88 works.
+- A few works without a free photograph (Chambord, the Loire, the lighthouse, the tribute to Jean
+  Moulin) and the scenes of our own stay drawn LED by LED.
+- Labels set right where the photograph says otherwise: the Northern Lights over Alaska, a
+  lavender field in Provence, the first balloon at Annonay, a humpback whale at lunchtime.
+
 ## 1.2.0
 
 - A second Mona Lisa, up close: her eyes follow you, and the smile comes and goes. Room 1, with
