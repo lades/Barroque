@@ -118,7 +118,8 @@ Leave the subject room on the side it looks, walks or points towards.
   pixels". BGR888, or BGRA8888 for transitions. Every file written is read back with the checks of
   the firmware's loader and compared frame by frame.
 - **Sounds** (`.snd`): raw PCM, signed 16-bit little-endian, mono, 44.1 kHz.
-- **App icons**: 8x8 in colour for the front display, 11x11 in grey for the back one.
+- **App icons**: the Mona Lisa in a gilded frame, 8x8 in colour for the front display, 11x11 in grey for
+  the back one. Drawn by hand: a photograph averaged down to 6x6 is only blobs.
 
 The export is deterministic: running it twice gives identical files, which is what lets the CI check
 that the committed assets match the drawings.

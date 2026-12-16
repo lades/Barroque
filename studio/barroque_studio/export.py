@@ -46,20 +46,44 @@ def _write(a: Anim, stem: str, alpha: bool = False) -> str:
 
 
 def _app_icons() -> None:
-    """A small house: 8x8 in colour for the front display, 11x11 in grey for the back one."""
-    front = ["...RR...", "..RRRR..", ".RRRRRR.", "RRRRRRRR", ".WWWWWW.", ".WYWWBW.", ".WWWWBW.", ".WWWWBW."]
-    pal = {"R": (230, 60, 40), "W": (235, 225, 200), "Y": (255, 200, 0), "B": (140, 80, 40), ".": (0, 0, 0)}
+    """The Mona Lisa in a gilded frame: 8x8 in colour for the front display, 11x11 in grey for the
+    back one. Drawn by hand (a photograph averaged down to 6x6 is only blobs), in colours sampled
+    from the painting."""
+    front = ["41222214",
+             "1BBHHbb2",
+             "2BHFFHb3",
+             "2BHFfHb3",
+             "2bHccHb3",
+             "2DDccDD3",
+             "2DhhhDD3",
+             "43333334"]
+    pal = {
+        "1": (255, 220, 112), "2": (222, 160, 48), "3": (150, 92, 18), "4": (255, 240, 170),  # the gilding
+        "B": (130, 134, 84), "b": (98, 110, 74),  # the landscape behind her
+        "H": (72, 46, 28), "F": (222, 172, 86), "f": (176, 126, 58),  # veil and hair, face, its shadow
+        "c": (204, 160, 80), "D": (58, 42, 32), "h": (196, 140, 62),  # neckline, dress, hands
+    }
     img = Image.new("RGB", (8, 8))
     for y, row in enumerate(front):
         for x, ch in enumerate(row):
             img.putpixel((x, y), pal[ch])
     img.save(SRC / "appmeta" / "icon_front_8x8.png")
-    back = [".....#.....", "....###....", "...#####...", "..#######..", ".#########.", "###########", ".#.......#.",
-            ".#.##..#.#.", ".#.##..#.#.", ".#.....#.#.", ".#######.#."]
+    back = ["WWWWWWWWWWW",
+            "W...HHH...W",
+            "W..HFFFH..W",
+            "W..HFFFH..W",
+            "W..HFFfH..W",
+            "W...HcH...W",
+            "W.DDcccDD.W",
+            "WDDDcccDDDW",
+            "WDDDDDDDDDW",
+            "WDDhhhhDDDW",
+            "WWWWWWWWWWW"]
+    grey = {"W": 255, ".": 96, "H": 24, "F": 240, "f": 170, "c": 205, "D": 56, "h": 190}
     img = Image.new("L", (11, 11))
     for y, row in enumerate(back):
         for x, ch in enumerate(row):
-            img.putpixel((x, y), 255 if ch == "#" else 0)
+            img.putpixel((x, y), grey[ch])
     img.save(SRC / "appmeta" / "icon_back_11x11.png")
 
 

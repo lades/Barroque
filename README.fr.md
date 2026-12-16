@@ -32,7 +32,7 @@ Fait avec une IA, du premier octet à la dernière blague : [détails](#fait-ave
 | --- | --- |
 | 1, 2 | Peinture : Hokusai, Léonard (la Joconde, des yeux jusqu'aux mains), Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
 | 3 | Légendes : sculpture, cinéma, photographie, affiches, Lascaux, la tapisserie de Bayeux |
-| 4 | Vues : aurore boréale, geyser, phare dans la tempête, Saturne, baleine au couchant... |
+| 4 | Vues : aurore boréale, geyser, phare dans la tempête, Saturne, baleine à l'heure du déjeuner... |
 | 5 | Tour du monde : les rouleaux des animaux joueurs, les Cinq Bœufs, les oies de Meïdoum, le Taj Mahal, les moaï, la Catrina, une mosaïque de Pompéi, le Point bleu pâle... |
 | 6 | Salle du soir : coquine, jamais explicite. Fermée sauf si vous l'ouvrez, éventuellement le soir seulement |
 | 7 | L'équipe de nuit : les Yeux du diable, Des yeux dans les bois, Extinction des feux. Ouverte du coucher au lever du soleil seulement, une œuvre sur trois est alors la sienne |

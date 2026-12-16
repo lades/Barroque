@@ -29,7 +29,7 @@ Made with AI, from the first byte to the last joke: [details](#made-with-ai).
 | --- | --- |
 | 1, 2 | Paintings: Hokusai, Leonardo (the Mona Lisa, from her eyes to her hands), Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
 | 3 | Legends: sculpture, cinema, photography, posters, Lascaux, the Bayeux Tapestry |
-| 4 | Views: aurora, geyser, a lighthouse in a storm, Saturn, a whale at sunset... |
+| 4 | Views: aurora, geyser, a lighthouse in a storm, Saturn, a whale at lunchtime... |
 | 5 | Around the world: the Frolicking Animals scrolls, Five Oxen, the Meidum geese, the Taj Mahal, the moai, Catrina, a Pompeii mosaic, the Pale Blue Dot... |
 | 6 | After dark: cheeky, never explicit. Closed unless you open it, and then possibly only in the evening |
 | 7 | Night shift: Devil Eyes, Eyes in the Woods, Lights Out. Open from sunset to sunrise only, when one work in three is theirs |

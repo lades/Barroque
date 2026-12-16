@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- A new app icon: the Mona Lisa in a gilded frame (it was a little house, from the days the app
+  was called Maison), in colours sampled from the painting, on the front and on the back.
+
 ## 1.3.0
 
 - Guided tours: most works are now shown from a reproduction of the original rather than redrawn.
