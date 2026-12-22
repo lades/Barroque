@@ -22,7 +22,7 @@ from .rooms import ROOMS, all_arts, render, toured
 
 DOCS = Path(__file__).resolve().parent.parent.parent / "docs"
 BACKDROP = (18, 18, 22)
-GIFS = ["mona_lisa", "great_wave", "horse_motion"]
+GIFS = ["mona_lisa", "einstein"]
 THIRDS = ["lighthouse", "loire", "rocking_caravan", "devil_eyes"]
 TOUR = "mona_lisa"
 

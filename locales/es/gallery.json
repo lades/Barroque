@@ -38,6 +38,7 @@
   "trip_moon": { "title": "Viaje a la Luna", "by": "Georges Méliès, 1902", "jokes": ["¡En todo el ojo! Primer efecto especial, primera jaqueca lunar.", "A la Luna todavía le duele."] },
   "train_arrival": { "title": "La llegada de un tren", "by": "hermanos Lumière, La Ciotat, 1896", "jokes": ["Dicen que en 1896 el público salió huyendo. Mejor quedarse sentado.", "El tren llega puntual. Es cine."] },
   "horse_motion": { "title": "El caballo en movimiento", "by": "Eadweard Muybridge, 1878", "jokes": ["Prueba de 1878: los cuatro cascos se despegan del suelo.", "El primer GIF, antes de Internet."] },
+  "einstein": { "title": "Einstein saca la lengua", "by": "Arthur Sasse, Princeton, 1951", "jokes": ["Sus 72 años. Una sonrisa más, profesor.", "Relativamente serio."] },
   "tiger_surprised": { "title": "¡Sorprendido!", "by": "Henri Rousseau, 1891", "jokes": ["Rousseau nunca vio una selva. El tigre tampoco.", "¡Sorprendido! Aquí también."] },
   "bayeux": { "title": "El tapiz de Bayeux", "by": "bordado, hacia 1070", "jokes": ["70 metros de bordado: el primer cómic.", "El cometa Halley, en estreno mundial."] },
   "lascaux": { "title": "Cueva de Lascaux", "by": "pinturas de hace unos 17 000 años", "jokes": ["Sin pincel, sin luz, 17 000 años de garantía.", "El primer arte urbano. Muy underground."] },

@@ -3,7 +3,7 @@
     python -m barroque_studio export
 
     src/animations/i_*.anim   message and weather icons        t_*.anim   full-screen intros
-                   c_*.anim   label icons, one per category     a_*.anim   the gallery
+                   c_*.anim   label icons, one per category     a_*.anim   the gallery (a tour: one per shot)
                    o_*.anim   transitions (with transparency)
     src/sounds/j_*.snd        jingles                           b_*.snd    gallery beeps
     src/appmeta/icon_*.png    the app's own icons
@@ -22,7 +22,7 @@ from PIL import Image
 
 from . import anim, cartel_icons, icons, overlays, sounds
 from .icons import Anim
-from .rooms import all_arts, render
+from .rooms import all_arts, render, render_shots
 
 REPO = Path(__file__).resolve().parent.parent.parent
 SRC = REPO / "src"
@@ -109,7 +109,13 @@ def main() -> None:
     for room, art in all_arts():
         if art.cat not in catalog["cats"]:
             raise SystemExit(f"{art.key}: unknown category {art.cat}")
-        entry = {"key": art.key, "room": room, "cat": art.cat, "path": _write(render(art), PREFIX["art"] + art.key)}
+        if art.shots:  # a guided tour: one animation per shot, played by the app in a random order
+            takes = render_shots(art)
+            paths = [_write(t, PREFIX["art"] + art.key + (f"_{i}" if i else "")) for i, t in enumerate(takes)]
+            entry = {"key": art.key, "room": room, "cat": art.cat, "path": paths[0],
+                     "shots": [round(t.duration_s * 1000) for t in takes]}
+        else:
+            entry = {"key": art.key, "room": room, "cat": art.cat, "path": _write(render(art), PREFIX["art"] + art.key)}
         if art.night:
             entry["night"] = True
         catalog["arts"].append(entry)

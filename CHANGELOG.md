@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0
+
+- The guided tours are now shots, which the app shuffles each time a work is shown: every shot
+  opens on the whole width of the picture and comes back to it, and in between scans it from top
+  to bottom, dives to a detail (straight, along the whole width, or sliding across), or glides
+  from one detail to the next. Every shot plays before any comes back.
+- Slower: 1.5 to 3.5 s per move, 2.5 s on the whole width and on each detail.
+- A new work in room 3: Einstein sticks out his tongue (Arthur Sasse, 1951). 89 works.
+
 ## 1.3.1
 
 - A new app icon: the Mona Lisa in a gilded frame (it was a little house, from the days the app

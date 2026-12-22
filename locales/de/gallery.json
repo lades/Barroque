@@ -38,6 +38,7 @@
   "trip_moon": { "title": "Die Reise zum Mond", "by": "Georges Méliès, 1902", "jokes": ["Mitten ins Auge! Erster Spezialeffekt, erste Mond-Migräne.", "Dem Mond tut es heute noch weh."] },
   "train_arrival": { "title": "Die Ankunft eines Zuges", "by": "Brüder Lumière, La Ciotat, 1896", "jokes": ["1896 soll das Publikum geflohen sein. Bitte sitzen bleiben.", "Der Zug ist pünktlich. Es ist eben Kino."] },
   "horse_motion": { "title": "Das Pferd in Bewegung", "by": "Eadweard Muybridge, 1878", "jokes": ["Beweis von 1878: Alle vier Hufe verlassen den Boden.", "Das erste GIF, lange vor dem Internet."] },
+  "einstein": { "title": "Einstein streckt die Zunge heraus", "by": "Arthur Sasse, Princeton, 1951", "jokes": ["Sein 72. Geburtstag. Noch ein Lächeln, Herr Professor?", "Relativ ernst."] },
   "tiger_surprised": { "title": "Überrascht!", "by": "Henri Rousseau, 1891", "jokes": ["Rousseau hat nie einen Dschungel gesehen. Der Tiger auch nicht.", "Überrascht! Wir auch."] },
   "bayeux": { "title": "Der Teppich von Bayeux", "by": "Stickerei, um 1070", "jokes": ["70 Meter Handarbeit: der erste Comic.", "Der Halleysche Komet, als Weltpremiere."] },
   "lascaux": { "title": "Höhle von Lascaux", "by": "Malereien, etwa 17 000 Jahre alt", "jokes": ["Kein Pinsel, kein Licht, 17 000 Jahre Garantie.", "Die erste Street-Art. Sehr Underground."] },

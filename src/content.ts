@@ -15,7 +15,7 @@ import {
 } from "./screens.ts";
 import { dateSlots, type Config, type DateSlot, type Reminder } from "./settings.ts";
 import {
-  clean, dayNumber, dayPhrase, daysBetween, fromBag, pad2, parseIsoDate, pick, prefs, render, shortDate, timeOf,
+  clean, dayNumber, dayPhrase, daysBetween, fromBag, pad2, parseIsoDate, pick, prefs, render, shortDate, shuffle, timeOf,
   usable, type Params,
 } from "./texts.ts";
 import { chartXpm, tempLineXpm, type Summary } from "./weather.ts";
@@ -515,6 +515,48 @@ function jokeFor(ctx: Ctx, art: ArtDef): string {
   return ctx.config.gallery.jokes && art.jokes.length > 0 ? art.jokes[Math.floor(Math.random() * art.jokes.length)]! : "";
 }
 
+/** At most this many shots are lined up for one showing; the last one then loops for the rest
+ * (it starts and ends on the same view, so the loop does not show). */
+const MAX_SHOTS = 24;
+
+/** Shot i of a guided tour: shot 0 is the work's path, shot i the same name ending in _i. */
+function shotPath(art: ArtDef, i: number): string {
+  return i === 0 ? art.path : `${art.path.slice(0, -5)}_${i}.anim`;
+}
+
+/**
+ * What the front shows for `ms`: a drawing loops; a guided tour plays its shots in a random order,
+ * every one before any comes back and never the same twice running. Each shot starts and ends on
+ * the whole picture, so any one can follow any other.
+ */
+function plays(art: ArtDef, ms: number): { path: string; ms: number }[] {
+  const shots = art.shots;
+  if (!shots || shots.length < 2) return [{ path: art.path, ms }];
+  const out: { path: string; ms: number }[] = [];
+  let bag: number[] = [];
+  let last = -1;
+  let left = ms;
+  while (left > 0) {
+    if (bag.length === 0) {
+      bag = shuffle(shots.map((_, i) => i));
+      if (bag[0] === last) bag.push(bag.shift()!);
+    }
+    const i = bag.shift()!;
+    const take = out.length === MAX_SHOTS - 1 ? Math.max(left, shots[i]!) : shots[i]!; // a shot always ends on the whole
+    out.push({ path: shotPath(art, i), ms: take });
+    left -= take;
+    last = i;
+  }
+  return out;
+}
+
+/** The work on the front for `ms`, shot after shot; the first step carries the beep and the transition. */
+function artPlay(art: ArtDef, ms: number, back: DisplayElement[], first: Partial<Step> = {}): Step[] {
+  return plays(art, ms).map((p, n) => ({
+    kind: "art", els: fullScreen(p.path).concat(back), ms: p.ms, art: art.key, ...(n === 0 ? first : {}),
+  }));
+}
+
 /**
  * One work of art. Label first (with the beep and the remark), then the work; or as a quiz:
  * the work, then the answer, then the work again; or the work alone. The back always has the label,
@@ -532,7 +574,7 @@ export function artSteps(ctx: Ctx, art: ArtDef, beep: string, minutes: number): 
     const sub = joke ? `${art.by} - ${joke}` : art.by;
     return [
       { kind: "label", els: labelScreen(art.cat, art.title, sub, rate(ctx)).concat(back), ms: readMs(art.title, sub), sound: beep, art: art.key },
-      { kind: "art", els: fullScreen(art.path).concat(back), ms: total, fx, art: art.key },
+      ...artPlay(art, total, back, { fx }),
     ];
   }
   if (g.labels === "quiz") {
@@ -543,17 +585,17 @@ export function artSteps(ctx: Ctx, art: ArtDef, beep: string, minutes: number): 
     const answer = joke ? `${art.title}, ${art.by} - ${joke}` : `${art.title}, ${art.by}`;
     return [
       { kind: "label", els: labelScreen(ICONS["question"] ?? "", L.ui.quiz_title, question, rate(ctx)).concat(ask), ms: 4500, sound: beep },
-      { kind: "tease", els: fullScreen(art.path).concat(ask), ms: tease, fx, art: art.key },
+      { kind: "tease", els: fullScreen(plays(art, tease)[0]!.path).concat(ask), ms: tease, fx, art: art.key },
       { kind: "label", els: labelScreen(art.cat, L.ui.answer, answer, rate(ctx)).concat(back), ms: readMs(L.ui.answer, answer), art: art.key },
-      { kind: "art", els: fullScreen(art.path).concat(back), ms: Math.max(10000, total - tease), art: art.key },
+      ...artPlay(art, Math.max(10000, total - tease), back),
     ];
   }
-  return [{ kind: "art", els: fullScreen(art.path).concat(back), ms: total, sound: beep, fx, art: art.key }];
+  return artPlay(art, total, back, { sound: beep, fx });
 }
 
 /** A work straight away, label on the back only: what the wheel shows when browsing. */
-export function browseStep(ctx: Ctx, art: ArtDef, minutes: number): Step {
-  return { kind: "art", els: fullScreen(art.path).concat(labelBack(ctx, art, jokeFor(ctx, art))), ms: minutes * 60000, art: art.key };
+export function browseSteps(ctx: Ctx, art: ArtDef, minutes: number): Step[] {
+  return artPlay(art, minutes * 60000, labelBack(ctx, art, jokeFor(ctx, art)));
 }
 
 /**
@@ -609,7 +651,7 @@ export function tourJob(ctx: Ctx): Job {
     const quiz = artSteps({ ...ctx, config: { ...ctx.config, gallery: { ...ctx.config.gallery, labels: "quiz" } } }, art, beepNamed("b_tada"), 1);
     quiz[1]!.ms = 6000;
     quiz[3]!.ms = 8000;
-    steps.push(...quiz);
+    steps.push(...quiz.slice(0, 4));
   }
   steps.push(...jokeJob(ctx).steps);
   steps.push(...card(pick("tour_end", U.tour_end)));

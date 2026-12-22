@@ -2,7 +2,7 @@
 
 [![Gratuit. Dépensez votre argent ailleurs](https://img.shields.io/badge/gratuit-d%C3%A9pensez%20votre%20argent%20ailleurs-c8102e?style=for-the-badge)](#votre-argent)
 
-**Le musée de l'art modeste.** 88 chefs-d'œuvre sur les 72 × 16 pixels de la BUSY Bar, la plupart
+**Le musée de l'art modeste.** 89 chefs-d'œuvre sur les 72 × 16 pixels de la BUSY Bar, la plupart
 en visite guidée : l'ensemble, puis les détails, comme l'œil parcourt un tableau. Chacun avec son
 cartel, sa remarque pince-sans-rire et son petit bip. Entre deux
 œuvres, le personnel du musée fait des annonces : les poubelles, la météo, les anniversaires, à
@@ -31,17 +31,17 @@ Fait avec une IA, du premier octet à la dernière blague : [détails](#fait-ave
 | Salle | Ce qu'on y voit |
 | --- | --- |
 | 1, 2 | Peinture : Hokusai, Léonard (la Joconde, des yeux jusqu'aux mains), Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
-| 3 | Légendes : sculpture, cinéma, photographie, affiches, Lascaux, la tapisserie de Bayeux |
+| 3 | Légendes : sculpture, cinéma, photographie (Einstein tire la langue), affiches, Lascaux, la tapisserie de Bayeux |
 | 4 | Vues : aurore boréale, geyser, phare dans la tempête, Saturne, baleine à l'heure du déjeuner... |
 | 5 | Tour du monde : les rouleaux des animaux joueurs, les Cinq Bœufs, les oies de Meïdoum, le Taj Mahal, les moaï, la Catrina, une mosaïque de Pompéi, le Point bleu pâle... |
 | 6 | Salle du soir : coquine, jamais explicite. Fermée sauf si vous l'ouvrez, éventuellement le soir seulement |
 | 7 | L'équipe de nuit : les Yeux du diable, Des yeux dans les bois, Extinction des feux. Ouverte du coucher au lever du soleil seulement, une œuvre sur trois est alors la sienne |
 
 Un tableau entier tassé dans 72 × 16 LED ne garde guère que ses couleurs : la galerie promène
-donc une caméra sur une reproduction. Toute la largeur à hauteur du sujet, puis chaque détail tour
-à tour, atteint depuis l'ensemble et tenu, la caméra glissant de l'un à l'autre. Chaque LED est la
-moyenne de la photographie qu'elle recouvre, et les tons sont étirés pour garder le contraste de
-l'original. Un rouleau ou un panneau plus large que le bandeau est parcouru en travelling ; le
+donc une caméra sur une reproduction, en plans que l'app mélange : chacun part de toute la largeur
+du tableau et y revient, et entre les deux le parcourt de haut en bas, plonge sur un détail, ou
+glisse lentement d'un détail à l'autre. Chaque LED est la moyenne de la photographie qu'elle
+recouvre, et les tons sont étirés pour garder le contraste de l'original. Un rouleau ou un panneau plus large que le bandeau est parcouru en travelling ; le
 cheval de Muybridge galope de nouveau, photo après photo de sa planche. Le
 [studio](studio/README.md) fait tout cela en Python.
 
@@ -62,7 +62,7 @@ se poser, et un outil mesure où il se pose vraiment (les visites comptent comme
 
 ```
 $ python -m barroque_studio lint
-88 works: 8 on a third, 2 centred on purpose, 0 without a single subject, 78 panning, 0 to fix
+89 works: 8 on a third, 2 centred on purpose, 0 without a single subject, 79 panning, 0 to fix
 ```
 
 ## Les annonces
@@ -153,7 +153,7 @@ entièrement générée par IA.
 ## Votre argent
 
 Gardez-le. Barroque est gratuit, le restera, et ne propose aucun moyen de payer son auteur : il a
-déjà une BUSY Bar, et 88 chefs-d'œuvre à mettre dessus. Même le bouton « Sponsor » en haut de
+déjà une BUSY Bar, et 89 chefs-d'œuvre à mettre dessus. Même le bouton « Sponsor » en haut de
 cette page mène ailleurs.
 
 Si vous tenez vraiment à le dépenser, ces trois-là en feront meilleur usage que la boutique d'un

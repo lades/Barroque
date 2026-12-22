@@ -1,18 +1,24 @@
 """Guided tours of real pictures: a camera moves over a photograph of the work, from the whole to
 its details and back, and each frame is the photograph averaged down to 72x16.
 
+A tour is a handful of shots that the app plays in a random order. Every shot starts on the whole
+width of the picture and comes back to it, so any shot can follow any other; in between it scans
+the picture from top to bottom, dives to a detail, or glides from one detail to another.
+
 Nothing is redrawn: the averaging is done in linear light (LEDs add light, so a pixel shows the
 mean of the light it covers), then the tones are mapped for LEDs: the darkest go out, the
 brightest reach full brightness, colours keep their hue without clipping.
 
 Sources live in studio/sources/ (credits in studio/sources/CREDITS.md). Keyframes are given in
-pixels of the stored source: (centre x, centre y, width, frames held). Between two keyframes the
-camera travels with an easing, and zooms at an even pace (the width changes geometrically).
+pixels of the stored source: (centre x, centre y, width, frames held[, frames to the next]).
+Between two keyframes the camera travels with an easing, and zooms at an even pace (the width
+changes geometrically).
 """
 
 from __future__ import annotations
 
 import math
+import random
 from functools import lru_cache
 from pathlib import Path
 
@@ -20,6 +26,9 @@ import numpy as np
 from PIL import Image
 
 W, H = 72, 16
+FPS = 8  # tours play at 8 frames a second: slow moves, no more frames than needed
+HOME_HOLD = 20  # every shot opens on the whole width for 2.5 s
+DETAIL_HOLD = 20  # and holds each detail as long
 SOURCES = Path(__file__).resolve().parent.parent / "sources"
 LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
 
@@ -89,16 +98,19 @@ def ease(t: float) -> float:
     return 0.5 - 0.5 * math.cos(math.pi * t)
 
 
-def tour(source: str, keys: list[tuple[float, float, float, int]], *, gamma: float = 1.15, sat: float = 0.85,
+Key = tuple  # (cx, cy, width, hold) or (cx, cy, width, hold, frames to the next key)
+
+
+def path(source: str, keys: list[Key], *, gamma: float = 1.15, sat: float = 0.85,
          pct: tuple[float, float] = (1.0, 99.8), sharp: float = 0.45, pace: float = 1.0,
          inserts: dict[int, list[tuple[float, float, float]]] | None = None):
-    """An Art.draw for a guided tour: returns (frames, holds). The tour loops: after the last
-    keyframe the camera goes back to the first. `inserts[i]` are windows shown one frame each
-    right after keyframe i is held: a film made of the picture's own frames."""
+    """An Art.draw for one shot: the camera from keyframe to keyframe, ending on the last one;
+    returns (frames, holds). `inserts[i]` are windows shown one frame each right after keyframe i
+    is held: a film made of the picture's own frames."""
 
     def draw():
         src = linear(source)
-        stats = [levels(crop(src, cx, cy, wd), pct) for cx, cy, wd, _ in keys]
+        stats = [levels(crop(src, k[0], k[1], k[2]), pct) for k in keys]
         frames: list[Image.Image] = []
         holds: list[int] = []
 
@@ -108,16 +120,18 @@ def tour(source: str, keys: list[tuple[float, float, float, int]], *, gamma: flo
             frames.append(Image.fromarray(rgb, "RGB"))
             holds.append(hold)
 
-        for i, (cx, cy, wd, hold) in enumerate(keys):
+        for i, key in enumerate(keys):
+            cx, cy, wd, hold = key[:4]
             lo, hi = stats[i]
             shot(cx, cy, wd, lo, hi, hold)
             for fx, fy, fw in (inserts or {}).get(i, []):
                 shot(fx, fy, fw, lo, hi, 1)
-            j = (i + 1) % len(keys)
-            nx, ny, nw, _ = keys[j]
-            nlo, nhi = stats[j]
+            if i + 1 == len(keys):
+                break
+            nx, ny, nw = keys[i + 1][:3]
+            nlo, nhi = stats[i + 1]
             dist = math.hypot(nx - cx, ny - cy) / min(wd, nw) + abs(math.log(nw / wd))
-            n = max(10, min(28, int((10 + 9 * dist) * pace)))
+            n = key[4] if len(key) > 4 else max(12, min(28, int((10 + 8 * dist) * pace)))
             for k in range(1, n):
                 t = ease(k / n)
                 w = math.exp(math.log(wd) + (math.log(nw) - math.log(wd)) * t)
@@ -127,45 +141,84 @@ def tour(source: str, keys: list[tuple[float, float, float, int]], *, gamma: flo
     return draw
 
 
-def visit(source: str, pois: list[tuple[float, float, float]], film: dict | None = None,
-          start: float | None = None, **opts):
-    """A standard guided tour: first the whole width of the picture at the height of the first
-    point of interest (or a pan from left to right when the picture is wider than the strip),
-    then each point of interest in turn, reached from the whole width at its height and held.
+def shots(source: str, pois: list[tuple[float, float, float]], *, seed: str = "", film: dict | None = None,
+          start: float | None = None, **opts) -> list:
+    """The shots of a tour, each an Art.draw. All of them open on the whole width of the picture
+    (at the height of `start`, or of the first point of interest) and come back to it:
+
+    - a scan: the whole width travels from the top of the picture to its bottom, or the other way
+      (a pan from end to end when the picture is wider than the strip);
+    - a dive: down to one detail and back, straight, or along the whole width first, or zooming
+      in where we stand and sliding to the detail;
+    - a glide: one detail, then a slow travel to the next, sometimes stepping back on the way.
 
     Points of interest are fractions of the picture: (x, y, window width), so a source can be
-    replaced by a larger or smaller copy of the same image. `film` plays frames that the picture
-    holds side by side (a chronophotograph) right after the first point of interest:
-    {"cells": [(x, y), ...], "w": window width, "repeat": n}. `start` sets the height of the
-    opening view, when the first point of interest is not where the picture is best seen whole."""
+    replaced by a larger or smaller copy of the same image. Which movement goes with which detail
+    is drawn at random, once, from `seed` (the work's key): the same picture always gets the same
+    shots, the app shuffles their order. `film` plays frames that the picture holds side by side
+    (a chronophotograph) during the first dive: {"cells": [(x, y), ...], "w": window width,
+    "repeat": n}."""
+    sh, sw = linear(source).shape[:2]
+    band = sw * H / W
+    pano = band >= sh  # wider than the strip: the whole height, not the whole width
+    win = sh * W / H
+    rng = random.Random(seed)
 
-    def draw():
-        sh, sw = linear(source).shape[:2]
-        keys: list[tuple[float, float, float, int]] = []
-        band = sw * H / W
-        if band >= sh:  # wider than the strip: a pan at full height
-            win = sh * W / H
-            keys += [(win / 2, sh / 2, win, 14), (sw - win / 2, sh / 2, win, 8)]
+    def wide(x: float, y: float) -> Key:
+        """The whole width at height y (the whole height at x, for a panorama)."""
+        if pano:
+            return (min(max(x, win / 2), sw - win / 2), sh / 2, win)
+        return (sw / 2, min(max(y, band / 2), sh - band / 2), sw)
 
-            def context(x, y):
-                return (min(max(x, win / 2), sw - win / 2), sh / 2, win, 3)
-        else:  # the whole width, at the height of the first point of interest
+    fx0, fy0 = pois[0][0], (pois[0][1] if start is None else start)
+    home = wide(sw / 2 if pano else fx0 * sw, fy0 * sh)
+    details = [(x * sw, y * sh, w * sw) for x, y, w in pois]
+    plans: list[tuple[list[Key], dict | None]] = []
 
-            def context(x, y):
-                return (sw / 2, min(max(y, band / 2), sh - band / 2), sw, 3)
+    # the scan, if there is somewhere to go
+    travel = (sw - win) if pano else (sh - band)
+    reach = win if pano else band
+    if travel > 0.3 * reach:
+        ends = [wide(0, 0), wide(sw, sh)]
+        if rng.random() < 0.5:
+            ends.reverse()
+        sweep = max(20, min(56, int(travel / reach * 14)))
+        plans.append(([home + (HOME_HOLD,), ends[0] + (6, sweep), ends[1] + (6,), home + (1,)], None))
 
-            first = context(pois[0][0] * sw, (pois[0][1] if start is None else start) * sh)
-            keys.append(first[:3] + (12,))
-        for i, (fx, fy, fw) in enumerate(pois):
-            x, y, w = fx * sw, fy * sh, fw * sw
-            if i > 0 or band >= sh:
-                keys.append(context(x, y))
-            keys.append((x, y, w, 16))
-        inserts = None
-        if film:
-            first_poi = next(i for i, k in enumerate(keys) if k[3] == 16)
-            cells = [(fx * sw, fy * sh, film["w"] * sw) for fx, fy in film["cells"]]
-            inserts = {first_poi: cells * film.get("repeat", 4) + [cells[0]]}
-        return tour(source, keys, inserts=inserts, **opts)()
+    def dive(d: Key) -> tuple[list[Key], dict | None]:
+        keys: list[Key] = [home + (HOME_HOLD,)]
+        way = rng.choice(["straight", "along", "slide"])
+        if way == "along":  # the whole width first, at the height of the detail
+            keys.append(wide(d[0], d[1]) + (1,))
+        elif way == "slide":  # zoom in where we stand, then slide to the detail
+            keys.append(((d[0], home[1], d[2]) if not pano else (home[0], d[1], d[2])) + (1,))
+        keys.append(d + (DETAIL_HOLD,))
+        if rng.random() < 0.5:  # back out to the whole width at that height, then home
+            keys.append(wide(d[0], d[1]) + (1,))
+        keys.append(home + (1,))
+        return keys, None
 
-    return draw
+    def glide(a: Key, b: Key) -> tuple[list[Key], dict | None]:
+        dist = math.hypot(b[0] - a[0], b[1] - a[1]) / min(a[2], b[2])
+        slow = max(20, min(40, int(16 + 10 * dist)))
+        keys: list[Key] = [home + (HOME_HOLD,), a + (DETAIL_HOLD, slow)]
+        if rng.random() < 0.4:  # step back halfway
+            mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, min(max(a[2], b[2]) * 1.8, sw if not pano else win))
+            keys = [home + (HOME_HOLD,), a + (DETAIL_HOLD, slow // 2 + 2), mid + (1, slow // 2 + 2)]
+        keys += [b + (DETAIL_HOLD,), home + (1,)]
+        return keys, None
+
+    i = 0
+    while i < len(details):
+        if film and i == 0:
+            cells = [(x * sw, y * sh, film["w"] * sw) for x, y in film["cells"]]
+            keys = [home + (HOME_HOLD,), details[0] + (DETAIL_HOLD,), home + (1,)]
+            plans.append((keys, {1: cells * film.get("repeat", 4) + [cells[0]]}))
+            i += 1
+        elif i + 1 < len(details) and rng.random() < 0.45:
+            plans.append(glide(details[i], details[i + 1]))
+            i += 2
+        else:
+            plans.append(dive(details[i]))
+            i += 1
+    return [path(source, keys, inserts=ins, **opts) for keys, ins in plans]

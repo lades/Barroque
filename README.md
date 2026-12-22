@@ -2,7 +2,7 @@
 
 [![Free. Spend your money elsewhere](https://img.shields.io/badge/free-spend%20your%20money%20elsewhere-c8102e?style=for-the-badge)](#your-money)
 
-**The museum of modest art.** 88 masterpieces on the 72 × 16 pixels of the BUSY Bar, most of them
+**The museum of modest art.** 89 masterpieces on the 72 × 16 pixels of the BUSY Bar, most of them
 as a guided tour: the whole, then the details, the way the eye goes over a painting. With a museum
 label, a deadpan remark and a little beep for each. Between two works,
 the museum staff makes announcements: the bins, the weather, birthdays, whose turn it is to do
@@ -28,18 +28,19 @@ Made with AI, from the first byte to the last joke: [details](#made-with-ai).
 | Room | What hangs there |
 | --- | --- |
 | 1, 2 | Paintings: Hokusai, Leonardo (the Mona Lisa, from her eyes to her hands), Van Gogh, Vermeer, Monet, Klimt, Bruegel, Mondrian... |
-| 3 | Legends: sculpture, cinema, photography, posters, Lascaux, the Bayeux Tapestry |
+| 3 | Legends: sculpture, cinema, photography (Einstein sticks out his tongue), posters, Lascaux, the Bayeux Tapestry |
 | 4 | Views: aurora, geyser, a lighthouse in a storm, Saturn, a whale at lunchtime... |
 | 5 | Around the world: the Frolicking Animals scrolls, Five Oxen, the Meidum geese, the Taj Mahal, the moai, Catrina, a Pompeii mosaic, the Pale Blue Dot... |
 | 6 | After dark: cheeky, never explicit. Closed unless you open it, and then possibly only in the evening |
 | 7 | Night shift: Devil Eyes, Eyes in the Woods, Lights Out. Open from sunset to sunrise only, when one work in three is theirs |
 
 A whole painting squeezed into 72 × 16 LEDs keeps little but its colours, so the gallery moves a
-camera over a reproduction instead: the whole width at the height of the subject, then each detail
-in turn, reached from the whole and held, the camera easing from one to the next. Each LED is the
-average of the photograph beneath it, and the tones are stretched to keep the contrast of the
-original. A scroll or a panel wider than the strip is panned; Muybridge's horse gallops through
-his plate, photograph after photograph. The [studio](studio/README.md) does all this in Python.
+camera over a reproduction instead, in shots that the app shuffles: each one opens on the whole
+width of the picture and comes back to it, and in between scans it from top to bottom, dives to a
+detail, or glides slowly from one detail to the next. Each LED is the average of the photograph
+beneath it, and the tones are stretched to keep the contrast of the original. A scroll or a panel
+wider than the strip is panned; Muybridge's horse gallops through his plate, photograph after
+photograph. The [studio](studio/README.md) does all this in Python.
 
 ![The stops of the Mona Lisa tour](docs/tour.png)
 
@@ -59,7 +60,7 @@ should land, and a linter measures where it actually does (contrast with the row
 
 ```
 $ python -m barroque_studio lint
-88 works: 8 on a third, 2 centred on purpose, 0 without a single subject, 78 panning, 0 to fix
+89 works: 8 on a third, 2 centred on purpose, 0 without a single subject, 79 panning, 0 to fix
 ```
 
 Symmetrical works (Chambord) say so and stay centred. The tours count as pans. The linter also
@@ -222,7 +223,7 @@ Apps Catalog declares the app fully AI-generated.
 ## Your money
 
 Keep it. Barroque is free, will stay free, and offers no way to pay its author: he already owns a
-BUSY Bar, and 88 masterpieces to put on it. Even the Sponsor button at the top of this page leads
+BUSY Bar, and 89 masterpieces to put on it. Even the Sponsor button at the top of this page leads
 elsewhere.
 
 If you really must spend it, these will make better use of it than any museum gift shop:

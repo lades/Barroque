@@ -38,9 +38,19 @@ Texts are not here: titles and remarks live in `locales/*/gallery.json`.
 ## Guided tours
 
 A painting reduced whole to 72 by 16 LEDs keeps little but its colours. So the tour moves a camera
-over the reproduction, the way a visitor's eye does: the whole width at the height of the subject,
-then each point of interest in turn, reached from the whole width at its height and held there,
-and back to the start. The Mona Lisa goes from the face to the eyes, the smile and the hands.
+over the reproduction, the way a visitor's eye does. A tour is a handful of shots, and every shot
+opens on the whole width of the picture (at the height of the subject, held 2.5 s) and comes back
+to it, so the app can play them in any order; it shuffles them, every shot before any comes back.
+In between, a shot is one of:
+
+- a **scan**: the whole width travels from the top of the picture to the bottom, or back up;
+- a **dive** to one point of interest and back: straight there, or along the whole width first, or
+  zooming in where it stands and sliding to the detail; out again directly or by the whole width;
+- a **glide**: one detail, then a slow travel to the next, sometimes stepping back on the way.
+
+Which movement goes with which detail is drawn once, at random, from the work's key: the same
+picture always gets the same shots. The Mona Lisa: a scan, a glide from the eyes to the smile, a
+dive to her hands.
 
 ```python
 TOURS = {
@@ -54,13 +64,19 @@ Each LED is the average of the part of the photograph beneath it (in linear ligh
 dozen samples), sharpened at the scale of the LEDs. The tones are then stretched on luminance
 only, between percentiles of what the window shows, so that the strip keeps the contrast of the
 original whatever the camera looks at; hues are kept. The camera eases in and out, the zoom is
-interpolated geometrically, and the tones follow the camera. A picture more than 4.5 times wider
-than tall (a scroll, a panel of the Water Lilies) is panned from left to right instead. A plate of
-photographs side by side (Muybridge's horse) can also be played as a film, frame after frame.
+interpolated geometrically, and the tones follow the camera. Tours play at 8 frames a second, a
+move taking 1.5 to 3.5 s and a scan up to 7 s. While the camera moves, a LED that would change by 8
+or less (out of 255) keeps its value: the animations carry only the pixels that do change, a third
+fewer, and every view the camera stops on stays exact. A picture more than 4.5 times wider than
+tall (a scroll, a panel of the Water Lilies) has the whole height instead of the whole width, and
+its scan is a pan. A plate of photographs side by side (Muybridge's horse) can also be played as a
+film, frame after frame.
 
 `sources/` holds each reproduction at about 1200 pixels: enough for the closest detail, small
 enough to commit. A work whose key has an entry in `TOURS` and a picture in `sources/` is a tour;
-any other is drawn.
+any other is drawn. A work that exists only as a photograph (Einstein's tongue) is declared with
+`needs_photo`, which says so if its picture is missing. Each shot is its own animation:
+`a_<key>.anim`, then `a_<key>_1.anim` and so on; the catalogue lists their durations.
 
 ## Drawing for 72 by 16 LEDs
 

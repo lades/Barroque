@@ -32,6 +32,7 @@ the file's page at the time of download.
 | great_wave | [Tsunami by hokusai 19th century.jpg](https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg) | Public domain | Katsushika Hokusai |
 | haystacks | [Claude Monet - Haystacks, end of Summer - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Haystacks,_end_of_Summer_-_Google_Art_Project.jpg) | Public domain | Claude Monet |
 | horse_motion | [The Horse in Motion high res.jpg](https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg) | Public domain | Eadweard Muybridge |
+| einstein | [Albert Einstein sticks his tongue.jpg](https://commons.wikimedia.org/wiki/File:Albert_Einstein_sticks_his_tongue.jpg) (same photograph, from the app author's copy) | Public domain (US, copyright not renewed) | Arthur Sasse, International News Service, 1951 |
 | hunters_snow | [Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg) | Public domain | Pieter Bruegel the Elder |
 | impression_sunrise | [Monet - Impression, Sunrise.jpg](https://commons.wikimedia.org/wiki/File:Monet_-_Impression,_Sunrise.jpg) | Public domain | Claude Monet |
 | japanese_bridge | [Claude Monet, The Japanese Footbridge, 1899, NGA 74796.jpg](https://commons.wikimedia.org/wiki/File:Claude_Monet,_The_Japanese_Footbridge,_1899,_NGA_74796.jpg) | CC0 | Claude Monet |

@@ -32,6 +32,7 @@ class Art:
     `allover=True` that there is no single subject (a bouquet, a frieze, a grid).
     Works that pan across a larger canvas set `pan=True`; none of these are checked.
     `night=True`: the work hangs only at night, from sunset to sunrise (room 7).
+    `shots`, set on guided tours only, are the separate shots the app plays in a random order.
 
     `exposure` scales the brightness (1.0 leaves the picture alone). Left to None, a work
     whose first frame is very bright is toned down automatically: a wall of lit LEDs
@@ -48,6 +49,14 @@ class Art:
     pan: bool = False
     exposure: float | None = None
     night: bool = False
+    shots: list | None = None  # a guided tour: draws played in a random order (see rooms.toured)
+
+
+def needs_photo(key: str) -> Callable[[], list[Image.Image]]:
+    """The draw of a work that exists only as a guided tour (no drawing to fall back on)."""
+    def draw() -> list[Image.Image]:
+        raise SystemExit(f"{key}: shown only as a guided tour, from studio/sources/{key}.jpg")
+    return draw
 
 
 def canvas(bg: RGB = (0, 0, 0)) -> tuple[Image.Image, ImageDraw.ImageDraw]:

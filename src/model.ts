@@ -33,6 +33,8 @@ export interface Work {
   /** Icon of the category, shown on the museum label. */
   cat: string;
   path: string;
+  /** A guided tour: how long each of its shots lasts (ms). Shot 0 is `path`, shot i the same name with _i. */
+  shots?: number[];
 }
 
 /** What a museum label says. */

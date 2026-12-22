@@ -11,7 +11,7 @@ import random
 
 from PIL import Image
 
-from ..draw import (anime, Art, big, canvas, disk, ellipse, get, glow, H, lerp, line, poly, put, rect,
+from ..draw import (anime, Art, big, canvas, needs_photo, disk, ellipse, get, glow, H, lerp, line, poly, put, rect,
                     scroll, sheet, speckle, sprite, stamp, stars, vgrad, W)
 
 
@@ -961,6 +961,7 @@ ARTS = [
     Art("trip_moon", anime(trip_moon, len(MOON), MOON_HOLDS), fps=5, cat="cinema", focus=(52, 8)),
     Art("train_arrival", anime(train_arrival, len(TRAIN_T), TRAIN_HOLDS), fps=6, cat="cinema", focus=(24, 9)),
     Art("horse_motion", anime(horse_motion, len(GALLOP)), fps=8, cat="photo", focus=(27, 8)),
+    Art("einstein", needs_photo("einstein"), cat="photo", pan=True),
     Art("tiger_surprised", anime(tiger_surprised, len(TIGER_FLASH)), fps=4, focus=(46, 10)),
     Art("bayeux", bayeux, fps=7, cat="embroidery", pan=True),
     Art("lascaux", anime(lascaux, 8), fps=5, cat="prehistory", allover=True),

@@ -8,7 +8,7 @@
 import { audioPlay, getVolume, setBrightness, setVolume } from "@shared/device";
 import manifest from "./appmeta/manifest.json";
 import {
-  allowedArts, artByKey, artSteps, boardJob, browseStep, clockStep, cuckooJob, datesJob, drawJob, factJob, infoJob,
+  allowedArts, artByKey, artSteps, boardJob, browseSteps, clockStep, cuckooJob, datesJob, drawJob, factJob, infoJob,
   jokeJob, messageJob, streakJob, todoJob, tourJob, upcomingJob, volunteer, weatherJob, type Ctx, type Job, type Step,
 } from "./content.ts";
 import { Display } from "./display.ts";
@@ -806,7 +806,7 @@ function browse(delta: number): void {
   if (!art) return;
   clearStepTimer();
   homePhase = "clock";
-  current = { steps: [browseStep(ctx, art, config.gallery.minutes)], index: 0 };
+  current = { steps: browseSteps(ctx, art, config.gallery.minutes), index: 0 };
   startStep();
 }
 

@@ -354,6 +354,7 @@ function neutralSource() {
   }
   const works = catalog.arts.map((a) => ({
     key: a.key, room: a.room, kind: a.cat, cat: catalog.cats[a.cat], path: a.path, ...(a.night ? { night: true } : {}),
+    ...(a.shots ? { shots: a.shots } : {}),
   }));
   const weatherIcons = {};
   for (const [group, icon] of Object.entries(WEATHER_ICONS)) weatherIcons[group] = catalog.icons[icon];

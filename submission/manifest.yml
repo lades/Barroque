@@ -5,11 +5,11 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/OWNER/barroque.git
-    commit_sha: COMMIT_SHA  # v1.3.1
+    commit_sha: COMMIT_SHA  # v1.4.0
 
 category: art
 
-short_description: "The museum of modest art: 88 masterpieces toured on 72x16 pixels, between notices about bins, weather and birthdays."
+short_description: "The museum of modest art: 89 masterpieces toured on 72x16 pixels, between notices about bins, weather and birthdays."
 
 description: "@CATALOG.md"
 
@@ -19,7 +19,7 @@ controls:
   ok: "Press: done, during a reminder; otherwise next. Hold: what is coming up, and how weather and Home Assistant are doing."
   back: "Press: skip the current message. On the gallery, press twice to leave the app."
 
-changelog: "Guided tours: most works are now shown from a free reproduction of the original, the whole first, then detail after detail (the Mona Lisa from her eyes to her hands), the camera easing from one to the next and the tones kept close to the contrast of the original. Muybridge's horse gallops across his plate again, photograph after photograph. The hand-drawn close-up of the Mona Lisa is retired: 88 works. And a new app icon: the Mona Lisa in a gilded frame."
+changelog: "The guided tours are now shots that the app shuffles each time: every one opens on the whole width of the picture and comes back to it, and in between scans it from top to bottom, dives to a detail or glides from one detail to the next, more slowly than before. A new work in room 3: Einstein sticks out his tongue (Arthur Sasse, 1951)."
 
 screenshots:
   - screenshots/front-1.png

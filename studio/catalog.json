@@ -101,277 +101,546 @@
    "key": "great_wave",
    "room": 1,
    "cat": "print",
-   "path": "animations/a_great_wave.anim"
+   "path": "animations/a_great_wave.anim",
+   "shots": [
+    10250,
+    13000,
+    13375,
+    12625
+   ]
   },
   {
    "key": "mona_lisa",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_mona_lisa.anim"
+   "path": "animations/a_mona_lisa.anim",
+   "shots": [
+    14500,
+    15375,
+    12750,
+    11875
+   ]
   },
   {
    "key": "raft_medusa",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_raft_medusa.anim"
+   "path": "animations/a_raft_medusa.anim",
+   "shots": [
+    10375,
+    10625,
+    15875,
+    12875
+   ]
   },
   {
    "key": "starry_night",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_starry_night.anim"
+   "path": "animations/a_starry_night.anim",
+   "shots": [
+    11250,
+    13500,
+    12375,
+    12875
+   ]
   },
   {
    "key": "sunflowers",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_sunflowers.anim"
+   "path": "animations/a_sunflowers.anim",
+   "shots": [
+    14250,
+    12625,
+    16500
+   ]
   },
   {
    "key": "scream",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_scream.anim"
+   "path": "animations/a_scream.anim",
+   "shots": [
+    14250,
+    9875,
+    17000
+   ]
   },
   {
    "key": "pearl_earring",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_pearl_earring.anim"
+   "path": "animations/a_pearl_earring.anim",
+   "shots": [
+    14000,
+    14375,
+    15000
+   ]
   },
   {
    "key": "impression_sunrise",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_impression_sunrise.anim"
+   "path": "animations/a_impression_sunrise.anim",
+   "shots": [
+    11125,
+    16875,
+    12625
+   ]
   },
   {
    "key": "japanese_bridge",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_japanese_bridge.anim"
+   "path": "animations/a_japanese_bridge.anim",
+   "shots": [
+    11375,
+    15875,
+    11500,
+    14875
+   ]
   },
   {
    "key": "water_lilies",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_water_lilies.anim"
+   "path": "animations/a_water_lilies.anim",
+   "shots": [
+    9250,
+    15625,
+    18125
+   ]
   },
   {
    "key": "liberty_leading",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_liberty_leading.anim"
+   "path": "animations/a_liberty_leading.anim",
+   "shots": [
+    11250,
+    16375,
+    15000,
+    12375
+   ]
   },
   {
    "key": "birth_venus",
    "room": 1,
    "cat": "painting",
-   "path": "animations/a_birth_venus.anim"
+   "path": "animations/a_birth_venus.anim",
+   "shots": [
+    9875,
+    12625,
+    13875,
+    17375
+   ]
   },
   {
    "key": "klimt_kiss",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_klimt_kiss.anim"
+   "path": "animations/a_klimt_kiss.anim",
+   "shots": [
+    13250,
+    12875,
+    12750,
+    11875
+   ]
   },
   {
    "key": "grande_jatte",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_grande_jatte.anim"
+   "path": "animations/a_grande_jatte.anim",
+   "shots": [
+    10125,
+    13375,
+    12375,
+    13250,
+    11625
+   ]
   },
   {
    "key": "mondrian",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_mondrian.anim"
+   "path": "animations/a_mondrian.anim",
+   "shots": [
+    13000,
+    17000,
+    17500
+   ]
   },
   {
    "key": "wanderer",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_wanderer.anim"
+   "path": "animations/a_wanderer.anim",
+   "shots": [
+    14250,
+    14125,
+    11250
+   ]
   },
   {
    "key": "gleaners",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_gleaners.anim"
+   "path": "animations/a_gleaners.anim",
+   "shots": [
+    10875,
+    14375,
+    8875
+   ]
   },
   {
    "key": "tower_babel",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_tower_babel.anim"
+   "path": "animations/a_tower_babel.anim",
+   "shots": [
+    10750,
+    10625,
+    12375,
+    14875,
+    13375
+   ]
   },
   {
    "key": "poppy_field",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_poppy_field.anim"
+   "path": "animations/a_poppy_field.anim",
+   "shots": [
+    11125,
+    14125,
+    10375,
+    12625
+   ]
   },
   {
    "key": "bedroom_arles",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_bedroom_arles.anim"
+   "path": "animations/a_bedroom_arles.anim",
+   "shots": [
+    11125,
+    15250,
+    11125
+   ]
   },
   {
    "key": "angelus",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_angelus.anim"
+   "path": "animations/a_angelus.anim",
+   "shots": [
+    11625,
+    15375,
+    11750
+   ]
   },
   {
    "key": "paris_rainy_day",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_paris_rainy_day.anim"
+   "path": "animations/a_paris_rainy_day.anim",
+   "shots": [
+    10875,
+    15250,
+    15750
+   ]
   },
   {
    "key": "thinker",
    "room": 2,
    "cat": "sculpture",
-   "path": "animations/a_thinker.anim"
+   "path": "animations/a_thinker.anim",
+   "shots": [
+    14250,
+    15000,
+    12250
+   ]
   },
   {
    "key": "milkmaid",
    "room": 2,
    "cat": "painting",
-   "path": "animations/a_milkmaid.anim"
+   "path": "animations/a_milkmaid.anim",
+   "shots": [
+    14250,
+    17375,
+    12750
+   ]
   },
   {
    "key": "creation_adam",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_creation_adam.anim"
+   "path": "animations/a_creation_adam.anim",
+   "shots": [
+    9250,
+    17000,
+    12000
+   ]
   },
   {
    "key": "last_supper",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_last_supper.anim"
+   "path": "animations/a_last_supper.anim",
+   "shots": [
+    9250,
+    11875,
+    12375,
+    10875
+   ]
   },
   {
    "key": "hunters_snow",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_hunters_snow.anim"
+   "path": "animations/a_hunters_snow.anim",
+   "shots": [
+    10625,
+    12625,
+    12875,
+    11875
+   ]
   },
   {
    "key": "night_watch",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_night_watch.anim"
+   "path": "animations/a_night_watch.anim",
+   "shots": [
+    11625,
+    16750,
+    11875,
+    12250
+   ]
   },
   {
    "key": "earthly_delights",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_earthly_delights.anim"
+   "path": "animations/a_earthly_delights.anim",
+   "shots": [
+    9375,
+    14875,
+    15500,
+    13375
+   ]
   },
   {
    "key": "wheatfield_crows",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_wheatfield_crows.anim"
+   "path": "animations/a_wheatfield_crows.anim",
+   "shots": [
+    9250,
+    14625,
+    10750
+   ]
   },
   {
    "key": "cafe_terrace",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_cafe_terrace.anim"
+   "path": "animations/a_cafe_terrace.anim",
+   "shots": [
+    14125,
+    13625,
+    9875,
+    17125
+   ]
   },
   {
    "key": "gare_saint_lazare",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_gare_saint_lazare.anim"
+   "path": "animations/a_gare_saint_lazare.anim",
+   "shots": [
+    10875,
+    10625,
+    16875,
+    11625
+   ]
   },
   {
    "key": "haystacks",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_haystacks.anim"
+   "path": "animations/a_haystacks.anim",
+   "shots": [
+    9625,
+    16750,
+    10625
+   ]
   },
   {
    "key": "fifer",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_fifer.anim"
+   "path": "animations/a_fifer.anim",
+   "shots": [
+    14750,
+    15875,
+    11875,
+    13000
+   ]
   },
   {
    "key": "swing",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_swing.anim"
+   "path": "animations/a_swing.anim",
+   "shots": [
+    14125,
+    10875,
+    18625
+   ]
   },
   {
    "key": "napoleon_alps",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_napoleon_alps.anim"
+   "path": "animations/a_napoleon_alps.anim",
+   "shots": [
+    14375,
+    14750,
+    18500
+   ]
   },
   {
    "key": "trip_moon",
    "room": 3,
    "cat": "cinema",
-   "path": "animations/a_trip_moon.anim"
+   "path": "animations/a_trip_moon.anim",
+   "shots": [
+    13250,
+    14875,
+    12500
+   ]
   },
   {
    "key": "train_arrival",
    "room": 3,
    "cat": "cinema",
-   "path": "animations/a_train_arrival.anim"
+   "path": "animations/a_train_arrival.anim",
+   "shots": [
+    10125,
+    11125,
+    13375,
+    11125
+   ]
   },
   {
    "key": "horse_motion",
    "room": 3,
    "cat": "photo",
-   "path": "animations/a_horse_motion.anim"
+   "path": "animations/a_horse_motion.anim",
+   "shots": [
+    9875,
+    18875
+   ]
+  },
+  {
+   "key": "einstein",
+   "room": 3,
+   "cat": "photo",
+   "path": "animations/a_einstein.anim",
+   "shots": [
+    14250,
+    16625,
+    10000,
+    11500
+   ]
   },
   {
    "key": "tiger_surprised",
    "room": 3,
    "cat": "painting",
-   "path": "animations/a_tiger_surprised.anim"
+   "path": "animations/a_tiger_surprised.anim",
+   "shots": [
+    11375,
+    11125,
+    12750,
+    13375,
+    13250
+   ]
   },
   {
    "key": "bayeux",
    "room": 3,
    "cat": "embroidery",
-   "path": "animations/a_bayeux.anim"
+   "path": "animations/a_bayeux.anim",
+   "shots": [
+    11750,
+    15750,
+    12625,
+    10500
+   ]
   },
   {
    "key": "lascaux",
    "room": 3,
    "cat": "prehistory",
-   "path": "animations/a_lascaux.anim"
+   "path": "animations/a_lascaux.anim",
+   "shots": [
+    10250,
+    16000,
+    13875,
+    11250
+   ]
   },
   {
    "key": "vitruvian_man",
    "room": 3,
    "cat": "drawing",
-   "path": "animations/a_vitruvian_man.anim"
+   "path": "animations/a_vitruvian_man.anim",
+   "shots": [
+    14250,
+    12500,
+    16125,
+    12375
+   ]
   },
   {
    "key": "winged_victory",
    "room": 3,
    "cat": "sculpture",
-   "path": "animations/a_winged_victory.anim"
+   "path": "animations/a_winged_victory.anim",
+   "shots": [
+    14625,
+    8375,
+    13125,
+    17125
+   ]
   },
   {
    "key": "statue_liberty",
    "room": 3,
    "cat": "sculpture",
-   "path": "animations/a_statue_liberty.anim"
+   "path": "animations/a_statue_liberty.anim",
+   "shots": [
+    14625,
+    16250,
+    17375
+   ]
   },
   {
    "key": "chat_noir",
    "room": 3,
    "cat": "poster",
-   "path": "animations/a_chat_noir.anim"
+   "path": "animations/a_chat_noir.anim",
+   "shots": [
+    14500,
+    16750,
+    12000,
+    14625
+   ]
   },
   {
    "key": "jean_moulin",
@@ -383,25 +652,47 @@
    "key": "geyser",
    "room": 4,
    "cat": "nature",
-   "path": "animations/a_geyser.anim"
+   "path": "animations/a_geyser.anim",
+   "shots": [
+    11000,
+    15250,
+    11875,
+    11125
+   ]
   },
   {
    "key": "aurora",
    "room": 4,
    "cat": "nature",
-   "path": "animations/a_aurora.anim"
+   "path": "animations/a_aurora.anim",
+   "shots": [
+    10250,
+    8375,
+    15000
+   ]
   },
   {
    "key": "eiffel_tower",
    "room": 4,
    "cat": "monument",
-   "path": "animations/a_eiffel_tower.anim"
+   "path": "animations/a_eiffel_tower.anim",
+   "shots": [
+    10250,
+    16500,
+    17500
+   ]
   },
   {
    "key": "mont_saint_michel",
    "room": 4,
    "cat": "monument",
-   "path": "animations/a_mont_saint_michel.anim"
+   "path": "animations/a_mont_saint_michel.anim",
+   "shots": [
+    10500,
+    11375,
+    9625,
+    11375
+   ]
   },
   {
    "key": "lighthouse",
@@ -419,49 +710,94 @@
    "key": "lavender",
    "room": 4,
    "cat": "nature",
-   "path": "animations/a_lavender.anim"
+   "path": "animations/a_lavender.anim",
+   "shots": [
+    10750,
+    11625,
+    15250
+   ]
   },
   {
    "key": "balloons",
    "room": 4,
    "cat": "machine",
-   "path": "animations/a_balloons.anim"
+   "path": "animations/a_balloons.anim",
+   "shots": [
+    14625,
+    15375,
+    16500
+   ]
   },
   {
    "key": "rocket",
    "room": 4,
    "cat": "machine",
-   "path": "animations/a_rocket.anim"
+   "path": "animations/a_rocket.anim",
+   "shots": [
+    14250,
+    15375,
+    12125,
+    13500
+   ]
   },
   {
    "key": "saturn",
    "room": 4,
    "cat": "cosmos",
-   "path": "animations/a_saturn.anim"
+   "path": "animations/a_saturn.anim",
+   "shots": [
+    9250,
+    12625,
+    15500
+   ]
   },
   {
    "key": "whale",
    "room": 4,
    "cat": "nature",
-   "path": "animations/a_whale.anim"
+   "path": "animations/a_whale.anim",
+   "shots": [
+    9625,
+    15125,
+    14625,
+    10125
+   ]
   },
   {
    "key": "pyramids",
    "room": 4,
    "cat": "monument",
-   "path": "animations/a_pyramids.anim"
+   "path": "animations/a_pyramids.anim",
+   "shots": [
+    9250,
+    11375,
+    16000
+   ]
   },
   {
    "key": "volcano",
    "room": 4,
    "cat": "nature",
-   "path": "animations/a_volcano.anim"
+   "path": "animations/a_volcano.anim",
+   "shots": [
+    9375,
+    13125,
+    13375,
+    14875,
+    16500
+   ]
   },
   {
    "key": "steam_train",
    "room": 4,
    "cat": "machine",
-   "path": "animations/a_steam_train.anim"
+   "path": "animations/a_steam_train.anim",
+   "shots": [
+    10125,
+    15375,
+    13125,
+    11750
+   ]
   },
   {
    "key": "loire",
@@ -473,121 +809,229 @@
    "key": "frolicking_animals",
    "room": 5,
    "cat": "drawing",
-   "path": "animations/a_frolicking_animals.anim"
+   "path": "animations/a_frolicking_animals.anim",
+   "shots": [
+    9875,
+    16000,
+    14875
+   ]
   },
   {
    "key": "five_oxen",
    "room": 5,
    "cat": "painting",
-   "path": "animations/a_five_oxen.anim"
+   "path": "animations/a_five_oxen.anim",
+   "shots": [
+    9250,
+    15750,
+    14875,
+    12375
+   ]
   },
   {
    "key": "meidum_geese",
    "room": 5,
    "cat": "painting",
-   "path": "animations/a_meidum_geese.anim"
+   "path": "animations/a_meidum_geese.anim",
+   "shots": [
+    10875,
+    16125,
+    13375,
+    10125
+   ]
   },
   {
    "key": "sudden_shower",
    "room": 5,
    "cat": "print",
-   "path": "animations/a_sudden_shower.anim"
+   "path": "animations/a_sudden_shower.anim",
+   "shots": [
+    14375,
+    10625,
+    13625,
+    18000
+   ]
   },
   {
    "key": "red_fuji",
    "room": 5,
    "cat": "print",
-   "path": "animations/a_red_fuji.anim"
+   "path": "animations/a_red_fuji.anim",
+   "shots": [
+    10250,
+    15875,
+    10125,
+    11375
+   ]
   },
   {
    "key": "great_wall",
    "room": 5,
    "cat": "monument",
-   "path": "animations/a_great_wall.anim"
+   "path": "animations/a_great_wall.anim",
+   "shots": [
+    10875,
+    12625,
+    11875,
+    15875
+   ]
   },
   {
    "key": "taj_mahal",
    "room": 5,
    "cat": "monument",
-   "path": "animations/a_taj_mahal.anim"
+   "path": "animations/a_taj_mahal.anim",
+   "shots": [
+    11875,
+    14750,
+    11500
+   ]
   },
   {
    "key": "tutankhamun",
    "room": 5,
    "cat": "sculpture",
-   "path": "animations/a_tutankhamun.anim"
+   "path": "animations/a_tutankhamun.anim",
+   "shots": [
+    14250,
+    15250,
+    11625,
+    12250
+   ]
   },
   {
    "key": "moai",
    "room": 5,
    "cat": "monument",
-   "path": "animations/a_moai.anim"
+   "path": "animations/a_moai.anim",
+   "shots": [
+    14250,
+    15500,
+    16375
+   ]
   },
   {
    "key": "savanna",
    "room": 5,
    "cat": "nature",
-   "path": "animations/a_savanna.anim"
+   "path": "animations/a_savanna.anim",
+   "shots": [
+    10875,
+    10375,
+    15375
+   ]
   },
   {
    "key": "american_gothic",
    "room": 5,
    "cat": "painting",
-   "path": "animations/a_american_gothic.anim"
+   "path": "animations/a_american_gothic.anim",
+   "shots": [
+    14125,
+    18500,
+    12500,
+    12500
+   ]
   },
   {
    "key": "catrina",
    "room": 5,
    "cat": "print",
-   "path": "animations/a_catrina.anim"
+   "path": "animations/a_catrina.anim",
+   "shots": [
+    10250,
+    15125,
+    11625
+   ]
   },
   {
    "key": "black_square",
    "room": 5,
    "cat": "painting",
-   "path": "animations/a_black_square.anim"
+   "path": "animations/a_black_square.anim",
+   "shots": [
+    12875,
+    15875,
+    15250
+   ]
   },
   {
    "key": "sistine_cherubs",
    "room": 5,
    "cat": "painting",
-   "path": "animations/a_sistine_cherubs.anim"
+   "path": "animations/a_sistine_cherubs.anim",
+   "shots": [
+    14500,
+    10625,
+    18125,
+    10125
+   ]
   },
   {
    "key": "cave_canem",
    "room": 5,
    "cat": "mosaic",
-   "path": "animations/a_cave_canem.anim"
+   "path": "animations/a_cave_canem.anim",
+   "shots": [
+    13000,
+    16250,
+    12750
+   ]
   },
   {
    "key": "pale_blue_dot",
    "room": 5,
    "cat": "photo",
-   "path": "animations/a_pale_blue_dot.anim"
+   "path": "animations/a_pale_blue_dot.anim",
+   "shots": [
+    14250,
+    16750
+   ]
   },
   {
    "key": "earthrise",
    "room": 5,
    "cat": "photo",
-   "path": "animations/a_earthrise.anim"
+   "path": "animations/a_earthrise.anim",
+   "shots": [
+    13000,
+    13250,
+    11125
+   ]
   },
   {
    "key": "the_bolt",
    "room": 6,
    "cat": "after_dark",
-   "path": "animations/a_the_bolt.anim"
+   "path": "animations/a_the_bolt.anim",
+   "shots": [
+    11250,
+    13375,
+    18750,
+    14375
+   ]
   },
   {
    "key": "rodin_kiss",
    "room": 6,
    "cat": "after_dark",
-   "path": "animations/a_rodin_kiss.anim"
+   "path": "animations/a_rodin_kiss.anim",
+   "shots": [
+    14500,
+    15750,
+    12625
+   ]
   },
   {
    "key": "the_waltz",
    "room": 6,
    "cat": "after_dark",
-   "path": "animations/a_the_waltz.anim"
+   "path": "animations/a_the_waltz.anim",
+   "shots": [
+    14250,
+    10875,
+    16000
+   ]
   },
   {
    "key": "rocking_caravan",

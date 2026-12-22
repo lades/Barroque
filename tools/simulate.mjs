@@ -367,7 +367,8 @@ expect("07:20 custom text with a Home Assistant state, accents folded", text().i
 await clock.tickAsync(30000);
 
 // the wheel browses the gallery: on, on, and back
-const workShown = () => screen.get("full")?.path ?? "";
+/** The work on the front (a guided tour shows it shot after shot: a_<key>_<i>.anim is a_<key>). */
+const workShown = () => (screen.get("full")?.path ?? "").replace(/_\d+\.anim$/, ".anim");
 turn(1);
 await clock.tickAsync(300);
 const w1 = workShown();
@@ -379,6 +380,24 @@ turn(-1);
 await clock.tickAsync(300);
 expect("wheel: the next work, then back to the previous one", w2 !== "" && w2 !== w1 && workShown() === w1, `${w1} ${w2} ${workShown()}`);
 expect("wheel: no volume change while browsing", !log.some((x) => x.kind === "volume"));
+
+// a guided tour: shot after shot of the same work, in a random order, the label staying on the back
+const catalog = JSON.parse(readFileSync(join(ROOT, "studio", "catalog.json"), "utf8"));
+const tours = new Set(catalog.arts.filter((a) => (a.shots ?? []).length >= 3).map((a) => a.path));
+for (let i = 0; i < 30 && !tours.has(workShown()); i++) {
+  turn(1);
+  await clock.tickAsync(300);
+}
+const tourWork = workShown();
+const tourBack = backText();
+const takes = new Set();
+for (let i = 0; i < 14; i++) {
+  takes.add(screen.get("full")?.path ?? "");
+  await clock.tickAsync(9000);
+}
+expect("a guided tour: its shots one after another, on the same work",
+  tours.has(tourWork) && workShown() === tourWork && takes.size >= 3 && backText() === tourBack &&
+  [...takes].every((p) => existsSync(join(ROOT, "src", p))), `${tourWork}: ${[...takes].join(" ")}`);
 
 // START goes round: weather, fact, joke, dates, the list, the draw, coming up
 press("start");
