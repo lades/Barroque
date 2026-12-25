@@ -8,7 +8,7 @@
     "ok": "Press: done, during a reminder; otherwise next. Hold: what is coming up, and how weather and Home Assistant are doing.",
     "back": "Press: skip the current message. On the gallery, press twice to leave the app."
   },
-  "changelog": "The guided tours are now shots that the app shuffles each time: every one opens on the whole width of the picture and comes back to it, and in between scans it from top to bottom, dives to a detail or glides from one detail to the next, more slowly than before. A new work in room 3: Einstein sticks out his tongue (Arthur Sasse, 1951).",
+  "changelog": "Room 8, the new acquisitions: works that arrive from the museum's web site without an update, read when the app starts and then once a night (Gallery, Room 8 closes it). And the guided tours are now shots that the app shuffles, slower, each from the whole width of the picture and back to it. Einstein sticks out his tongue in room 3.",
   "screenshots": [
     "screenshots/front-1.png",
     "screenshots/front-2.png",

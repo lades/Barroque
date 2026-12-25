@@ -1,0 +1,57 @@
+# Room 8, the new acquisitions: makes the tours from acquisitions/ and publishes the site the bars
+# read, https://<owner>.github.io/<repository>/. Once, by hand: Settings > Pages > Source: GitHub Actions.
+name: Room 8
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "acquisitions/**"
+      - "studio/site/**"
+      - "studio/barroque_studio/**"
+      - "studio/requirements.txt"
+      - ".github/workflows/room8.yml"
+  pull_request:
+    paths: ["acquisitions/**", "studio/site/**", "studio/barroque_studio/site.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: room8-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Make the tours
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r studio/requirements.txt
+      # one wrong card and nothing is published: the bars keep what they have
+      - name: Check the cards and make the tours
+        working-directory: studio
+        run: python -m barroque_studio site ../site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: site
+
+  publish:
+    name: Publish the site
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

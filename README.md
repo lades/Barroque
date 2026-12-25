@@ -33,6 +33,7 @@ Made with AI, from the first byte to the last joke: [details](#made-with-ai).
 | 5 | Around the world: the Frolicking Animals scrolls, Five Oxen, the Meidum geese, the Taj Mahal, the moai, Catrina, a Pompeii mosaic, the Pale Blue Dot... |
 | 6 | After dark: cheeky, never explicit. Closed unless you open it, and then possibly only in the evening |
 | 7 | Night shift: Devil Eyes, Eyes in the Woods, Lights Out. Open from sunset to sunrise only, when one work in three is theirs |
+| 8 | New acquisitions: works that arrive from [the museum's web site](https://lades.github.io/Barroque/), without a new version of the app |
 
 A whole painting squeezed into 72 × 16 LEDs keeps little but its colours, so the gallery moves a
 camera over a reproduction instead, in shots that the app shuffles: each one opens on the whole
@@ -49,6 +50,19 @@ of paintings, NASA and National Park Service pictures, photographers' gifts): th
 and links, is in [studio/sources/CREDITS.md](studio/sources/CREDITS.md). A few works without a free
 photograph, and the scenes of our own, are drawn LED by LED. The gallery can also be played as a
 **quiz**: the work first, the answer later.
+
+### Room 8: new acquisitions
+
+A photograph and a small card dropped into [acquisitions/](acquisitions/README.md) become a guided
+tour on every BUSY Bar with room 8 open, by the next morning. GitHub makes the tour and publishes
+it as a [static site](https://lades.github.io/Barroque/); the bar reads the list when the app
+starts, then once a night, fetches what it lacks in small pieces, and takes down what is no longer
+listed. It shows 24 works at most, the newest. It needs firmware 1.4.1; an older one leaves the
+room empty.
+
+The BUSY Bar plays animations from the installed package only, so the app draws these works
+itself, eight frames a second, each made of four tiles of 32 colours. Only pictures and words come
+from the site, never code.
 
 ### Composition: the rule of thirds on a strip
 
@@ -158,7 +172,13 @@ Barroque keeps nothing about you anywhere but on the BUSY Bar.
   place set in the settings, only Open-Meteo is asked.
 - **Home Assistant**: the bar talks to your Home Assistant on your network, with your token,
   and to nothing else.
-- **On the bar**: today's *done*, the streaks and whether the welcome was shown. That is all.
+- **Room 8**: when the app starts and then once a night, the bar reads `lades.github.io`, a static
+  site hosted by GitHub, which sees the bar's internet address as any web site does
+  ([GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
+  Nothing else is sent: no identifier, no setting. *Gallery, Room 8* switched off, the bar no
+  longer asks.
+- **On the bar**: today's *done*, the streaks and whether the welcome was shown, and
+  the works of room 8. That is all.
 
 ## Installing
 
@@ -198,13 +218,16 @@ needed to change the pictures and sounds (see [studio/README.md](studio/README.m
 | `tools/model.mjs` | What does not depend on the language: how each message looks and sounds, the shape of the settings |
 | `tools/build.mjs` | Checks the locales, writes the generated sources, runs `busy-cli` |
 | `tools/squeeze.mjs` | Packs the four languages with a shared dictionary, so that they fit in memory |
-| `tools/simulate.mjs` | A fake BUSY Bar, BUSY weather, Open-Meteo and Home Assistant, and a week in a few seconds: 80 checks |
+| `tools/simulate.mjs` | A fake BUSY Bar, BUSY weather, Open-Meteo and Home Assistant, a web site for room 8, and more than a week in a few seconds: 96 checks |
 | `tools/heap.mjs` | The same day under a bare JerryScript, with its memory statistics |
+| `src/acquisitions.ts`, `src/film.ts` | Room 8: fetching its works, and playing them |
+| `acquisitions/` | The works of room 8: a photograph and a card each |
 | `studio/` | The drawing and sound studio: pictures, icons, jingles, the composition linter |
 | `screenshots/` | Taken in the BUSY Bar Emulator, for the catalog |
 
 Tested in the [BUSY Bar Emulator](https://github.com/busy-app/busybar-emulator) on firmware 1.5.1:
-about 300 KiB of the 512 KiB an app may use, four languages included (each costs about 20 KiB;
+about 320 KiB of the 512 KiB an app may use, 410 KiB at most while a work of room 8 plays and
+another arrives, four languages included (each costs about 20 KiB;
 `node tools/build.mjs --languages en,fr` ships fewer).
 
 ## Made with AI

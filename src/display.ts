@@ -8,7 +8,8 @@ const RETRY_MS = [1000, 2000, 5000, 10000, 30000];
 const FX_STRIKES = 2;
 
 export class Display {
-  private sent = new Map<string, string>();
+  /** What is on the display, by element: the element as it was given, and its JSON. */
+  private sent = new Map<string, { el: DisplayElement; json: string }>();
   private screen: DisplayElement[] = [];
   /** Decoration drawn with the screen (a transition): dropped, not retried, if the device refuses it. */
   private fx: DisplayElement[] = [];
@@ -92,10 +93,14 @@ export class Display {
         const changed: DisplayElement[] = [];
         const encoded: string[] = [];
         for (const e of elements) {
+          const was = this.sent.get(e.id);
+          if (was?.el === e) continue; // the very same object: the label behind a film, eight times a second
           const json = JSON.stringify(e);
-          if (this.sent.get(e.id) !== json) {
+          if (was?.json !== json) {
             changed.push(e);
             encoded.push(json);
+          } else {
+            was.el = e;
           }
         }
         if (stale.length > 0) {
@@ -104,14 +109,9 @@ export class Display {
         }
         if (changed.length > 0) {
           const led = this.led;
-          await displayDraw({
-            application_name: this.app,
-            priority: 50,
-            ...(led ? { led_notification_color: led } : {}),
-            elements: changed,
-          });
+          await displayDraw(this.app, 50, encoded, led);
           if (led === this.led) this.led = "";
-          changed.forEach((e, i) => this.sent.set(e.id, encoded[i]!));
+          changed.forEach((e, i) => this.sent.set(e.id, { el: e, json: encoded[i]! }));
         }
       }
       this.failures = 0;

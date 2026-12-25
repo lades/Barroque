@@ -86,7 +86,7 @@
     "todo_title": "TO DO",
     "todo_empty": "Nothing left on the list. Suspicious.",
     "room": "ROOM {n}",
-    "rooms": { "1": "Masterpieces", "2": "More paintings", "3": "Legends", "4": "Views", "5": "Around the world", "6": "After dark", "7": "Night shift" },
+    "rooms": { "1": "Masterpieces", "2": "More paintings", "3": "Legends", "4": "Views", "5": "Around the world", "6": "After dark", "7": "Night shift", "8": "New acquisitions" },
     "cats": {
       "painting": "Painting", "print": "Print", "sculpture": "Sculpture", "drawing": "Drawing", "poster": "Poster",
       "cinema": "Cinema", "photo": "Photograph", "prehistory": "Prehistory", "embroidery": "Embroidery",

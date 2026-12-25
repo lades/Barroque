@@ -72,6 +72,8 @@
   "gallery.room4": "Saal 4: Ansichten und Landschaften",
   "gallery.room5": "Saal 5: einmal um die Welt",
   "gallery.room7": "Saal 7: die Nachtschicht (Augen im Dunkeln, von Sonnenuntergang bis Sonnenaufgang)",
+  "gallery.room8": "Saal 8: Neuerwerbungen (von der Website des Museums, einmal pro Nacht gelesen)",
+  "gallery.room8?": "Aus: Es wird nichts abgefragt. An: lades.github.io (GitHub) sieht die Netzwerkadresse, sonst nichts",
   "gallery.after_dark": "Abendsaal (frech, nie explizit)",
   "gallery.after_dark=no": "Geschlossen",
   "gallery.after_dark=evening": "Nur abends (21 - 6 Uhr)",

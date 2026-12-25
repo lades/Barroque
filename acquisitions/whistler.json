@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-25",
+  "kind": "painting",
+  "licence": "public-domain",
+  "credit": "James McNeill Whistler, 1871. Musée d'Orsay, Paris",
+  "source": "https://commons.wikimedia.org/wiki/File:Whistlers_Mother_high_res.jpg",
+  "start": 0.22,
+  "points": [
+    [0.77, 0.2, 0.3],
+    [0.6, 0.49, 0.3],
+    [0.44, 0.14, 0.36]
+  ],
+  "words": {
+    "en": {
+      "title": "Whistler's Mother",
+      "by": "James McNeill Whistler, 1871",
+      "jokes": [
+        "He called it Arrangement in Grey and Black. She called it sitting still.",
+        "She is not angry. She is waiting for you to call."
+      ]
+    },
+    "fr": {
+      "title": "La Mère de Whistler",
+      "by": "James McNeill Whistler, 1871",
+      "jokes": [
+        "Lui l'appelait Arrangement en gris et noir. Elle, ne pas bouger.",
+        "Elle n'est pas fâchée. Elle attend votre appel."
+      ]
+    },
+    "de": {
+      "title": "Whistlers Mutter",
+      "by": "James McNeill Whistler, 1871",
+      "jokes": [
+        "Er nannte es Arrangement in Grau und Schwarz. Sie nannte es Stillsitzen.",
+        "Sie ist nicht böse. Sie wartet auf Ihren Anruf."
+      ]
+    },
+    "es": {
+      "title": "La madre de Whistler",
+      "by": "James McNeill Whistler, 1871",
+      "jokes": [
+        "Él lo llamó Arreglo en gris y negro. Ella, estarse quieta.",
+        "No está enfadada. Espera que la llames."
+      ]
+    }
+  }
+}

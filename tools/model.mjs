@@ -7,6 +7,8 @@ export const SETTINGS_VERSION = 1;
 export const APP_ID = "com.canett.barroque";
 export const APP_NAME = "Barroque";
 export const API_VERSION = "27.9.0";
+/** Where room 8 gets its works (studio/barroque_studio/site.py). BARROQUE_ROOM8: another place, for tests. */
+export const ROOM8_URL = process.env.BARROQUE_ROOM8 ?? "https://lades.github.io/Barroque/v1/";
 
 const WHITE = "#FFFFFF";
 
@@ -169,6 +171,7 @@ export function settingsTree(meta, languages = ["en"], language = "en") {
       room4: bool(true),
       room5: bool(true),
       room7: bool(true),
+      room8: bool(true),
       after_dark: pick("no", ["no", "evening", "yes"]),
     }),
     weather: group({

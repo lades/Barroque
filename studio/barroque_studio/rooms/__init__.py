@@ -33,14 +33,10 @@ ROOMS: list[tuple[int, list[Art]]] = [
 ]
 
 
-def toured(art: Art) -> Art:
-    """The work as a guided tour of its reproduction, when there is one: `shots` are played by the
-    app in a random order, `draw` gives them one after another (for the checks and the previews).
-    The camera goes from bright details to dark ones, so the glare check is made on every frame
-    rather than the first."""
-    spec = TOURS.get(art.key)
-    if spec is None or not (SOURCES / f"{art.key}.jpg").exists():
-        return art
+def tour_takes(source: str, spec: dict, seed: str) -> list:
+    """The shots of a guided tour of `source` (a file of studio/sources, or a full path), each an
+    Art.draw. `spec`: its points of interest and tones, as in rooms/tours.py. The camera goes from
+    bright details to dark ones, so the glare check is made on every frame rather than the first."""
     opts = {k: v for k, v in spec.items() if k != "pois"}
 
     def capped(shot):
@@ -54,7 +50,16 @@ def toured(art: Art) -> Art:
             return settle(out, holds), holds
         return draw
 
-    takes = [capped(s) for s in shots(f"{art.key}.jpg", spec["pois"], seed=art.key, **opts)]
+    return [capped(s) for s in shots(source, spec["pois"], seed=seed, **opts)]
+
+
+def toured(art: Art) -> Art:
+    """The work as a guided tour of its reproduction, when there is one: `shots` are played by the
+    app in a random order, `draw` gives them one after another (for the checks and the previews)."""
+    spec = TOURS.get(art.key)
+    if spec is None or not (SOURCES / f"{art.key}.jpg").exists():
+        return art
+    takes = tour_takes(f"{art.key}.jpg", spec, art.key)
 
     def draw():
         frames, holds = [], []

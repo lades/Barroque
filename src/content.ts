@@ -4,9 +4,10 @@
 import type { DisplayElement } from "@shared/device";
 import { backScreen, DIM, type Block } from "./back.ts";
 import { BEEPS, CUCKOO, ICONS, OVERLAYS } from "./generated/data.ts";
+import { ROOM8 } from "./acquisitions.ts";
 import { ARTS, EVENTS, L, MESSAGES } from "./i18n.ts";
 import type { CalendarEvent, EntityState } from "./ha.ts";
-import type { ArtDef, MessageDef, Overlay } from "./model.ts";
+import type { ArtDef, Film, MessageDef, Overlay } from "./model.ts";
 import { isFullMoon, moonPhase, moonXpm } from "./moon.ts";
 import { nextOccurrence } from "./schedule.ts";
 import {
@@ -32,6 +33,8 @@ export interface Step {
   fx?: Overlay;
   /** The work shown, for browsing the gallery with the wheel. */
   art?: string;
+  /** A shot of a work of room 8, played on the front by the app; `els` is then the back alone. */
+  film?: { film: Film; shot: number };
 }
 
 export interface Job {
@@ -529,10 +532,10 @@ function shotPath(art: ArtDef, i: number): string {
  * every one before any comes back and never the same twice running. Each shot starts and ends on
  * the whole picture, so any one can follow any other.
  */
-function plays(art: ArtDef, ms: number): { path: string; ms: number }[] {
+function plays(art: ArtDef, ms: number): { shot: number; ms: number }[] {
   const shots = art.shots;
-  if (!shots || shots.length < 2) return [{ path: art.path, ms }];
-  const out: { path: string; ms: number }[] = [];
+  if (!shots || shots.length < 2) return [{ shot: 0, ms }];
+  const out: { shot: number; ms: number }[] = [];
   let bag: number[] = [];
   let last = -1;
   let left = ms;
@@ -543,18 +546,23 @@ function plays(art: ArtDef, ms: number): { path: string; ms: number }[] {
     }
     const i = bag.shift()!;
     const take = out.length === MAX_SHOTS - 1 ? Math.max(left, shots[i]!) : shots[i]!; // a shot always ends on the whole
-    out.push({ path: shotPath(art, i), ms: take });
+    out.push({ shot: i, ms: take });
     left -= take;
     last = i;
   }
   return out;
 }
 
+/** Shot `shot` of a work on the front, `back` behind. */
+function shotStep(art: ArtDef, kind: StepKind, shot: number, ms: number, back: DisplayElement[]): Step {
+  const step: Step = { kind, els: art.film ? back : fullScreen(shotPath(art, shot)).concat(back), ms, art: art.key };
+  if (art.film) step.film = { film: art.film, shot };
+  return step;
+}
+
 /** The work on the front for `ms`, shot after shot; the first step carries the beep and the transition. */
 function artPlay(art: ArtDef, ms: number, back: DisplayElement[], first: Partial<Step> = {}): Step[] {
-  return plays(art, ms).map((p, n) => ({
-    kind: "art", els: fullScreen(p.path).concat(back), ms: p.ms, art: art.key, ...(n === 0 ? first : {}),
-  }));
+  return plays(art, ms).map((p, n) => ({ ...shotStep(art, "art", p.shot, p.ms, back), ...(n === 0 ? first : {}) }));
 }
 
 /**
@@ -585,7 +593,7 @@ export function artSteps(ctx: Ctx, art: ArtDef, beep: string, minutes: number): 
     const answer = joke ? `${art.title}, ${art.by} - ${joke}` : `${art.title}, ${art.by}`;
     return [
       { kind: "label", els: labelScreen(ICONS["question"] ?? "", L.ui.quiz_title, question, rate(ctx)).concat(ask), ms: 4500, sound: beep },
-      { kind: "tease", els: fullScreen(plays(art, tease)[0]!.path).concat(ask), ms: tease, fx, art: art.key },
+      { ...shotStep(art, "tease", plays(art, tease)[0]!.shot, tease, ask), fx },
       { kind: "label", els: labelScreen(art.cat, L.ui.answer, answer, rate(ctx)).concat(back), ms: readMs(L.ui.answer, answer), art: art.key },
       ...artPlay(art, Math.max(10000, total - tease), back),
     ];
@@ -600,18 +608,18 @@ export function browseSteps(ctx: Ctx, art: ArtDef, minutes: number): Step[] {
 
 /**
  * The works allowed right now: the rooms ticked in the settings, the after-dark room by the hour,
- * and the night shift (room 7) only when it is dark.
+ * the night shift (room 7) only when it is dark, and room 8 with whatever has arrived.
  */
 export function allowedArts(c: Config, now: Date, dark: boolean): ArtDef[] {
   const g = c.gallery;
-  const rooms = [false, g.room1, g.room2, g.room3, g.room4, g.room5, false, g.room7];
+  const rooms = [false, g.room1, g.room2, g.room3, g.room4, g.room5, false, g.room7, g.room8];
   const h = now.getHours();
   const late = g.after_dark === "yes" || (g.after_dark === "evening" && (h >= 21 || h < 6));
-  return ARTS.filter((a) => (a.night ? dark && rooms[a.room] === true : a.room === 6 ? late : rooms[a.room] === true));
+  return ARTS.concat(ROOM8).filter((a) => (a.night ? dark && rooms[a.room] === true : a.room === 6 ? late : rooms[a.room] === true));
 }
 
 export function artByKey(key: string): ArtDef | undefined {
-  for (const a of ARTS) if (a.key === key) return a;
+  for (const a of ARTS.concat(ROOM8)) if (a.key === key) return a;
   return undefined;
 }
 
@@ -645,7 +653,7 @@ export function tourJob(ctx: Ctx): Job {
   // a streak worth a trophy
   steps.push(...streakJob(ctx, 7).steps);
   // the gallery, as a quiz
-  const arts = allowedArts(ctx.config, now, ctx.dark()).filter((a) => a.room !== 6);
+  const arts = allowedArts(ctx.config, now, ctx.dark()).filter((a) => a.room !== 6 && !a.film);
   if (arts.length > 0) {
     const art = arts[Math.floor(Math.random() * arts.length)]!;
     const quiz = artSteps({ ...ctx, config: { ...ctx.config, gallery: { ...ctx.config.gallery, labels: "quiz" } } }, art, beepNamed("b_tada"), 1);

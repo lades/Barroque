@@ -13,6 +13,9 @@ export const EVENT_ICONS: Record<string, string> = {"birthday":"animations/i_cak
 
 export const ICONS: Record<string, string> = {"bell":"animations/i_bell.anim","speech":"animations/i_speech.anim","bulb":"animations/i_bulb.anim","laugh":"animations/i_laugh.anim","dice":"animations/i_dice.anim","trophy":"animations/i_trophy.anim","question":"animations/i_question.anim","cake":"animations/i_cake.anim","sun":"animations/i_sun.anim","pencil":"animations/i_pencil.anim","night":"animations/i_night.anim"};
 
+/** Where room 8 gets its works; the address ends with a slash. */
+export const ROOM8_URL = "https://lades.github.io/Barroque/v1/";
+
 export const CUCKOO = "sounds/b_cuckoo.snd";
 
 export const BEEPS: string[] = ["sounds/b_boing.snd","sounds/b_honk.snd","sounds/b_honk_honk.snd","sounds/b_bloop.snd","sounds/b_chirp.snd","sounds/b_cuckoo.snd","sounds/b_tada.snd","sounds/b_glissando.snd","sounds/b_slide.snd","sounds/b_coin.snd","sounds/b_robot.snd","sounds/b_hiccup.snd","sounds/b_duck.snd","sounds/b_triangle.snd","sounds/b_xylophone.snd","sounds/b_ufo.snd","sounds/b_cricket.snd","sounds/b_drop.snd","sounds/b_sonar.snd","sounds/b_spring.snd","sounds/b_jump.snd","sounds/b_knock_knock.snd","sounds/b_chime.snd","sounds/b_kazoo.snd","sounds/b_harp.snd","sounds/b_soap_bubble.snd","sounds/b_surprise_1.snd","sounds/b_surprise_2.snd","sounds/b_surprise_3.snd","sounds/b_surprise_4.snd","sounds/b_surprise_5.snd","sounds/b_surprise_6.snd"];

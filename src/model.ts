@@ -24,7 +24,7 @@ export interface MessageDef extends MessageLook {
 /** A work of the gallery, whatever the language. */
 export interface Work {
   key: string;
-  /** 1 to 5; 6 is the after-dark room, 7 the night shift. */
+  /** 1 to 5; 6 is the after-dark room, 7 the night shift, 8 the new acquisitions. */
   room: number;
   /** Hangs only at night, from sunset to sunrise. */
   night?: boolean;
@@ -35,6 +35,17 @@ export interface Work {
   path: string;
   /** A guided tour: how long each of its shots lasts (ms). Shot 0 is `path`, shot i the same name with _i. */
   shots?: number[];
+  /** A work of room 8, drawn by the app from its own files (`path` is empty). */
+  film?: Film;
+}
+
+/** A guided tour that came from the network: where its files are, and what they hold. */
+export interface Film {
+  dir: string;
+  /** Where each tile of a frame goes: x, y, width, height. */
+  tiles: [number, number, number, number][];
+  /** Each shot: how long it lasts (ms), its first file, how many files. */
+  shots: [number, number, number][];
 }
 
 /** What a museum label says. */

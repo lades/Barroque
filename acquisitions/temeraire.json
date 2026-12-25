@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-25",
+  "kind": "painting",
+  "licence": "public-domain",
+  "credit": "J. M. W. Turner, 1839. National Gallery, London",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Fighting_Temeraire,_JMW_Turner,_National_Gallery.jpg",
+  "start": 0.62,
+  "points": [
+    [0.38, 0.7, 0.36],
+    [0.78, 0.64, 0.36],
+    [0.24, 0.45, 0.36]
+  ],
+  "sat": 1.0,
+  "words": {
+    "en": {
+      "title": "The Fighting Temeraire",
+      "by": "J. M. W. Turner, 1839",
+      "jokes": [
+        "Ninety-eight guns, towed away by a kettle.",
+        "Retirement, with a better sunset than most."
+      ]
+    },
+    "fr": {
+      "title": "Le Dernier Voyage du Téméraire",
+      "by": "J. M. W. Turner, 1839",
+      "jokes": [
+        "Quatre-vingt-dix-huit canons, remorqués par une bouilloire.",
+        "Un départ à la retraite, avec un coucher de soleil correct."
+      ]
+    },
+    "de": {
+      "title": "Die letzte Fahrt der Temeraire",
+      "by": "J. M. W. Turner, 1839",
+      "jokes": [
+        "Achtundneunzig Kanonen, abgeschleppt von einem Teekessel.",
+        "Ruhestand, mit ordentlichem Sonnenuntergang."
+      ]
+    },
+    "es": {
+      "title": "El último viaje del Temerario",
+      "by": "J. M. W. Turner, 1839",
+      "jokes": [
+        "Noventa y ocho cañones, remolcados por una tetera.",
+        "Una jubilación, con una puesta de sol decente."
+      ]
+    }
+  }
+}

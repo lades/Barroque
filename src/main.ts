@@ -6,12 +6,14 @@
 // Between two messages: the gallery and the clock.
 
 import { audioPlay, getVolume, setBrightness, setVolume } from "@shared/device";
+import { Acquisitions } from "./acquisitions.ts";
 import manifest from "./appmeta/manifest.json";
 import {
   allowedArts, artByKey, artSteps, boardJob, browseSteps, clockStep, cuckooJob, datesJob, drawJob, factJob, infoJob,
   jokeJob, messageJob, streakJob, todoJob, tourJob, upcomingJob, volunteer, weatherJob, type Ctx, type Job, type Step,
 } from "./content.ts";
 import { Display } from "./display.ts";
+import { Player } from "./film.ts";
 import { BEEPS, ICONS } from "./generated/data.ts";
 import { FALLBACK_PLACE, HABITS, L, language, MESSAGES, setLanguage } from "./i18n.ts";
 import { HomeAssistant, type SensorEvent } from "./ha.ts";
@@ -51,6 +53,19 @@ let configPrint = fingerprint(config);
 let settingsWarning = "";
 const display = new Display(APP, report);
 const ha = new HomeAssistant();
+/** Room 8: the works that come from the museum's web site, and what plays them. */
+const player = new Player();
+const room8 = new Acquisitions({
+  open: () => !stopped && config.gallery.room8,
+  filming: () => current?.steps[current.index]?.film !== undefined,
+  // a new work is the next one shown
+  hung: (art) => {
+    artBag.push(art);
+    wallFilled();
+  },
+  log: (msg) => console.log(`${APP}: ${msg}`),
+  report,
+});
 
 let stopped = false;
 let unbindInput: BusyUnbind | undefined;
@@ -70,6 +85,8 @@ interface Playing {
 let current: Playing | undefined;
 let queue: Job[] = [];
 let homePhase: "art" | "clock" = "clock";
+/** No work to show: the clock is up instead. */
+let bareWall = false;
 let artBag: ArtDef[] = [];
 let nightBag: ArtDef[] = [];
 const NIGHT_EVERY = 3;
@@ -214,6 +231,34 @@ function clearStepTimer(): void {
   if (stepTimer !== undefined) clearTimeout(stepTimer);
   if (fxTimer !== undefined) clearTimeout(fxTimer);
   stepTimer = fxTimer = undefined;
+  player.stop();
+}
+
+/** A shot of room 8: the label stays on the back, the frames follow one another on the front. */
+function startFilm(step: Step, led: string): void {
+  const { film, shot } = step.film!;
+  const began = Date.now();
+  // the transition starts with the first frame, once it has been read
+  const fx = step.fx ? transition(step.fx.path) : [];
+  let fxUntil = 0;
+  const roll = (): void => player.play(film, shot, (tiles) => {
+    const now = Date.now();
+    if (fxUntil === 0) {
+      fxUntil = now + (step.fx ? step.fx.ms + 250 : 0);
+      display.show(tiles.concat(step.els), led, fx);
+    } else {
+      display.show(tiles.concat(step.els), "", now < fxUntil ? fx : []);
+    }
+  }, (err) => {
+    if (err !== undefined) {
+      report(`room 8: ${step.art}: ${errText(err)}`);
+      room8.spoilt(step.art ?? "");
+      if (current?.job) advance();
+      else goHome();
+    } else if (Date.now() - began < step.ms - 1000) roll();
+    else advance();
+  });
+  roll();
 }
 
 function startStep(): void {
@@ -229,7 +274,9 @@ function startStep(): void {
     seen = seen.slice(0, seenAt + 1).concat(step.art).slice(-30);
     seenAt = seen.length - 1;
   }
-  if (step.fx) {
+  if (step.film) {
+    startFilm(step, led);
+  } else if (step.fx) {
     // the transition covers the picture, uncovers it, then goes away
     display.show(step.els, led, transition(step.fx.path));
     fxTimer = setTimeout(() => {
@@ -240,7 +287,8 @@ function startStep(): void {
     display.show(step.els, led);
   }
   play(step.sound);
-  stepTimer = setTimeout(onStepTimer, Math.max(1000, step.ms));
+  // a film ends by itself; the timer is there in case it does not
+  stepTimer = setTimeout(onStepTimer, step.film ? step.ms * 2 + 15000 : Math.max(1000, step.ms));
 }
 
 function onStepTimer(): void {
@@ -336,6 +384,7 @@ function homeSteps(): Step[] {
   const mode = config.home.mode;
   const now = new Date();
   const arts = allowedArts(config, now, dark(now));
+  bareWall = mode !== "clock" && arts.length === 0;
   if (mode === "clock" || arts.length === 0) return [clockStep(ctx, 10 * MINUTE, false)];
   if (mode === "alternate" && homePhase === "clock") {
     homePhase = "art";
@@ -343,6 +392,13 @@ function homeSteps(): Step[] {
   }
   homePhase = "clock";
   return artSteps(ctx, pickArt(arts), pickBeep(), config.gallery.minutes);
+}
+
+/** The clock was standing in for an empty gallery (room 8 alone is open): the first work takes over. */
+function wallFilled(): void {
+  if (stopped || !bareWall || !onHome()) return;
+  const now = new Date();
+  if (allowedArts(config, now, dark(now)).length > 0) goHome();
 }
 
 /** Adds a job to the queue (by priority); the home screen gives way at once. */
@@ -679,6 +735,7 @@ function applyConfig(fresh: Config, first: boolean): void {
     artBag = [];
     nightBag = [];
     if (!first) queue = queue.filter((j) => j.slot !== undefined);
+    void room8.load().then(wallFilled);
   }
   applyHabits();
   summaryCache = undefined;
@@ -695,6 +752,7 @@ function applyConfig(fresh: Config, first: boolean): void {
     quietKnown = false;
     updateQuiet(new Date());
   }
+  if (fresh.gallery.room8 && !before.gallery.room8) room8.soon();
   if (JSON.stringify(before.weather.place) !== JSON.stringify(fresh.weather.place)) void refreshWeather(true);
   artBag = [];
   nightBag = [];
@@ -738,6 +796,7 @@ function onMinute(): void {
     if (ok) refreshClock();
   });
   if (now.getMinutes() % 5 === 0) void reloadSettings();
+  room8.tick(now.getTime());
   refreshClock();
   scheduleMinute();
 }
@@ -913,6 +972,8 @@ function stop(): void {
     if (t !== undefined) clearTimeout(t);
   }
   stepTimer = fxTimer = minuteTimer = haTimer = overlayTimer = backTimer = undefined;
+  player.stop();
+  room8.stop();
   display.stop();
   const unbind = unbindInput;
   unbindInput = undefined;

@@ -80,6 +80,9 @@ The studio is described in [studio/README.md](studio/README.md). In short:
 4. Add its title, artist and two remarks to **every** `locales/*/gallery.json`.
 5. `python -m barroque_studio preview` refreshes the pictures of the documentation.
 
+A work can also go to **room 8** without a new version of the app: see
+[acquisitions/README.md](acquisitions/README.md).
+
 Only works in the public domain, or scenes of your own. No trademarks, no living artists. A
 reproduction must itself be free of conditions: public domain, CC0 or given for any use (a faithful
 photograph of a 2D work in the public domain is in the public domain).

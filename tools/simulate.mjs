@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import FakeTimers from "@sinonjs/fake-timers";
 import { ROOT, fontMap, loadLocale, locales, settingsDefaults } from "./build.mjs";
-import { APP_ID, SETTINGS_VERSION } from "./model.mjs";
+import { APP_ID, ROOM8_URL, SETTINGS_VERSION } from "./model.mjs";
 import { fold } from "./translit.mjs";
 
 const args = process.argv.slice(2);
@@ -144,8 +144,9 @@ function check(el) {
 async function device(url, init) {
   const u = new URL(url);
   const method = (init?.method ?? "GET").toUpperCase();
-  const body = init?.body ? JSON.parse(init.body) : undefined;
   const p = u.pathname.replace(/^\/api/, "");
+  if (p.startsWith("/storage/")) return appStorage(p.slice(9), method, u, init?.body);
+  const body = init?.body ? JSON.parse(init.body) : undefined;
   if (p === "/apps/settings") {
     if (u.searchParams.get("app_id") !== APP_ID) problems.push(`settings asked for ${u.searchParams.get("app_id")}`);
     return ok(JSON.stringify({ version: SETTINGS_VERSION, values }));
@@ -184,6 +185,78 @@ async function device(url, init) {
   }
   if (p === "/wifi/status") return ok('{"state":"connected"}');
   return ok('{"error":"not found"}', 404);
+}
+
+// the app's own files (firmware 1.4.1 and later): only under /ext/data
+const kept = new Map();
+const folders = new Set(["/ext/data"]);
+function appStorage(what, method, u, body) {
+  if (what === "status" && method === "GET") return ok('{"used_bytes":1,"free_bytes":900000000,"total_bytes":1000000000}');
+  const path = u.searchParams.get("path") ?? "";
+  if (!/^\/ext\/data(\/[a-zA-Z0-9._-]+)*$/.test(path) || path.includes("..")) {
+    problems.push(`storage ${what}: ${path}`);
+    return ok('{"error":"Bad Request"}', 400);
+  }
+  const under = (p) => p.startsWith(`${path}/`);
+  if (what === "mkdir" && method === "POST") {
+    const parts = path.split("/");
+    for (let i = 3; i <= parts.length; i++) folders.add(parts.slice(0, i).join("/"));
+    return ok();
+  }
+  if (what === "list" && method === "GET") {
+    if (!folders.has(path)) return ok('{"error":"Bad Request"}', 400);
+    const here = (p) => under(p) && !p.slice(path.length + 1).includes("/");
+    return ok(JSON.stringify({ list: [
+      ...[...folders].filter(here).map((p) => ({ type: "dir", name: p.slice(path.length + 1) })),
+      ...[...kept].filter(([p]) => here(p)).map(([p, t]) => ({ type: "file", name: p.slice(path.length + 1), size: t.length })),
+    ] }));
+  }
+  if (what === "read" && method === "GET") return kept.has(path) ? ok(kept.get(path)) : ok('{"error":"Bad Request"}', 400);
+  if (what === "write" && method === "POST") {
+    if (!folders.has(path.slice(0, path.lastIndexOf("/")))) return ok('{"error":"Bad Request"}', 400);
+    kept.set(path, body);
+    return ok();
+  }
+  if (what === "remove" && method === "DELETE") {
+    for (const p of [...kept.keys()]) if (p === path || under(p)) kept.delete(p);
+    for (const p of [...folders]) if (p === path || under(p)) folders.delete(p);
+    return ok();
+  }
+  return ok('{"error":"Method Not Allowed"}', 405);
+}
+
+/** The museum's web site: made-up works, in the files studio/barroque_studio/site.py writes. */
+const site = new Map([["index.json", '{"v":1,"works":[]}']]);
+const siteCalls = [];
+let siteBroken = "";
+const museumTiles = [[0, 0, 36, 8], [36, 0, 36, 8], [0, 8, 36, 8], [36, 8, 36, 8]];
+function publish(works) {
+  site.clear();
+  for (const { id, rev, shots } of works) {
+    const files = [];
+    const list = shots.map((count, s) => {
+      const first = files.length;
+      for (let f = 0; f < count; f++) {
+        const rows = Array.from({ length: 8 }, (_x, k) => [f === 0 && k === 0 ? 2500 : 125, ...museumTiles.map(([, , w, h], t) =>
+          (k > 0 && t === 3 ? 0 : ["! XPM2", `${w} ${h} 2 1`, "a c #102030", `b c #${(s * 16 + f + 16).toString(16)}${(k + 16).toString(16)}80`,
+            ...Array.from({ length: h }, (_y, y) => (y % 2 ? "ab" : "ba").repeat(w / 2))].join("\n")))]);
+        files.push(JSON.stringify(rows));
+      }
+      return [2500 + (count * 8 - 1) * 125, first, count];
+    });
+    files.forEach((t, i) => site.set(`${id}-${rev}/${i}.json`, t));
+    site.set(`${id}-${rev}/work.json`, JSON.stringify({
+      v: 1, id, kind: "painting", date: "2026-11-17", licence: "Public domain", credit: "-", source: "", tiles: museumTiles, shots: list,
+      files: files.map((t) => t.length),
+      words: { en: { title: `The ${id}`, by: "Nobody, 1900", jokes: ["Ha."] }, fr: { title: `Le ${id}`, by: "Personne, 1900", jokes: ["Hé."] } },
+    }));
+  }
+  site.set("index.json", JSON.stringify({ v: 1, works: works.map(({ id, rev }) => ({ id, rev, kb: 1 })) }));
+}
+function museum(path) {
+  siteCalls.push({ t: Date.now(), path });
+  if (siteBroken && path.includes(siteBroken)) return ok("oops", 503);
+  return site.has(path) ? ok(site.get(path)) : ok("not found", 404);
 }
 
 let openMeteoDown = false;
@@ -273,6 +346,7 @@ globalThis.fetch = async (url, init) => {
   }
   if (u.hostname === "apps-api.busy.app" && u.pathname === "/weather/v1/forecast") return busyWeather(init);
   if (u.hostname === HA_HOST) return homeAssistant(u, init);
+  if (url.startsWith(ROOM8_URL)) return museum(url.slice(ROOM8_URL.length));
   throw new Error(`unexpected network access: ${url}`);
 };
 
@@ -626,6 +700,83 @@ await clock.tickAsync(300);
 expect("a week later: second time in a row", monday.getDay() === 1 && (screen.get("ov_txt")?.text ?? "") === shown(T.ui.done_streak.replace("{n}", "2")),
   `${monday.toDateString()} ${screen.get("ov_txt")?.text}`);
 
+// room 8: a week of visits to an empty list, then two works arrive in the night, the second not whole
+const visits = () => siteCalls.filter((c) => c.path === "index.json");
+expect("room 8: the site read at the start, then once a night", visits().length >= 7 && visits().length <= 9 &&
+  visits().slice(1).every((c) => new Date(c.t).getHours() >= 2 && new Date(c.t).getHours() < 5) && siteCalls.length === visits().length,
+  visits().map((c) => new Date(c.t).toString().slice(4, 21)).join(", "));
+const room8Dirs = () => [...folders].filter((p) => p.startsWith("/ext/data/room8/")).map((p) => p.slice(16));
+publish([{ id: "blue_chair", rev: "0a1b2c3d", shots: [2, 3, 2] }, { id: "red_chair", rev: "11112222", shots: [2, 2] }]);
+site.set("index.json", site.get("index.json").replace("[{", '[{"id":"../../evil","rev":"0a1b2c3d"},{"id":"x","rev":"../.."},{'));
+siteBroken = "red_chair-11112222/2.json";
+for (const r of ["room1", "room2", "room3", "room4", "room5", "room7"]) values.gallery[r] = false;
+await until(1, 0);
+let from = siteCalls.length;
+await until(5, 5);
+expect("room 8: a whole work is hung, half a work is not", kept.has("/ext/data/room8/blue_chair-0a1b2c3d/work.json") &&
+  kept.has("/ext/data/room8/red_chair-11112222/1.json") && !kept.has("/ext/data/room8/red_chair-11112222/work.json"), [...kept.keys()].join(" "));
+expect("room 8: nothing else is asked for or kept", room8Dirs().sort().join() === "blue_chair-0a1b2c3d,red_chair-11112222" &&
+  siteCalls.every((c) => !/evil|\.\./.test(c.path)), room8Dirs().join());
+siteBroken = "";
+from = siteCalls.length;
+await until(9, 0);
+const again = siteCalls.slice(from).map((c) => c.path);
+expect("room 8: the next visit fetches only what was missing", kept.has("/ext/data/room8/red_chair-11112222/work.json") &&
+  !again.some((p) => p.startsWith("blue_chair")) && !again.includes("red_chair-11112222/0.json") && again.includes("red_chair-11112222/3.json"), again.join(" "));
+
+const inFrench = code === "fr";
+const chair = () => /(blue|red)_chair/.exec(backText())?.[0] ?? "";
+expect("room 8: the label, in the language or in English", await waitFor(() => screen.has("title") && /_chair$/.test(title()), 900) &&
+  title().startsWith(inFrench ? "Le " : "The ") && backText().includes(shown(T.ui.rooms["8"]).slice(0, 10)), `${title()} / ${backText()}`);
+expect("room 8: the work on the front, tile by tile", await waitFor(() => screen.has("f0") && screen.has("f3"), 40) && !screen.has("full") && !screen.has("title"), view());
+const chairShown = chair();
+const looks = new Set();
+t0 = Date.now();
+for (let i = 0; i < 60; i++) {
+  await clock.tickAsync(500);
+  if (screen.has("f0")) looks.add(screen.get("f0").data);
+}
+const perSecond = drawsSince(t0).length / 30;
+expect("room 8: it moves, shot after shot, the label staying on the back", looks.size > 10 && chair() === chairShown && screen.has("b_keys"), `${looks.size} views, ${chair()}`);
+expect("room 8: eight frames a second at most, and only the front sent again", perSecond > 3 && perSecond <= 8.5 &&
+  drawsSince(t0).every((d) => !d.ids.some((id) => id.startsWith("b_"))), `${perSecond.toFixed(1)} a second`);
+turn(1);
+await clock.tickAsync(500);
+const chair2 = chair();
+turn(-1);
+await clock.tickAsync(500);
+expect("room 8: the wheel goes to the other work and back", chair2 !== "" && chair2 !== chairShown && chair() === chairShown, `${chairShown} ${chair2} ${chair()}`);
+
+// a spoilt file: the work comes down, the app goes on, the work is fetched again
+for (const p of kept.keys()) if (/blue_chair.*\/\d+\.json$/.test(p)) kept.set(p, "x".repeat(kept.get(p).length));
+for (let i = 0; i < 4; i++) {
+  turn(1);
+  await clock.tickAsync(500);
+}
+expect("room 8: a spoilt work comes down", !room8Dirs().includes("blue_chair-0a1b2c3d") && screen.size > 0, room8Dirs().join());
+await clock.tickAsync(12 * 60000);
+expect("room 8: and is fetched afresh", (kept.get("/ext/data/room8/blue_chair-0a1b2c3d/0.json") ?? "x")[0] === "[" &&
+  kept.has("/ext/data/room8/blue_chair-0a1b2c3d/work.json"), room8Dirs().join());
+
+// a work taken down by the museum, another corrected: the next night the bar follows
+publish([{ id: "red_chair", rev: "33334444", shots: [2] }]);
+await until(5, 5);
+await clock.tickAsync(3 * 60000);
+expect("room 8: what the museum takes down comes down", room8Dirs().join() === "red_chair-33334444" && kept.has("/ext/data/room8/red_chair-33334444/work.json"), room8Dirs().join());
+
+// the room closed: no more requests, no more works
+await until(12, 0);
+values.gallery.room8 = false;
+await clock.tickAsync(6 * 60000);
+from = siteCalls.length;
+await until(6, 0, 1);
+expect("room 8 closed: the site is left alone", siteCalls.length === from, siteCalls.slice(from).map((c) => c.path).join(" "));
+await until(9, 0);
+expect("room 8 closed: nothing of it on the wall", !(await waitFor(() => screen.has("f0"), 600)), view());
+values.gallery.room1 = true;
+await clock.tickAsync(6 * 60000);
+expect("the other rooms again", await waitFor(() => screen.has("full"), 400), view());
+
 // stop: BACK twice on the home screen
 await clock.tickAsync(10 * 60000);
 press("back");
@@ -635,7 +786,7 @@ expect("stop: listener released", unbound && handler === undefined);
 expect("stop: no timer left", clock.countTimers() === 0, `${clock.countTimers()} left`);
 expect("few writes to flash memory", storageWrites <= 4, `${storageWrites}`);
 expect("every element valid", problems.length === 0, [...new Set(problems)].slice(0, 6).join(" | "));
-const unexpected = consoleLines.filter((l) => / ERR /.test(l) && !/401|with an effect|instead|Failed to connect/.test(l));
+const unexpected = consoleLines.filter((l) => / ERR /.test(l) && !/401|with an effect|instead|Failed to connect|room 8: room8.blue_chair/.test(l));
 expect("no error reported by the app", unexpected.length === 0, unexpected.slice(0, 3).join(" | "));
 
 clock.uninstall();

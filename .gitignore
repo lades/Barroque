@@ -8,3 +8,6 @@ __pycache__/
 
 # previews written by the studio outside docs/
 studio/out/
+
+# the web site of room 8, published by GitHub Actions
+/site/

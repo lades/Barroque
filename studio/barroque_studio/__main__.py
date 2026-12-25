@@ -3,6 +3,7 @@
     python -m barroque_studio export     draw everything and write the assets
     python -m barroque_studio lint       check the composition of every work (rule of thirds, glare)
     python -m barroque_studio preview    write the pictures used by the documentation
+    python -m barroque_studio site       room 8, the new acquisitions: the web site the bars read
 """
 
 from __future__ import annotations
@@ -39,6 +40,9 @@ def main() -> int:
         from .preview import main as preview
         preview()
         return 0
+    if cmd == "site":
+        from .site import main as site
+        return site(*sys.argv[2:3])
     print(__doc__)
     return 2
 

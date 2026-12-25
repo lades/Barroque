@@ -11,6 +11,7 @@ pip install -r requirements.txt       # Pillow and NumPy
 python -m barroque_studio lint          # composition of every work: rule of thirds, glare
 python -m barroque_studio export        # write src/animations, src/sounds, the app icons, catalog.json
 python -m barroque_studio preview       # refresh the pictures in docs/
+python -m barroque_studio site ../site  # room 8: the web site the bars read, from acquisitions/
 ```
 
 ![Icons](../docs/icons.png)
@@ -31,6 +32,8 @@ python -m barroque_studio preview       # refresh the pictures in docs/
 | `barroque_studio/compose.py` | The composition check |
 | `barroque_studio/anim.py` | The BUSY Bar animation format: writer, and a reader with the firmware's checks |
 | `barroque_studio/export.py` | Writes everything, and `catalog.json`, which tells the build what exists |
+| `barroque_studio/site.py` | Room 8, the new acquisitions: tours published as a web site rather than packaged |
+| `site/index.html` | The page of that site: it plays the very files the bars play |
 | `barroque_studio/preview.py` | The pictures of the documentation |
 
 Texts are not here: titles and remarks live in `locales/*/gallery.json`.

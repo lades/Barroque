@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-25",
+  "kind": "painting",
+  "licence": "public-domain",
+  "credit": "Jan van Eyck, 1434. National Gallery, London",
+  "source": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg",
+  "start": 0.235,
+  "points": [
+    [0.28, 0.21, 0.35],
+    [0.755, 0.235, 0.35],
+    [0.5, 0.3, 0.3],
+    [0.56, 0.42, 0.35],
+    [0.5, 0.89, 0.42]
+  ],
+  "words": {
+    "en": {
+      "title": "The Arnolfini Portrait",
+      "by": "Jan van Eyck, 1434",
+      "jokes": [
+        "The painter is in the mirror. The first selfie took months.",
+        "The dog is the only one who knows how to pose."
+      ]
+    },
+    "fr": {
+      "title": "Les Époux Arnolfini",
+      "by": "Jan van Eyck, 1434",
+      "jokes": [
+        "Le peintre est dans le miroir. Le premier selfie a pris des mois.",
+        "Seul le chien sait poser."
+      ]
+    },
+    "de": {
+      "title": "Die Arnolfini-Hochzeit",
+      "by": "Jan van Eyck, 1434",
+      "jokes": [
+        "Der Maler ist im Spiegel. Das erste Selfie dauerte Monate.",
+        "Nur der Hund kann posieren."
+      ]
+    },
+    "es": {
+      "title": "El matrimonio Arnolfini",
+      "by": "Jan van Eyck, 1434",
+      "jokes": [
+        "El pintor está en el espejo. El primer selfi llevó meses.",
+        "Solo el perro sabe posar."
+      ]
+    }
+  }
+}

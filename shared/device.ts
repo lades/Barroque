@@ -103,6 +103,29 @@ export function fetchTimeout(url: string, init: RequestInit = {}, ms = TIMEOUT_M
   });
 }
 
+/** A text from the network, headers and body within `ms`, and `max` characters at most. */
+export function fetchText(url: string, max: number, ms = 30000): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`no answer in ${ms} ms`)), ms);
+    fetch(url).then(async (res) => {
+      if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
+      if (Number(res.headers.get("content-length") ?? 0) > max) throw new Error("too long an answer");
+      const text = await res.text();
+      if (text.length > max) throw new Error("too long an answer");
+      return text;
+    }).then(
+      (text) => {
+        clearTimeout(timer);
+        resolve(text);
+      },
+      (err: unknown) => {
+        clearTimeout(timer);
+        reject(err instanceof Error ? err : new Error(String(err)));
+      },
+    );
+  });
+}
+
 async function call(path: string, init: RequestInit = {}): Promise<Response> {
   const res = await fetchTimeout(`${API}${path}`, init);
   if (!res.ok) {
@@ -121,15 +144,11 @@ function json(method: string, body: unknown): RequestInit {
   return { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
 }
 
-export interface DrawRequest {
-  application_name: string;
-  priority?: number;
-  led_notification_color?: string;
-  elements: DisplayElement[];
-}
-
-export async function displayDraw(request: DrawRequest): Promise<void> {
-  await call("/display/draw", json("POST", request));
+/** Draws elements already written as JSON (the caller compares them, and a film has no time to write them twice). */
+export async function displayDraw(app: string, priority: number, elements: string[], led = ""): Promise<void> {
+  const light = led ? `"led_notification_color":${JSON.stringify(led)},` : "";
+  const body = `{"application_name":${JSON.stringify(app)},"priority":${priority},${light}"elements":[${elements.join(",")}]}`;
+  await call("/display/draw", { method: "POST", headers: { "Content-Type": "application/json" }, body });
 }
 
 /** Removes elements (or everything the app drew when `ids` is absent). */
@@ -164,6 +183,46 @@ export type WifiState = "unknown" | "disconnected" | "connected" | "connecting" 
 export async function getWifiState(): Promise<WifiState> {
   const res = await call("/wifi/status");
   return ((await res.json()) as { state?: WifiState }).state ?? "unknown";
+}
+
+// The app's own files, under /ext/data (firmware 1.4.1 and later).
+
+export interface StoredFile {
+  name: string;
+  dir: boolean;
+  size: number;
+}
+
+const at = (what: string, path: string) => `/storage/${what}?path=${encodeURIComponent(path)}`;
+
+export async function storageList(path: string): Promise<StoredFile[]> {
+  const res = await call(at("list", path));
+  const list = ((await res.json()) as { list?: { type?: string; name?: string; size?: number }[] }).list ?? [];
+  return list.map((f) => ({ name: String(f.name), dir: f.type === "dir", size: Number(f.size ?? 0) }));
+}
+
+export async function storageRead(path: string): Promise<string> {
+  return (await call(at("read", path))).text();
+}
+
+/** ASCII only: what is written is as long as the text. */
+export async function storageWrite(path: string, text: string): Promise<void> {
+  await call(at("write", path), { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: text });
+}
+
+/** Every folder on the way; one that is there already is fine. */
+export async function storageMkdir(path: string): Promise<void> {
+  await call(at("mkdir", path), { method: "POST" });
+}
+
+/** A file, or a folder with all it holds. */
+export async function storageRemove(path: string): Promise<void> {
+  await call(at("remove", path), { method: "DELETE" });
+}
+
+export async function storageFree(): Promise<number> {
+  const free = ((await (await call("/storage/status")).json()) as { free_bytes?: number }).free_bytes;
+  return typeof free === "number" ? free : 0;
 }
 
 export interface AppSettingsDocument {

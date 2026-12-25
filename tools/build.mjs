@@ -20,7 +20,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync,
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  API_VERSION, APP_ID, APP_NAME, EVENT_ICONS, LANGUAGE_NAMES, MESSAGES, NAMED_ICONS, SETTINGS_VERSION, WEATHER_ICONS,
+  API_VERSION, APP_ID, APP_NAME, EVENT_ICONS, LANGUAGE_NAMES, MESSAGES, NAMED_ICONS, ROOM8_URL, SETTINGS_VERSION, WEATHER_ICONS,
   countFields, defaultsOf, labelKeys, labelPath, settingsTree,
 } from "./model.mjs";
 import { squeeze, unsqueeze } from "./squeeze.mjs";
@@ -377,6 +377,9 @@ export const WEATHER_ICONS: Record<string, string> = ${js(weatherIcons)};
 export const EVENT_ICONS: Record<string, string> = ${js(eventIcons)};
 
 export const ICONS: Record<string, string> = ${js(icons)};
+
+/** Where room 8 gets its works; the address ends with a slash. */
+export const ROOM8_URL = ${js(ROOM8_URL)};
 
 export const CUCKOO = ${js(cuckoo)};
 

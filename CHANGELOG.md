@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.0
+
+- Room 8, the new acquisitions: works that arrive from the museum's web site
+  (https://lades.github.io/Barroque/) without a new version of the app. The bar reads the list
+  when the app starts, then once a night; it fetches new works in small pieces and takes down
+  those that are gone. The first three: the Arnolfini Portrait, The Fighting Temeraire and
+  Whistler's Mother. Only pictures and words come this way, never code.
+- *Gallery, Room 8* closes the room; the bar then asks the site nothing. Needs firmware 1.4.1.
+- A new work is added with a photograph and a card in `acquisitions/`; GitHub does the rest.
+
 ## 1.4.0
 
 - The guided tours are now shots, which the app shuffles each time a work is shown: every shot

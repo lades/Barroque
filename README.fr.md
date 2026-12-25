@@ -36,6 +36,7 @@ Fait avec une IA, du premier octet à la dernière blague : [détails](#fait-ave
 | 5 | Tour du monde : les rouleaux des animaux joueurs, les Cinq Bœufs, les oies de Meïdoum, le Taj Mahal, les moaï, la Catrina, une mosaïque de Pompéi, le Point bleu pâle... |
 | 6 | Salle du soir : coquine, jamais explicite. Fermée sauf si vous l'ouvrez, éventuellement le soir seulement |
 | 7 | L'équipe de nuit : les Yeux du diable, Des yeux dans les bois, Extinction des feux. Ouverte du coucher au lever du soleil seulement, une œuvre sur trois est alors la sienne |
+| 8 | Nouvelles acquisitions : des œuvres qui arrivent du [site du musée](https://lades.github.io/Barroque/), sans nouvelle version de l'app |
 
 Un tableau entier tassé dans 72 × 16 LED ne garde guère que ses couleurs : la galerie promène
 donc une caméra sur une reproduction, en plans que l'app mélange : chacun part de toute la largeur
@@ -52,6 +53,19 @@ tableaux, images de la NASA et du National Park Service, photographes qui ont do
 liste, avec auteurs et liens, est dans [studio/sources/CREDITS.md](studio/sources/CREDITS.md).
 Quelques œuvres sans photographie libre, et les scènes de notre cru, sont dessinées LED par LED. La
 galerie se joue aussi en **quiz** : l'œuvre d'abord, la réponse ensuite.
+
+### Salle 8 : nouvelles acquisitions
+
+Une photo et une petite fiche déposées dans [acquisitions/](acquisitions/README.fr.md) deviennent
+une visite guidée, le lendemain matin, sur toutes les BUSY Bar dont la salle 8 est ouverte. GitHub
+fabrique la visite et la publie sur un [site statique](https://lades.github.io/Barroque/) ; la
+barre lit la liste au démarrage de l'app, puis une fois par nuit, télécharge par petits morceaux ce
+qui lui manque et décroche ce qui n'est plus sur la liste. La salle montre 24 œuvres au plus, les
+plus récentes. Il faut le firmware 1.4.1 ; avec un plus ancien, la salle reste vide.
+
+La BUSY Bar ne joue que les animations du paquet installé : l'app dessine donc ces œuvres
+elle-même, huit images par seconde, chacune faite de quatre carreaux de 32 couleurs. Le site ne
+fournit que des images et des mots, jamais de code.
 
 ### La règle des tiers sur un bandeau
 
@@ -117,8 +131,16 @@ Le détail, avec un exemple d'automatisation, est dans le [README anglais](READM
 
 Rien ne quitte la barre, sauf la demande de météo (au service météo de BUSY, qui situe la barre par
 son adresse internet, puis à Open-Meteo avec des coordonnées arrondies) et, si vous le configurez,
-les requêtes vers votre propre Home Assistant. Sur la barre : les *c'est fait* du jour, les séries,
-et si l'accueil a été montré.
+les requêtes vers votre propre Home Assistant.
+
+La salle 8 fait lire à la barre `lades.github.io`, au démarrage de l'app puis une fois par nuit.
+C'est un site statique hébergé par GitHub, qui voit l'adresse internet de la barre comme tout site
+([déclaration de confidentialité de GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement)).
+Rien d'autre n'est envoyé : ni identifiant, ni réglage. *Gallery, Room 8* éteint, la barre ne
+demande plus rien.
+
+Sur la barre : les *c'est fait* du jour, les séries, si l'accueil a été montré, et les œuvres de la
+salle 8.
 
 ## Installer, construire, tester
 
@@ -134,7 +156,8 @@ lui-même est en anglais, la BUSY Bar l'affichant tel que le paquet l'a écrit ;
 `node tools/build.mjs --settings fr` construit un paquet aux réglages en français.
 
 Testé dans l'[émulateur BUSY Bar](https://github.com/busy-app/busybar-emulator), firmware 1.5.1 :
-environ 300 Kio de mémoire sur les 512 auxquels une app a droit, quatre langues comprises.
+environ 320 Kio de mémoire sur les 512 auxquels une app a droit, quatre langues comprises ; 410 au
+plus, quand une œuvre de la salle 8 passe pendant qu'une autre arrive.
 
 ## Fait avec une IA
 
@@ -144,7 +167,7 @@ libres des œuvres (et choisi où chaque visite s'arrête), dessiné le reste, c
 écrit les textes en quatre langues. La part de l'auteur : l'idée,
 les choix, le nom, le ton, et un grand nombre de « non, plus drôle ».
 
-Lisez le code en conséquence : il a été généré, puis vérifié par des machines (80 contrôles sur
+Lisez le code en conséquence : il a été généré, puis vérifié par des machines (96 contrôles sur
 une semaine simulée dans chaque langue, l'émulateur officiel de la BUSY Bar, un contrôle de
 composition), et non écrit ligne à ligne par un humain. Les signalements de bugs sont les
 bienvenus, surtout venant d'humains. La demande de publication au catalogue déclare l'app
