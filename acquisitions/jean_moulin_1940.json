@@ -1,0 +1,10 @@
+{
+  "date": "1940-02-25",
+  "kind": "photo",
+  "licence": "own",
+  "credit": "Marcel Bernard , 1944",
+  "words": {
+    "en": { "title": "Jean Moulin", "by": "Marcel Bernard , 1944", "jokes": ["A french hero."] },
+    "fr": { "title": "Jean Moulin", "by": "Marcel Bernard , 1944", "jokes": ["Un héros français."] }
+  }
+}
